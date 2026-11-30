@@ -159,7 +159,7 @@
           "url": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox"
         },
         "installUrl": [
-          "https://addons.mozilla.org/en-US/firefox/addon/TODO/"
+          "https://addons.mozilla.org/en-US/firefox/addon/#TODO/"
         ],
         "screenshot": [
           {
@@ -1091,7 +1091,7 @@
 
     .never {
       margin: 0.85rem 0 1.4rem; padding: 0; list-style: none; max-width: 46em;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.65rem 1.25rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 0.65rem 1.25rem;
     }
     .never li {
       display: flex; align-items: center; gap: 0.6rem;
@@ -1204,13 +1204,14 @@
 
     /* Postfooter alignment */
     .postfooter { max-width: 850px; margin-inline: auto; box-sizing: border-box; }
+    @media (max-width: 880px) { .postfooter { margin-inline: 15px; } }
 
 
     @media (max-width: 920px) { .hero .md-wrap { grid-template-columns: 1fr; } }
 
     @media (max-width: 920px) { .hero-fox { display: none; } }
 
-    @media (max-width: 920px) { .art .md-wrap { grid-template-columns: 1fr; } .art .block-art { display: none; } }
+    @media (max-width: 920px) { .art .md-wrap { grid-template-columns: minmax(0, 1fr); } .art .block-art { display: none; } }
 
     @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
 
@@ -1267,7 +1268,7 @@
         </ul>
 
         <div class="cta-row">
-          <a class="btn btn-firefox btn-xl" href="https://addons.mozilla.org/en-US/firefox/addon/TODO/" target="_blank" rel="noopener external">
+          <a class="btn btn-firefox btn-xl" href="https://addons.mozilla.org/en-US/firefox/addon/#TODO/" target="_blank" rel="noopener external">
             <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/firefox.svg" alt="" width="24" height="24">
             Add to Firefox
           </a>
@@ -1928,7 +1929,7 @@
         <h2 id="cta-title" class="md-headline">Your next ChatGPT search, with the receipts beside it</h2>
         <p class="md-body">Query Fan-Out &amp; Sources Viewer for ChatGPT · 100% free, local-only, Firefox 140 or newer</p>
         <div class="cta-row">
-          <a class="btn btn-firefox btn-xl" href="https://addons.mozilla.org/en-US/firefox/addon/TODO/" target="_blank" rel="noopener external">
+          <a class="btn btn-firefox btn-xl" href="https://addons.mozilla.org/en-US/firefox/addon/#TODO/" target="_blank" rel="noopener external">
             <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/firefox.svg" alt="" width="24" height="24">
             Add to Firefox
           </a>
@@ -1945,7 +1946,6 @@
         <div class="postfooter-topics">
           <span class="postfooter-topics-label">Follow the 🐰 <span>›</span></span>
           <nav class="postfooter-tags">
-            <a href="https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool">overview</a>
             <a href="https://alexanderkyriakou.eu/thoughts/tools">tools</a>
             <a href="https://alexanderkyriakou.eu/thoughts/seo">seo</a>
             <a href="https://alexanderkyriakou.eu/thoughts/data">data</a>
