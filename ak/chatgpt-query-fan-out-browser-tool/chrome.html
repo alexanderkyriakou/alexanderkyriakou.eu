@@ -1650,7 +1650,7 @@
           <div class="ph-bar" aria-hidden="true"><span></span><span></span><span></span></div>
           <img class="ph-logo" src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/chrome/chrome.svg" alt="" aria-hidden="true">
           <div class="video-stage">
-            <video class="demo-video" width="1560" height="1296" style="--ar: 1560 / 1296" playsinline preload="none"
+            <video class="demo-video" width="1560" height="1296" style="--ar: 1560 / 1296" playsinline preload="none" controlslist="nodownload"
                    data-src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/chrome/chatgpt-query-fan-out-extension-chrome-report-page-demo.webm"
                    data-poster="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/chrome/chatgpt-query-fan-out-extension-chrome-report-page-demo-thumbnail.avif"
                    aria-label="Screen recording of the report page: a filter field and the Export JSON, CSV and Markdown buttons above a stats strip counting 3 chats, 12 prompts, 12 fan-outs and the top cited domains, then the Heavy Chewer Toys chat opened to its prompt about dog toys that survive a heavy chewer, showing that prompt’s single query fan-out beside a panel of 2 mentioned links above 24 sources with their dates."></video>
@@ -1969,6 +1969,9 @@
   document.querySelectorAll('.video-stage').forEach(function (stage) {
     var video = stage.querySelector('.demo-video');
     if (!video) return;
+
+    // View-only clips: no "Save video as" entry from the context menu.
+    video.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
     var loadClip = function () {
       video.poster = video.dataset.poster;
