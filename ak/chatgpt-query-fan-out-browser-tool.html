@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ChatGPT Query Fan-Out, Citations and Sources Extractor for Chrome and Firefox</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A free browser extension for Chrome and Firefox that records the hidden search fan-out queries ChatGPT runs, your prompts, cited vs. mentioned links, sources, entities and map locations. Everything is stored locally on your device.">
+  <meta name="author" content="Alexander Kyriakou">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool">
+  <link rel="alternate" type="text/markdown" href="https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool.md" title="ChatGPT Query Fan-Out, Citations and Sources Extractor for Chrome and Firefox - Markdown">
+
+  <link rel="stylesheet" href="https://alexanderkyriakou.eu/assets/css/main.css">
+  <link rel="stylesheet" href="https://alexanderkyriakou.eu/assets/css/thoughts.css">
+
+  <link rel="preload" href="https://alexanderkyriakou.eu/assets/fonts/commissioner-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://alexanderkyriakou.eu/assets/fonts/commissioner-medium-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://alexanderkyriakou.eu/assets/fonts/commissioner-semibold-600.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="me" href="https://www.linkedin.com/in/alexanderkyriakou">
+  <link rel="me" href="https://www.facebook.com/kyriakoualexander/">
+  <link rel="me" href="https://bsky.app/profile/alexanderkyriakou.eu">
+  <link rel="me" href="https://x.com/alkyriakou">
+
+  <link rel="icon" href="https://alexanderkyriakou.eu/assets/images/favicon/favicon.svg">
+  <link rel="icon" href="https://alexanderkyriakou.eu/favicon.ico">
+  <link rel="apple-touch-icon" sizes="512x512" href="https://alexanderkyriakou.eu/assets/images/favicon/apple-touch-icon.png">
+
+  <!--og tags start-->
+  <meta property="og:title" content="ChatGPT Query Fan-Out, Citations and Sources Extractor for Chrome and Firefox"/>
+  <meta property="og:description" content="A free browser extension that records the hidden search fan-out queries ChatGPT runs, your prompts, cited vs. mentioned links, sources, entities and map locations. Everything is stored locally on your device."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Alexander Kyriakou"/>
+  <meta property="og:url" content="https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool"/>
+  <meta property="og:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/og/flock-pigeons-flying-over-lake-antonis-tritsis-park-november-2026.jpg"/>
+  <meta property="og:image:alt" content="A flock of pigeons and doves with white, brown, and grey plumage flying with spread wings above a rippling lake lined with tall green and brown reeds and shrubs at Antonis Tritsis Park in November 2026"/>
+  <!--og tags end-->
+
+  <!--twitter tags start-->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ChatGPT Query Fan-Out, Citations and Sources Extractor for Chrome and Firefox">
+  <meta name="twitter:description" content="A free browser extension that records the hidden search fan-out queries ChatGPT runs, your prompts, cited vs. mentioned links, sources, entities and map locations. Everything is stored locally on your device.">
+  <meta name="twitter:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/og/flock-pigeons-flying-over-lake-antonis-tritsis-park-november-2026.jpg">
+  <meta name="twitter:image:alt" content="A flock of pigeons and doves with white, brown, and grey plumage flying with spread wings above a rippling lake lined with tall green and brown reeds and shrubs at Antonis Tritsis Park in November 2026">
+  <meta name="twitter:dnt" content="on">
+  <!--twitter tags end-->
+
+  <!-- Structured data: page, extension, both platform landing pages, screenshots, clips and the social image -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#webpage",
+        "url": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool",
+        "name": "ChatGPT Query Fan-Out, Citations and Sources Extractor for Chrome and Firefox",
+        "description": "A free browser extension that records the hidden search fan-out queries ChatGPT runs, your prompts, cited vs. mentioned links, sources, entities and map locations. Everything is stored locally on your device.",
+        "inLanguage": "en",
+        "datePublished": "2026-11-30",
+        "dateModified": "2026-11-30",
+        "author": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/#website"
+        },
+        "mainEntity": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#application"
+        },
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#application"
+        },
+        "hasPart": [
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#chrome-page"
+          },
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#firefox-page"
+          }
+        ],
+        "primaryImageOfPage": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#image-og-photo"
+        },
+        "image": [
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#image-og-photo"
+          },
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#image-report-page"
+          },
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#image-sidepanel"
+          }
+        ],
+        "video": [
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#video-demo"
+          },
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#video-query-fan-outs"
+          },
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#video-links-locations"
+          },
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#video-sources"
+          },
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#video-report-page"
+          }
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "SEO and AEO/GEO practitioners, content strategists, technical SEOs and site owners measuring visibility in AI answers"
+        },
+        "keywords": "ChatGPT query fan-out, query fan-out extractor, AI search visibility, answer engine optimization, generative engine optimization, ChatGPT citations, cited vs mentioned links, Chrome side panel, Firefox sidebar, local storage",
+        "copyrightHolder": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightYear": 2026,
+        "license": "https://alexanderkyriakou.eu/licensing",
+        "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+        "creditText": "Original page content © 2026 Alexander Kyriakou."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#application",
+        "url": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool",
+        "name": "Query Fan-Out Extractor for ChatGPT",
+        "alternateName": "Query Fan-Out, Citations and Links Viewer for ChatGPT",
+        "description": "A free Chrome and Firefox extension that records what ChatGPT does behind an answer: the search queries it fans out into per prompt, the prompts themselves, cited versus merely mentioned links, the full fetched source list with publication dates, map locations and named entities. Everything is written to the browser's own local storage as the answer streams, with no account and no network requests of its own.",
+        "applicationCategory": "BrowserApplication",
+        "applicationSubCategory": "AI search visibility (AEO/GEO) and technical SEO",
+        "operatingSystem": "Chrome 114+ (side panel API) or Firefox 140+ (sidebar)",
+        "browserRequirements": "Requires Chrome 114+ or Firefox 140+. Free, no account, nothing to configure.",
+        "softwareVersion": "1.0.0",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR",
+          "url": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool"
+        },
+        "author": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "publisher": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightHolder": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightYear": 2026,
+        "license": "https://alexanderkyriakou.eu/licensing",
+        "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+        "creditText": "Original software © 2026 Alexander Kyriakou. Third-party product names and marks belong to their respective owners.",
+        "installUrl": [
+          "https://chromewebstore.google.com/detail/TODO",
+          "https://addons.mozilla.org/en-US/firefox/addon/TODO/"
+        ],
+        "screenshot": [
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#image-report-page"
+          },
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#image-sidepanel"
+          }
+        ],
+        "featureList": [
+          "See the fan-outs of a single prompt, or of every prompt in the active chat.",
+          "Copy every fan-out at once, or act on one row with Google, Bing or a fresh ChatGPT chat.",
+          "Cited sources grouped by domain, with the first citation in bold.",
+          "Mentioned links listed separately with their anchor text, and map locations kept on their own.",
+          "Every fetched source in order of appearance, split into main sources and more, each domain stamped with its most recent publication date.",
+          "Entities listed apart from map locations, each one with its link.",
+          "One report page for every recorded chat, with a stats strip of chats, prompts, fan-outs, fan-outs per prompt and top cited domains.",
+          "Export everything to JSON, CSV or Markdown.",
+          "A text filter across all recorded chats.",
+          "Delete a single chat, or everything.",
+          "Theme follows the system, or is set to light or dark.",
+          "Toolbar icon showing the fan-out count of the current chat.",
+          "Live updates: the panel re-renders as the chat streams and follows tab switches."
+        ],
+        "mainEntityOfPage": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#webpage"
+        },
+        "usageInfo": "https://alexanderkyriakou.eu/assets/licenses/chatgpt-query-fan-out-browser-tool-LICENSE.md"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#chrome-page",
+        "url": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/chrome",
+        "name": "ChatGPT Query Fan-Out, Citations and Sources Extractor for Chrome",
+        "description": "The ChatGPT fan-out recorder as a Chrome side panel: the queries behind an answer, cited versus mentioned links, the full source list with dates, places and entities. Chrome 114+, stored in your browser.",
+        "inLanguage": "en",
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#application"
+        },
+        "mainEntity": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#application"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/#website"
+        },
+        "author": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#firefox-page",
+        "url": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox",
+        "name": "ChatGPT Query Fan-Out, Citations and Sources Recorder for Firefox",
+        "description": "The ChatGPT fan-out recorder as a Firefox sidebar: the queries behind an answer, cited versus mentioned links, the full source list with dates, places and entities. Firefox 140+, stored in your browser.",
+        "inLanguage": "en",
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#application"
+        },
+        "mainEntity": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#application"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/#website"
+        },
+        "author": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#image-og-photo",
+        "contentUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/og/flock-pigeons-flying-over-lake-antonis-tritsis-park-november-2026.jpg",
+        "name": "Pigeons and doves over the lake at Antonis Tritsis Park",
+        "caption": "A flock of pigeons and doves with white, brown, and grey plumage flying with spread wings above a rippling lake lined with tall green and brown reeds and shrubs at Antonis Tritsis Park in November 2026",
+        "encodingFormat": "image/jpeg",
+        "width": {
+          "@type": "QuantitativeValue",
+          "value": 1719,
+          "unitText": "px"
+        },
+        "height": {
+          "@type": "QuantitativeValue",
+          "value": 900,
+          "unitText": "px"
+        },
+        "representativeOfPage": true,
+        "creator": {
+          "@type": "Person",
+          "name": "Antonia Garifalou",
+          "jobTitle": "Pet Care Nutrition Consultant",
+          "url": "https://www.pet-astero.gr/pages/%CE%B3%CE%B1%CF%81%CF%85%CF%86%CE%AC%CE%BB%CE%BF%CF%85-%CE%B1%CE%BD%CF%84%CF%89%CE%BD%CE%AF%CE%B1-pet-care-nutrition-consultant"
+        },
+        "creditText": "Photo by Antonia Garifalou",
+        "license": "https://alexanderkyriakou.eu/licensing",
+        "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Antonis Tritsis Park, Athens"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#webpage"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#image-report-page",
+        "contentUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-example-report.avif",
+        "name": "Report page with filter, exports and stats strip",
+        "caption": "The report page with a filter field and Export JSON, CSV and Markdown buttons above a stats strip counting 2 chats, 5 prompts, 5 fan-outs and 1.0 fan-outs per prompt, then a Commuter Bike Comparison chat card showing its prompt, its single query fan-out and a links column with 24 sources.",
+        "encodingFormat": "image/avif",
+        "width": {
+          "@type": "QuantitativeValue",
+          "value": 1437,
+          "unitText": "px"
+        },
+        "height": {
+          "@type": "QuantitativeValue",
+          "value": 907,
+          "unitText": "px"
+        },
+        "creator": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightHolder": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightYear": 2026,
+        "copyrightNotice": "© 2026 Alexander Kyriakou",
+        "creditText": "Alexander Kyriakou",
+        "license": "https://alexanderkyriakou.eu/licensing",
+        "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#application"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#webpage"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#image-sidepanel",
+        "contentUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-example-sidepanel.avif",
+        "name": "Side panel on a live chat",
+        "caption": "The side panel on a live chat: the Prompt card open on All (2) prompts, a query fan-outs section holding two expanded fan-out queries each with copy, Google, Bing and re-run buttons, and a links section counting 8 entries, with cited sources grouped by domain above the links only mentioned in the text.",
+        "encodingFormat": "image/avif",
+        "width": {
+          "@type": "QuantitativeValue",
+          "value": 556,
+          "unitText": "px"
+        },
+        "height": {
+          "@type": "QuantitativeValue",
+          "value": 1035,
+          "unitText": "px"
+        },
+        "creator": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightHolder": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightYear": 2026,
+        "copyrightNotice": "© 2026 Alexander Kyriakou",
+        "creditText": "Alexander Kyriakou",
+        "license": "https://alexanderkyriakou.eu/licensing",
+        "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#application"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#webpage"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#video-demo",
+        "name": "Extension demo: a live ChatGPT answer being recorded",
+        "description": "Screen recording of the extension while a ChatGPT answer streams: the panel records the chat's query fan-outs, cited sources and locations as they appear.",
+        "contentUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-demo-video.webm",
+        "thumbnailUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-demo-video-thumbnail.avif",
+        "encodingFormat": "video/webm",
+        "width": {
+          "@type": "QuantitativeValue",
+          "value": 2674,
+          "unitText": "px"
+        },
+        "height": {
+          "@type": "QuantitativeValue",
+          "value": 1716,
+          "unitText": "px"
+        },
+        "inLanguage": "en",
+        "creator": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "publisher": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightHolder": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightYear": 2026,
+        "copyrightNotice": "© 2026 Alexander Kyriakou",
+        "creditText": "Alexander Kyriakou",
+        "license": "https://alexanderkyriakou.eu/licensing",
+        "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#application"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#webpage"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#video-query-fan-outs",
+        "name": "Demo: the query fan-outs behind every prompt",
+        "description": "Screen recording of the fan-out list: the prompt switcher opens on All (5) prompts for the commuter bike chat, and each prompt's fan-out queries are listed with copy, Google, Bing and re-run actions on every row.",
+        "contentUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-query-fan-out-section-demo-video.webm",
+        "thumbnailUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-query-fan-out-section-demo-video-thumbnail.avif",
+        "encodingFormat": "video/webm",
+        "width": {
+          "@type": "QuantitativeValue",
+          "value": 562,
+          "unitText": "px"
+        },
+        "height": {
+          "@type": "QuantitativeValue",
+          "value": 748,
+          "unitText": "px"
+        },
+        "inLanguage": "en",
+        "creator": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "publisher": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightHolder": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightYear": 2026,
+        "copyrightNotice": "© 2026 Alexander Kyriakou",
+        "creditText": "Alexander Kyriakou",
+        "license": "https://alexanderkyriakou.eu/licensing",
+        "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#application"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#webpage"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#video-links-locations",
+        "name": "Demo: cited links, mentioned links and map locations",
+        "description": "Screen recording of the links section: a tooltip explains that links are listed in order of appearance with the first cited source in bold, over 27 entries — cited sources grouped by domain, then the links only mentioned in the text.",
+        "contentUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-links-locations-sections-demo-video.webm",
+        "thumbnailUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-links-locations-sections-demo-video-thumbnail.avif",
+        "encodingFormat": "video/webm",
+        "width": {
+          "@type": "QuantitativeValue",
+          "value": 564,
+          "unitText": "px"
+        },
+        "height": {
+          "@type": "QuantitativeValue",
+          "value": 858,
+          "unitText": "px"
+        },
+        "inLanguage": "en",
+        "creator": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "publisher": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightHolder": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightYear": 2026,
+        "copyrightNotice": "© 2026 Alexander Kyriakou",
+        "creditText": "Alexander Kyriakou",
+        "license": "https://alexanderkyriakou.eu/licensing",
+        "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#application"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#webpage"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#video-sources",
+        "name": "Demo: the full source list with publication dates",
+        "description": "Screen recording of the sources section: 115 fetched pages split into main sources, where the first cited domain is bold and each carries its publication date, and more, where repeated domains show a count.",
+        "contentUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-sources-section-demo-video.webm",
+        "thumbnailUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-sources-section-demo-video-thumbnail.avif",
+        "encodingFormat": "video/webm",
+        "width": {
+          "@type": "QuantitativeValue",
+          "value": 558,
+          "unitText": "px"
+        },
+        "height": {
+          "@type": "QuantitativeValue",
+          "value": 856,
+          "unitText": "px"
+        },
+        "inLanguage": "en",
+        "creator": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "publisher": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightHolder": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightYear": 2026,
+        "copyrightNotice": "© 2026 Alexander Kyriakou",
+        "creditText": "Alexander Kyriakou",
+        "license": "https://alexanderkyriakou.eu/licensing",
+        "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#application"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#webpage"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#video-report-page",
+        "name": "Demo: the report page, filterable and exportable",
+        "description": "Screen recording of the report page: 2 chats and 8 fan-outs under a stats strip of top cited domains, the text filter and the JSON, CSV and Markdown exports, then a chat card opening onto its prompt, query fan-out and 11 sources.",
+        "contentUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-report-page-demo-video.webm",
+        "thumbnailUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-report-page-demo-video-thumbnail.avif",
+        "encodingFormat": "video/webm",
+        "width": {
+          "@type": "QuantitativeValue",
+          "value": 1436,
+          "unitText": "px"
+        },
+        "height": {
+          "@type": "QuantitativeValue",
+          "value": 1010,
+          "unitText": "px"
+        },
+        "inLanguage": "en",
+        "creator": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "publisher": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightHolder": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightYear": 2026,
+        "copyrightNotice": "© 2026 Alexander Kyriakou",
+        "creditText": "Alexander Kyriakou",
+        "license": "https://alexanderkyriakou.eu/licensing",
+        "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#application"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool#webpage"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --md-brand: #1e90ff;
+      --md-primary: #0b6ee1;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #d8ebff;
+      --md-on-primary-container: #002e59;
+      --md-secondary: #4f616f;
+      --md-secondary-container: #e8f1fb;
+      --md-on-secondary-container: #0f2537;
+      --md-surface: #ffffff;
+      --md-on-surface: #16191d;
+      --md-surface-variant: #e6ebf2;
+      --md-on-surface-variant: #464b53;
+      --md-surface-container-lowest: #ffffff;
+      --md-surface-container-low: #f7f9fc;
+      --md-surface-container: #eef3f9;
+      --md-outline: #7b8492;
+      --md-outline-variant: #dce2ec;
+      --md-hairline: rgba(15, 23, 42, 0.07);
+      --md-inverse-surface: #2f3133;
+      --md-inverse-on-surface: #f1f0f4;
+
+      --md-chip-earth: #d97a54;
+      --md-chip-teal: #2ea1a1;
+      --md-chip-indigo: #6363d6;
+      --md-chip-pink: #cc6e99;
+      --md-chip-amber: #c98f3b;
+
+      --chatgpt-bubble: #e7f3fe;
+      --chatgpt-text: #0c274a;
+
+      --md-shape-xs: 4px;
+      --md-shape-sm: 8px;
+      --md-shape-md: 12px;
+      --md-shape-lg: 16px;
+      --md-shape-xl: 24px;
+
+      --md-elev-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 2px 6px rgba(15, 23, 42, 0.03);
+      --md-elev-2: 0 2px 6px rgba(15, 23, 42, 0.05), 0 10px 24px -6px rgba(15, 23, 42, 0.08);
+      --md-elev-3: 0 6px 16px rgba(15, 23, 42, 0.08), 0 20px 36px -10px rgba(15, 23, 42, 0.12);
+
+      --md-font: 'Commissioner', system-ui, -apple-system, sans-serif;
+      --md-serif: 'STIX Two Text', Georgia, serif;
+      --md-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      --md-ease: cubic-bezier(0.22, 0.7, 0.25, 1);
+      --md-wrap: 1120px;
+      --md-focus: #0b5fff;
+    }
+
+    main { overflow-x: clip; }
+
+    /* Scoped to LP sections so site-header, postfooter and footer retain native site styling */
+    main > section {
+      font-family: var(--md-font);
+      background: var(--md-surface);
+      color: var(--md-on-surface);
+      font-size: 1rem;
+      line-height: 1.5;
+      letter-spacing: 0.15px;
+      scroll-margin-top: 24px;
+    }
+    .md-wrap { max-width: var(--md-wrap); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+
+    .skip-link {
+      position: absolute; inset-inline-start: 1rem; top: -4rem;
+      font-family: var(--md-font); text-decoration: none;
+      background: var(--md-inverse-surface); color: var(--md-inverse-on-surface);
+      padding: 0.5rem 1rem; border-radius: var(--md-shape-sm); z-index: 10;
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus { top: 1rem; }
+
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--md-focus); outline-offset: 2px; border-radius: var(--md-shape-xs);
+    }
+    main > section code {
+      font-family: var(--md-mono); font-size: 0.84em;
+      background: var(--md-surface-container); color: var(--md-on-surface);
+      border: 1px solid var(--md-outline-variant);
+      padding: 0.1em 0.42em; border-radius: var(--md-shape-xs);
+    }
+
+    /* Typography */
+    .md-display {
+      font-size: clamp(2.15rem, 4.1vw, 3.35rem);
+      line-height: 1.08; letter-spacing: -0.025em; font-weight: 600;
+      margin: 0 0 1.25rem; text-wrap: balance;
+    }
+    .md-headline {
+      font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+      line-height: 1.2; letter-spacing: -0.018em; font-weight: 600;
+      margin: 0 0 1rem; text-wrap: balance;
+    }
+    .md-title {
+      font-size: 1.06rem; line-height: 1.38; font-weight: 600;
+      margin: 0 0 0.4rem; color: var(--md-on-surface);
+    }
+    h3.md-title { font-size: 1.18rem; }
+    .card-head .md-title, .browser-card h3 { font-size: 1.05rem; }
+    .md-body {
+      font-size: 1rem; line-height: 1.64; color: var(--md-on-surface-variant);
+      margin: 0 0 0.95rem; max-width: 44em; text-wrap: pretty;
+    }
+
+    /* Hero entrance: matches homepage .hp-hero-eye-text & .hp-photo animation */
+    @keyframes lp-enter {
+      from { opacity: 0; transform: translate3d(0, 20px, 0); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes lp-fan-wire {
+      from { stroke-dashoffset: 1; opacity: 0; }
+      to   { stroke-dashoffset: 0; opacity: 0.36; }
+    }
+    @keyframes lp-fan-row {
+      from { opacity: 0; transform: translate3d(10px, 0, 0); }
+      to   { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy {
+        animation: lp-enter 700ms var(--md-ease) 100ms both;
+      }
+      .fan-frame {
+        animation: lp-enter 750ms var(--md-ease) 220ms both;
+      }
+      .fan-prompt {
+        animation: lp-enter 520ms var(--md-ease) 300ms both;
+      }
+      .fan-item .fan-wire {
+        stroke-dasharray: 1;
+        animation: lp-fan-wire 520ms var(--md-ease) calc(360ms + var(--i, 0) * 55ms) both;
+      }
+      .fan-item .fan-pill {
+        animation: lp-fan-row 480ms var(--md-ease) calc(410ms + var(--i, 0) * 55ms) both;
+      }
+    }
+
+    /* Hero: architectural 64px hairline grid + clean tonal wash */
+    .hero {
+      position: relative;
+      padding-block: clamp(3.5rem, 9vw, 7rem);
+      background-color: var(--md-surface);
+      background-image:
+        radial-gradient(58% 60% at 80% 24%, rgba(30, 144, 255, 0.085), rgba(30, 144, 255, 0) 70%),
+        repeating-linear-gradient(90deg, rgba(68, 71, 77, 0.04) 0 1px, transparent 1px 64px),
+        repeating-linear-gradient(180deg, rgba(68, 71, 77, 0.04) 0 1px, transparent 1px 64px),
+        linear-gradient(180deg, #f5f8fc 0%, #fbfcfe 65%, var(--md-surface) 100%);
+    }
+    /* Vertical grid lines run past the hero's lower edge, then dissolve into the next section */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: 100%;
+      height: 96px;
+      background-image: repeating-linear-gradient(90deg, rgba(68, 71, 77, 0.04) 0 1px, transparent 1px 64px);
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 85%);
+      mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 85%);
+      pointer-events: none;
+    }
+    .hero .md-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: clamp(2.25rem, 5vw, 3.75rem);
+      align-items: center;
+      max-width: 1200px;
+    }
+    @media (max-width: 880px) { .hero .md-wrap { grid-template-columns: 1fr; } }
+    .hero .md-display { font-size: clamp(1.9rem, 4.1vw - 4px, 3.5rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; text-wrap: pretty; margin-block-end: 1.5rem; }
+    @media (max-width: 620px) { .hero .md-display { font-size: clamp(1.6rem, 6vw, 2rem); } .hero .md-display br { display: none; } }
+    .hero .md-body { font-size: clamp(1rem, 1.35vw, 1.07rem); margin-block-end: 1.45rem; }
+    .hero .chips { margin-block-end: 2.25rem; }
+    .hero .cta-row { gap: 0.75rem; }
+    .hero .btn { height: 44px; padding-inline: 1.45rem; font-size: 0.95rem; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      background: var(--md-surface-container-lowest); color: var(--md-on-primary-container);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 10px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+      box-shadow: var(--md-elev-1); font-size: 0.82rem; font-weight: 600; margin-block-end: 1.45rem;
+    }
+    .hero-badge img { width: 24px; height: 24px; border-radius: 6px; }
+
+    /* Non-interactive metadata chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0 0 1.6rem; padding: 0; }
+    .chips li {
+      display: inline-flex; align-items: center; height: 32px;
+      border: 1px solid color-mix(in srgb, var(--chip, var(--md-outline)) 70%, var(--md-outline-variant));
+      border-radius: var(--md-shape-sm);
+      padding-inline: 0.8rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--md-on-surface-variant);
+      background: var(--md-surface-container-lowest);
+    }
+    .chip-teal { --chip: var(--md-chip-teal); }
+    .chip-indigo { --chip: var(--md-chip-indigo); }
+    .chip-earth { --chip: var(--md-chip-earth); }
+    .chip-pink { --chip: var(--md-chip-pink); }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+      height: 42px; padding-inline: 1.35rem; border-radius: 11px;
+      font-family: var(--md-font); font-size: 0.92rem; font-weight: 600; letter-spacing: 0.01em;
+      text-decoration: none; color: var(--md-on-primary);
+      background: var(--md-primary); border: 1px solid transparent;
+      box-shadow: 0 1px 2px rgba(11, 110, 225, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { background: #095ec4; box-shadow: 0 6px 16px rgba(11, 110, 225, 0.24); transform: translateY(-1px); text-decoration: none; }
+    .btn:active { background: #084fa6; transform: translateY(0); }
+    .btn img { width: 18px; height: 18px; flex: 0 0 auto; }
+    .btn.outlined { background: var(--md-surface-container-lowest); color: var(--md-primary); border: 1px solid var(--md-outline-variant); box-shadow: var(--md-elev-1); }
+    .btn.outlined:hover { background: var(--md-surface-container-low); border-color: var(--md-primary); box-shadow: var(--md-elev-1); }
+    .btn.is-muted {
+      background: var(--md-surface-container); color: var(--md-on-surface-variant);
+      border-color: var(--md-outline-variant); box-shadow: none;
+    }
+    .btn.is-muted:hover { background: var(--md-surface-variant); color: var(--md-on-surface); box-shadow: none; }
+    .btn.is-muted img { opacity: 0.6; filter: grayscale(0.5); }
+
+    /* Hero inspector frame */
+    .fan-frame {
+      width: min(530px, 100%); margin-inline: auto;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-shape-xl);
+      box-shadow: var(--md-elev-3);
+      overflow: hidden;
+    }
+    .fan-chrome {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.65rem 1rem;
+      background: var(--md-surface-container-low);
+      border-block-end: 1px solid var(--md-outline-variant);
+      font-family: var(--md-mono); font-size: 0.72rem; color: var(--md-on-surface-variant);
+    }
+    .fan-status { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; color: var(--md-on-surface); }
+    .fan-pulse {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--md-chip-teal);
+      box-shadow: 0 0 0 3px rgba(46, 161, 161, 0.2);
+    }
+    .fan-count {
+      padding: 0.14rem 0.5rem; border-radius: 999px;
+      background: var(--md-primary-container); color: var(--md-on-primary-container);
+      font-weight: 600;
+    }
+    .fan { padding: 0.75rem 0.65rem 0.65rem; }
+    .fan svg { display: block; width: 100%; height: auto; font-family: var(--md-font); overflow: visible; }
+    .fan-item { --hue: var(--md-brand); cursor: default; transition: opacity 0.22s ease; }
+    .fan-item.i1 { --i: 0; }
+    .fan-item.i2 { --hue: var(--md-chip-teal); --i: 1; }
+    .fan-item.i3 { --hue: var(--md-chip-indigo); --i: 2; }
+    .fan-item.i4 { --hue: var(--md-chip-pink); --i: 3; }
+    .fan-item.i5 { --hue: var(--md-chip-earth); --i: 4; }
+    .fan-item.i6 { --hue: var(--md-chip-amber); --i: 5; }
+    .fan-wire {
+      fill: none; stroke: var(--hue); stroke-width: 1.35; opacity: 0.36;
+      transition: stroke 0.22s ease, stroke-width 0.22s ease, opacity 0.22s ease;
+    }
+    .fan-row-bg {
+      fill: var(--md-surface-container-lowest);
+      stroke: color-mix(in srgb, var(--hue) 24%, var(--md-outline-variant));
+      stroke-width: 1;
+      transition: fill 0.22s ease, stroke 0.22s ease;
+    }
+    .fan-dot { fill: var(--hue); opacity: 0.85; transition: opacity 0.22s ease; }
+    .fan-label { fill: var(--md-on-surface-variant); font-weight: 500; transition: fill 0.22s ease; }
+    .fan-item:hover .fan-wire { opacity: 1; stroke-width: 1.9; }
+    .fan-item:hover .fan-row-bg { fill: color-mix(in srgb, var(--hue) 9%, var(--md-surface-container-lowest)); stroke: color-mix(in srgb, var(--hue) 70%, var(--md-outline-variant)); }
+    .fan-item:hover .fan-dot { opacity: 1; }
+    .fan-item:hover .fan-label { fill: var(--md-on-surface); }
+    .fan:has(.fan-item:hover) .fan-item:not(:hover) { opacity: 0.42; }
+    .fan-prompt rect { fill: var(--chatgpt-bubble); stroke: rgba(30, 144, 255, 0.26); stroke-width: 1; }
+    .fan-prompt text { fill: var(--chatgpt-text); }
+
+    /* Sections with crisp hairline architectural boundaries */
+    section.block { padding-block: clamp(3rem, 6.5vw, 4.75rem); }
+    section.tint {
+      background-color: var(--md-surface-container-low);
+      border-block: 1px solid var(--md-hairline);
+    }
+    .block .md-body + .md-body { margin-block-start: 0.25rem; }
+
+    /* Cards & Bento Grid */
+    .cards { display: grid; gap: 1rem; margin: 1.75rem 0 0; padding: 0; list-style: none; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .cards li {
+      display: flex; flex-direction: column;
+      background: var(--md-surface-container-lowest); border-radius: var(--md-shape-lg);
+      padding: 1.35rem; border: 1px solid var(--md-outline-variant);
+      box-shadow: var(--md-elev-1);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .cards li:hover { box-shadow: var(--md-elev-2); border-color: var(--md-outline); transform: translateY(-2px); }
+
+    /* Content-matched Bento spans for #captures */
+    #captures .cards li:nth-child(1) { grid-column: span 7; --icon-bg: #dbeeff; --icon-fg: #0b5bc2; }
+    #captures .cards li:nth-child(2) { grid-column: span 5; --icon-bg: #d4f0f0; --icon-fg: #126b6b; }
+    #captures .cards li:nth-child(3) { grid-column: span 8; --icon-bg: #e2e2fa; --icon-fg: #4040a8; }
+    #captures .cards li:nth-child(4) { grid-column: span 4; --icon-bg: #fae4da; --icon-fg: #9c4723; }
+    #captures .cards li:nth-child(5) { grid-column: span 9; --icon-bg: #fbeecb; --icon-fg: #7a5410; }
+    #captures .cards li:nth-child(6) { grid-column: span 3; --icon-bg: #f7dde6; --icon-fg: #8a2b4c; }
+    @media (max-width: 900px) {
+      #captures .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #captures .cards li:nth-child(n) { grid-column: span 1; }
+    }
+    @media (max-width: 560px) {
+      #captures .cards { grid-template-columns: 1fr; }
+    }
+
+    .card-head { display: flex; align-items: center; gap: 0.75rem; margin-block-end: 0.7rem; }
+    .card-head .card-icon {
+      width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex: 0 0 auto;
+      background: var(--icon-bg, var(--md-primary-container));
+      color: var(--icon-fg, var(--md-on-primary-container));
+    }
+    .card-head .card-icon svg { width: 19px; height: 19px; display: block; }
+    .card-head .md-title { margin: 0; }
+    .cards .md-body { font-size: 0.93rem; line-height: 1.58; margin: 0; }
+
+    /* Who it is for: crisp 3-column grid with warm monochrome icon tiles */
+    .who-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .who-grid .card-icon { background: var(--md-surface-container-low); color: var(--md-on-surface); border: 1px solid var(--md-outline-variant); }
+    @media (max-width: 900px) { .who-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .who-grid { grid-template-columns: 1fr; } }
+
+    /* Showcase media frames */
+    .ph-frame {
+      background: var(--md-surface-container-low);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-shape-lg);
+      box-shadow: var(--md-elev-1);
+      overflow: hidden;
+    }
+    .ph-bar {
+      display: flex; align-items: center; gap: 0.4rem;
+      padding: 0.55rem 0.85rem;
+      background: var(--md-surface-container-lowest);
+      border-block-end: 1px solid var(--md-outline-variant);
+    }
+    .ph-bar span { width: 8px; height: 8px; border-radius: 50%; background: var(--md-outline-variant); }
+    .media-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-block-start: 1.5rem; }
+    /* Real showcase media: demo clip on top, report page with the side panel beside it */
+    #media .media-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.34fr); align-items: start; }
+    .video-wrap { position: relative; }
+    .video-wrap .ph-bar { position: relative; z-index: 1; }
+    #media .video-wrap { margin: 1.5rem 0 0; }
+    /* Every clip feeds its own ratio in through --ar, so no frame can letterbox; the 2px
+       lift pushes a recording's dark leading edge behind the bar, clipping it away.
+       Portrait clips get a narrower centred frame so the feature rows stay balanced. */
+    .video-stage { position: relative; margin-block-start: -2px; }
+    .demo-video {
+      display: block; width: 100%; height: auto;
+      aspect-ratio: var(--ar, 16 / 9);
+      object-fit: cover;
+    }
+    .demo-video:focus-visible { outline: 2px solid var(--md-primary); outline-offset: -2px; }
+    .video-wrap.is-portrait { max-width: 430px; margin-inline: auto; }
+    /* Poster state: nothing but this button sits over the thumbnail. Styled like the
+       page's outlined buttons, flipping to the solid primary fill on hover. */
+    .demo-play {
+      position: absolute; inset-block-start: 50%; inset-inline-start: 50%;
+      translate: -50% -50%; padding: 0;
+      width: clamp(56px, 7vw, 72px); aspect-ratio: 1;
+      display: grid; place-items: center;
+      border: 1px solid var(--md-outline-variant); border-radius: 50%; cursor: pointer;
+      appearance: none; font: inherit;
+      background: var(--md-surface-container-lowest); color: var(--md-primary);
+      box-shadow: var(--md-elev-2);
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .demo-play:hover {
+      background: var(--md-primary); color: var(--md-on-primary);
+      border-color: var(--md-primary); box-shadow: 0 6px 16px rgba(11, 110, 225, 0.24);
+    }
+    .demo-play:focus-visible {
+      outline: 3px solid var(--md-focus); outline-offset: 3px; border-radius: 50%;
+    }
+    .demo-play svg { display: block; width: 46%; height: 46%; }
+    .video-stage.is-playing .demo-play { display: none; }
+    .shot { margin: 0; }
+    .shot img { display: block; width: 100%; height: auto; }
+    @media (max-width: 760px) { #media .media-grid { grid-template-columns: 1fr; } }
+
+    /* Steps with vertically centred numbers + guide line */
+    .steps { position: relative; margin: 0.35rem 0 0; padding: 0; list-style: none; counter-reset: step; width: 100%; max-width: 44em; display: grid; gap: 0.8rem; }
+    .steps::before {
+      content: ""; position: absolute; inset-inline-start: 1.9rem; inset-block: 1.65rem;
+      width: 2px; background: var(--md-outline-variant); z-index: 0;
+    }
+    .steps li {
+      position: relative; z-index: 1; counter-increment: step;
+      padding: 1rem 1.2rem 1rem 3.75rem;
+      background: var(--md-surface-container-lowest); border-radius: var(--md-shape-lg);
+      border: 1px solid var(--md-outline-variant); color: var(--md-on-surface-variant);
+      box-shadow: var(--md-elev-1); line-height: 1.6;
+    }
+    .steps li strong { color: var(--md-on-surface); }
+    .steps li::before {
+      content: counter(step); position: absolute; inset-inline-start: 0.98rem; inset-block-start: 50%; translate: 0 -50%;
+      width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
+      background: var(--md-primary-container); color: var(--md-on-primary-container);
+      border: 2px solid var(--md-surface-container-lowest);
+      font-size: 0.84rem; font-weight: 600;
+    }
+
+    /* Callout with subtle editorial serif touch on the "Keep in mind" note */
+    .callout {
+      margin: 1.6rem 0 0; padding: 1.25rem 1.4rem; width: 100%; max-width: 44em; box-sizing: border-box;
+      background: var(--md-surface-container-lowest); color: var(--md-on-secondary-container);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 16px;
+      box-shadow: var(--md-elev-1);
+    }
+    .callout .md-title { color: var(--md-on-surface); margin-block-end: 0.5rem; }
+    .callout .md-body, .callout li { color: var(--md-on-surface-variant); font-size: 0.94rem; line-height: 1.58; }
+    .callout ul { margin: 0.35rem 0 0.85rem; padding-inline-start: 1.2rem; display: grid; gap: 0.25rem; }
+    .callout .md-body:last-child {
+      margin-block-end: 0; padding-block-start: 0.75rem;
+      border-block-start: 1px solid var(--md-hairline);
+      font-family: var(--md-serif); font-size: 1.02rem; font-style: italic;
+      color: var(--md-on-surface);
+    }
+
+    /* Feature rows */
+    .feature { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(1.5rem, 4.5vw, 3.5rem); align-items: center; margin-block-start: 3rem; }
+    .feature:first-of-type { margin-block-start: 1.75rem; }
+    .feature:nth-of-type(even) .feature-media { order: -1; }
+    @media (max-width: 780px) { .feature { grid-template-columns: 1fr; margin-block-start: 2.25rem; } .feature:nth-of-type(even) .feature-media { order: 0; } }
+    .feature .md-body { margin: 0; max-width: 34em; }
+
+    .also {
+      margin: 3rem 0 0; padding: 1.65rem 1.85rem;
+      background: var(--md-surface-container-low);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-shape-lg);
+    }
+    .also ul {
+      margin: 1.05rem 0 0; padding: 0; list-style: none;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 2.5rem;
+      color: var(--md-on-surface-variant);
+    }
+    .also li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; line-height: 1.52; }
+    @media (max-width: 720px) { .also ul { grid-template-columns: 1fr; } }
+
+    /* Personal builder note in #why-chatgpt */
+    #why-chatgpt .md-body:last-of-type {
+      font-family: var(--md-serif); font-size: 1.04rem; font-style: italic;
+    }
+
+    /* Grouped permission ledger & Never list */
+    .perm-list {
+      margin: 0.75rem 0 0; max-width: 46em;
+      background: var(--md-surface-container-lowest);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-shape-lg);
+      box-shadow: var(--md-elev-1);
+      overflow: hidden;
+    }
+    .perm-list > div {
+      display: grid; grid-template-columns: minmax(155px, 195px) minmax(0, 1fr);
+      gap: 0.35rem 1rem; align-items: center;
+      padding: 0.85rem 1.15rem;
+    }
+    .perm-list > div + div { border-block-start: 1px solid var(--md-hairline); }
+    @media (max-width: 620px) { .perm-list > div { grid-template-columns: 1fr; } }
+    #privacy .md-title { margin-block-start: 2.1rem; }
+    .perm-list dt { font-weight: 600; color: var(--md-on-surface); font-size: 0.94rem; }
+    .perm-list dd { margin: 0; color: var(--md-on-surface-variant); font-size: 0.92rem; line-height: 1.52; }
+
+    .never {
+      margin: 0.7rem 0 1.5rem; padding: 0; list-style: none; max-width: 46em;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.6rem 1.25rem;
+    }
+    .never li {
+      display: flex; align-items: center; gap: 0.65rem;
+      color: var(--md-on-surface-variant); font-size: 0.95rem;
+    }
+
+    /* Closing CTA framed in a rounded showcase card so postfooter sits on clean white below */
+    .cta-section { background: var(--md-surface); padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 3.5vw, 2.5rem); }
+    .cta-section .md-wrap { max-width: 1200px; }
+    .cta-panel {
+      position: relative;
+      padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 3vw, 2.5rem);
+      border-radius: 28px;
+      border: 1px solid var(--md-outline-variant);
+      background-color: var(--md-surface-container-low);
+      background-image: radial-gradient(65% 80% at 50% 0%, rgba(30, 144, 255, 0.08), rgba(30, 144, 255, 0) 70%);
+      text-align: center;
+      box-shadow: var(--md-elev-1);
+    }
+    .cta-panel .md-body { margin-inline: auto; }
+    .cta-panel .md-headline { text-align: center; }
+    .browser-cards-wrap { position: relative; max-width: 100%; margin-inline: auto; }
+    .browser-cards {
+      position: relative; z-index: 1; display: grid; gap: 1.15rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      margin: 2rem 0 0; padding: 0; list-style: none; text-align: start;
+    }
+    .browser-card {
+      position: relative; overflow: hidden;
+      background: var(--md-surface-container-lowest); border-radius: var(--md-shape-lg);
+      border: 1px solid var(--md-outline-variant);
+      box-shadow: var(--md-elev-2); padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 0.6rem;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .browser-card:hover { box-shadow: var(--md-elev-3); border-color: var(--md-outline); }
+    .browser-card h3 { font-size: 1.15rem; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 0.6rem; color: var(--md-on-surface); }
+    .browser-card h3 img { width: 26px; height: 26px; border-radius: 50%; }
+    .browser-card .md-body { font-size: 0.94rem; margin: 0; }
+    .browser-card .card-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-block-start: auto; padding-block-start: 0.85rem; position: relative; }
+    .mascot { position: absolute; display: block; inset-inline-end: -28px; inset-block-end: -28px; width: 144px; height: 144px; opacity: 0.075; pointer-events: none; }
+
+    /* Firefox screenshot peek behind the Firefox card (desktop only) */
+    .firefox-shot {
+      display: none; position: absolute; top: -64px; inset-inline-end: 0; width: min(300px, 45%);
+      margin: 0; opacity: 0.2; z-index: 0; pointer-events: none;
+      mix-blend-mode: multiply;
+      transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.35s ease;
+    }
+    .firefox-shot img { display: block; width: 100%; height: auto; border-radius: var(--md-shape-md); }
+    @media (min-width: 821px) { .firefox-shot { display: block; } .cta-panel { padding-block-start: 4.5rem; } }
+    .browser-cards-wrap:has(.browser-card.firefox:hover) .firefox-shot,
+    .browser-cards-wrap:has(.browser-card.firefox:focus-within) .firefox-shot { transform: translateY(-30%); opacity: 1; }
+
+    /* Section art & scroll "build-up" choreography */
+    .art .md-wrap { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.48fr); column-gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+    .art .md-wrap > *:not(.block-art) { grid-column: 1; }
+    .art .block-art {
+      grid-column: 2; grid-row: 1 / span 30; align-self: center;
+      margin: 0; justify-self: center; width: min(100%, 275px);
+      color: var(--md-brand);
+    }
+    .art .block-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+    @media (max-width: 900px) { .art .md-wrap { grid-template-columns: 1fr; } .art .block-art { display: none; } }
+
+    #behind .block-art { color: var(--md-chip-indigo); }
+    #how .block-art { color: var(--md-chip-teal); width: min(100%, 280px); }
+    #aeo .block-art { color: var(--md-chip-amber); width: min(100%, 285px); }
+    #privacy .block-art { color: var(--md-brand); width: min(100%, 275px); }
+
+    /* Scroll build-up primitives (only hide pre-reveal when IO is active & motion allowed) */
+    .io-ready .reveal-art .art-step {
+      opacity: 0;
+      transform: translate3d(var(--dx, 0px), var(--dy, 14px), 0);
+      transition:
+        opacity 560ms var(--md-ease) var(--d, 0ms),
+        transform 620ms var(--md-ease) var(--d, 0ms);
+    }
+    .io-ready .reveal-art .art-draw {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition:
+        opacity 420ms var(--md-ease) var(--d, 0ms),
+        stroke-dashoffset 680ms var(--md-ease) var(--d, 0ms);
+    }
+    .io-ready .reveal-art.is-in .art-step {
+      opacity: 1;
+      transform: none;
+    }
+    .io-ready .reveal-art.is-in .art-draw {
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+
+    /* Platform comparison matrix in #why-chatgpt */
+    #why-chatgpt .block-art {
+      width: 100%; max-width: 320px; justify-self: center; color: inherit;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem;
+    }
+    #why-chatgpt .logo-tile {
+      display: grid; justify-items: center; gap: 0.45rem;
+      padding: 1rem 0.75rem; border-radius: var(--md-shape-md);
+      background: var(--md-surface-container-lowest);
+      border: 1px solid var(--md-outline-variant);
+    }
+    #why-chatgpt .logo-tile.is-active {
+      border-color: var(--md-brand);
+      box-shadow: 0 2px 12px rgba(30, 144, 255, 0.14);
+    }
+    #why-chatgpt .logo-name { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em; color: var(--md-outline); }
+    #why-chatgpt .logo-tile.is-active .logo-name { color: var(--md-on-surface); }
+    #why-chatgpt .logo-tile img { display: block; width: 34px; height: 34px; }
+    #why-chatgpt .logo-tile:not(.is-active) { background: rgba(255, 255, 255, 0.55); }
+    #why-chatgpt .logo-tile:not(.is-active) img { filter: grayscale(0.9); opacity: 0.55; }
+    @media (max-width: 900px) {
+      #why-chatgpt .block-art {
+        display: grid; grid-column: 1; grid-row: auto; max-width: 44em;
+        grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block-start: 1.35rem; gap: 0.65rem;
+      }
+    }
+    @media (max-width: 480px) {
+      #why-chatgpt .block-art { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Safe horizontal alignment for postfooter inside main */
+    .postfooter { max-width: 850px; margin-inline: auto; box-sizing: border-box; }
+    @media (max-width: 768px) { .postfooter { margin-inline: auto; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="https://alexanderkyriakou.eu/" title="The starting point">ak</a></li>
+        <li><a href="https://alexanderkyriakou.eu/about" title="Who am I and what this digital space is about">about</a></li>
+        <li><a href="https://alexanderkyriakou.eu/thoughts" title="Pixelated thoughts of mine">thoughts</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="md-wrap">
+      <div class="hero-copy">
+        <span class="hero-badge">
+          <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/logo.svg" alt="" width="24" height="24">
+          ChatGPT Query Fan-Out Extractor
+        </span>
+        <h1 id="hero-title" class="md-display">See the searches behind<br> every ChatGPT answer</h1>
+        <p class="md-body">A free browser extension that records the web searches ChatGPT runs behind an answer, plus the prompts, links, sources, places and entities tied to them. Everything stays local in your browser.</p>
+
+        <ul class="chips" aria-label="Key points">
+          <li class="chip-teal">Free</li>
+          <li class="chip-indigo">100% local</li>
+          <li class="chip-earth">No account</li>
+          <li class="chip-pink">Unlimited prompts</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-chrome" href="https://chromewebstore.google.com/detail/TODO" rel="noopener">
+            <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/chrome/chrome.svg" alt="" width="18" height="18">
+            Add to Chrome
+          </a>
+          <a class="btn btn-firefox" href="https://addons.mozilla.org/en-US/firefox/addon/TODO/" rel="noopener">
+            <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/firefox.svg" alt="" width="18" height="18">
+            Add to Firefox
+          </a>
+        </div>
+      </div>
+
+      <div class="fan-frame" role="img" aria-label="Illustration of a single prompt fanning out into six searches — best commuter bikes 2027, hybrid vs gravel bike, commuter bike reviews, budget bike lights, bike sizing guide, city bike deals — while the ChatGPT answer streams.">
+        <div class="fan-chrome">
+          <span class="fan-status"><span class="fan-pulse"></span>ChatGPT stream</span>
+          <span class="fan-count">1 prompt → 6 fan-outs</span>
+        </div>
+        <div class="fan">
+          <svg viewBox="0 0 480 306" fill="none">
+            <defs>
+              <filter id="fan-shadow" x="-10%" y="-10%" width="120%" height="130%">
+                <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.055"/>
+              </filter>
+            </defs>
+            <g class="fan-prompt" filter="url(#fan-shadow)">
+              <rect x="14" y="116" width="198" height="70" rx="16"/>
+              <text x="32" y="146" font-size="13" font-weight="500">Which commuter bike</text>
+              <text x="32" y="167" font-size="13" font-weight="500">under 900 should I buy?</text>
+            </g>
+            <g class="fan-item i1">
+              <path class="fan-wire" pathLength="1" d="M212 151 C 232 151 232 45 252 45"/>
+              <g class="fan-pill">
+                <rect class="fan-row-bg" x="252" y="30" width="214" height="30" rx="8" filter="url(#fan-shadow)"/>
+                <circle class="fan-dot" cx="270" cy="45" r="3.2"/>
+                <text class="fan-label" x="284" y="49.2" font-size="12.5">best commuter bikes 2027</text>
+              </g>
+            </g>
+            <g class="fan-item i2">
+              <path class="fan-wire" pathLength="1" d="M212 151 C 232 151 232 87 252 87"/>
+              <g class="fan-pill">
+                <rect class="fan-row-bg" x="252" y="72" width="214" height="30" rx="8" filter="url(#fan-shadow)"/>
+                <circle class="fan-dot" cx="270" cy="87" r="3.2"/>
+                <text class="fan-label" x="284" y="91.2" font-size="12.5">hybrid vs gravel bike</text>
+              </g>
+            </g>
+            <g class="fan-item i3">
+              <path class="fan-wire" pathLength="1" d="M212 151 C 232 151 232 129 252 129"/>
+              <g class="fan-pill">
+                <rect class="fan-row-bg" x="252" y="114" width="214" height="30" rx="8" filter="url(#fan-shadow)"/>
+                <circle class="fan-dot" cx="270" cy="129" r="3.2"/>
+                <text class="fan-label" x="284" y="133.2" font-size="12.5">commuter bike reviews</text>
+              </g>
+            </g>
+            <g class="fan-item i4">
+              <path class="fan-wire" pathLength="1" d="M212 151 C 232 151 232 171 252 171"/>
+              <g class="fan-pill">
+                <rect class="fan-row-bg" x="252" y="156" width="214" height="30" rx="8" filter="url(#fan-shadow)"/>
+                <circle class="fan-dot" cx="270" cy="171" r="3.2"/>
+                <text class="fan-label" x="284" y="175.2" font-size="12.5">budget bike lights</text>
+              </g>
+            </g>
+            <g class="fan-item i5">
+              <path class="fan-wire" pathLength="1" d="M212 151 C 232 151 232 213 252 213"/>
+              <g class="fan-pill">
+                <rect class="fan-row-bg" x="252" y="198" width="214" height="30" rx="8" filter="url(#fan-shadow)"/>
+                <circle class="fan-dot" cx="270" cy="213" r="3.2"/>
+                <text class="fan-label" x="284" y="217.2" font-size="12.5">bike sizing guide</text>
+              </g>
+            </g>
+            <g class="fan-item i6">
+              <path class="fan-wire" pathLength="1" d="M212 151 C 232 151 232 255 252 255"/>
+              <g class="fan-pill">
+                <rect class="fan-row-bg" x="252" y="240" width="214" height="30" rx="8" filter="url(#fan-shadow)"/>
+                <circle class="fan-dot" cx="270" cy="255" r="3.2"/>
+                <text class="fan-label" x="284" y="259.2" font-size="12.5">city bike deals</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block art" id="behind" aria-labelledby="behind-title">
+    <div class="md-wrap">
+      <h2 id="behind-title" class="md-headline">What happens behind the scenes</h2>
+      <p class="md-body">You type one question. The model doesn't just answer from memory: it fans out into several search queries, reads what comes back, and then writes the answer you see. As it is, none of those queries appear anywhere in the chat UI.</p>
+      <p class="md-body">The extension reads the same stream the page already loads and writes those searches down locally as they happen, in order. Once the answer finishes, it also pulls your prompt, cited and mentioned links, the full fetched source list with publication dates, map places and named entities from the conversation data.</p>
+      <!-- Prompt -> hidden search queries (captured locally) -> final answer + citations -->
+      <figure class="block-art reveal-art" role="img" aria-label="Diagram: one prompt fans out into three hidden search queries, the extension captures them in order, and the wires then converge into the final answer with its citation pills.">
+        <svg viewBox="0 0 260 260" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 1. User prompt bubble -->
+          <g class="art-step" style="--d: 40ms; --dy: -10px;">
+            <rect x="96" y="10" width="148" height="40" rx="14" fill="currentColor" fill-opacity="0.06"/>
+            <path d="M114 25 H224" opacity="0.8"/>
+            <path d="M150 36 H224" opacity="0.45"/>
+          </g>
+          <!-- 2. Wire fanning down into hidden queries -->
+          <path class="art-step art-draw" pathLength="1" style="--d: 180ms;" d="M170 50 C170 62 100 58 100 72" opacity="0.7"/>
+          <!-- 3. Dashed hidden layer containing the 3 fan-out searches -->
+          <g class="art-step" style="--d: 220ms; --dy: 8px;">
+            <rect x="16" y="72" width="168" height="92" rx="12" stroke-dasharray="4 4" opacity="0.5"/>
+          </g>
+          <g class="art-step" style="--d: 310ms; --dx: -12px; --dy: 0px;">
+            <rect x="26" y="82" width="148" height="20" rx="6" fill="currentColor" fill-opacity="0.05"/>
+            <circle cx="38" cy="92" r="3.2" opacity="0.85"/>
+            <path d="M40.5 94.5 L42.5 96.5" opacity="0.85"/>
+            <path d="M50 92 H156" opacity="0.75"/>
+          </g>
+          <g class="art-step" style="--d: 400ms; --dx: -12px; --dy: 0px;">
+            <rect x="26" y="108" width="148" height="20" rx="6" fill="currentColor" fill-opacity="0.05"/>
+            <circle cx="38" cy="118" r="3.2" opacity="0.85"/>
+            <path d="M40.5 120.5 L42.5 122.5" opacity="0.85"/>
+            <path d="M50 118 H140" opacity="0.75"/>
+          </g>
+          <g class="art-step" style="--d: 490ms; --dx: -12px; --dy: 0px;">
+            <rect x="26" y="134" width="148" height="20" rx="6" fill="currentColor" fill-opacity="0.05"/>
+            <circle cx="38" cy="144" r="3.2" opacity="0.85"/>
+            <path d="M40.5 146.5 L42.5 148.5" opacity="0.85"/>
+            <path d="M50 144 H148" opacity="0.75"/>
+          </g>
+          <!-- 4. Extension capture bracket on the right -->
+          <path class="art-step art-draw" pathLength="1" style="--d: 540ms;" d="M192 84 H202 V152 H192" opacity="0.75"/>
+          <path class="art-step art-draw" pathLength="1" style="--d: 600ms;" d="M202 118 H220" opacity="0.75"/>
+          <g class="art-step" style="--d: 640ms; --dx: 10px; --dy: 0px;">
+            <rect x="220" y="104" width="26" height="28" rx="7" fill="currentColor" fill-opacity="0.09"/>
+            <path d="M233 111 V122 M229 118 L233 122 L237 118" opacity="0.9"/>
+            <path d="M227 126 H239" opacity="0.6"/>
+          </g>
+          <!-- 5. Wire converging into final visible answer + citation pills -->
+          <path class="art-step art-draw" pathLength="1" style="--d: 620ms;" d="M100 164 C100 176 130 174 130 186" opacity="0.7"/>
+          <g class="art-step" style="--d: 700ms; --dy: 12px;">
+            <rect x="16" y="186" width="228" height="62" rx="14" fill="currentColor" fill-opacity="0.04"/>
+            <path d="M32 204 H222" opacity="0.78"/>
+            <path d="M32 217 H186" opacity="0.78"/>
+            <path d="M32 231 H152" opacity="0.5"/>
+            <rect x="178" y="225" width="22" height="12" rx="6" fill="currentColor" fill-opacity="0.1"/>
+            <rect x="204" y="225" width="24" height="12" rx="6" fill="currentColor" fill-opacity="0.1"/>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block tint" id="captures" aria-labelledby="captures-title">
+    <div class="md-wrap">
+      <h2 id="captures-title" class="md-headline">What it records</h2>
+      <ul class="cards">
+        <li>
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M6.49 3.04Q6.05 9.23 6.37 15.41" stroke-width="1.728"/><path d="M8.64 19.24C8.55 19.38 8.31 19.86 8.05 20.08C7.79 20.29 7.41 20.46 7.07 20.53C6.73 20.6 6.34 20.55 5.99 20.48C5.63 20.42 5.25 20.34 4.95 20.16C4.64 19.98 4.36 19.7 4.15 19.41C3.94 19.12 3.74 18.77 3.67 18.41C3.6 18.06 3.65 17.66 3.74 17.3C3.83 16.95 4 16.58 4.22 16.28C4.44 15.97 4.74 15.67 5.07 15.47C5.41 15.27 5.83 15.15 6.23 15.1C6.63 15.05 7.08 15.05 7.47 15.16C7.86 15.27 8.27 15.49 8.57 15.75C8.88 16.01 9.12 16.37 9.31 16.74C9.5 17.1 9.68 17.51 9.7 17.91C9.73 18.31 9.63 18.76 9.47 19.15C9.32 19.53 9.09 19.92 8.79 20.23C8.5 20.53 7.89 20.84 7.71 20.96" stroke-width="1.808"/><path d="M18.06 4.03C18.2 4.09 18.67 4.18 18.94 4.34C19.21 4.49 19.48 4.71 19.66 4.96C19.83 5.21 19.89 5.55 19.97 5.85C20.06 6.15 20.17 6.47 20.15 6.78C20.14 7.08 20.03 7.42 19.9 7.7C19.76 7.99 19.56 8.27 19.34 8.5C19.11 8.74 18.84 8.98 18.54 9.11C18.24 9.24 17.87 9.27 17.53 9.29C17.19 9.3 16.82 9.32 16.49 9.22C16.17 9.13 15.85 8.92 15.58 8.7C15.31 8.48 15.06 8.2 14.88 7.89C14.71 7.59 14.56 7.23 14.51 6.88C14.46 6.54 14.51 6.16 14.58 5.81C14.65 5.45 14.74 5.07 14.93 4.76C15.12 4.45 15.41 4.17 15.71 3.95C16.01 3.73 16.37 3.54 16.73 3.43C17.09 3.33 17.5 3.29 17.88 3.32C18.26 3.35 18.83 3.57 19.02 3.62" stroke-width="1.68"/><path d="M17.55 8.48Q17.45 15.9 8.88 17.4" stroke-width="1.536"/></svg></span>
+            <h3 class="md-title">Search fan-outs</h3>
+          </div>
+          <p class="md-body">Every search query ChatGPT runs for each prompt, captured live in order before the stream ends. In the report, each query notes where it came from (hidden model query, stream or API, or shown in the UI).</p>
+        </li>
+        <li>
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M4.15 4.31Q12.05 4.67 19.96 4.31Q20.4 9.95 20.13 15.6Q15 15.88 9.88 15.62Q7.78 17.59 5.61 19.47Q5.42 17.47 5.32 15.46Q4.57 15.57 3.8 15.59Q3.8 9.94 4.15 4.31Q5.08 4.38 6.02 4.31" stroke-width="1.808"/></svg></span>
+            <h3 class="md-title">Your prompts</h3>
+          </div>
+          <p class="md-body">Every prompt stays tied to its own fan-outs, links, sources and places inside the conversation, so longer chats never blur together. Save and review as many prompts and chats as you want.</p>
+        </li>
+        <li>
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M10.29 7.31Q8.52 7.58 6.73 7.71" stroke-width="1.376"/><path d="M7.39 7.49C7.08 7.51 6.07 7.4 5.51 7.61C4.95 7.83 4.49 8.35 4.05 8.78C3.61 9.21 3.13 9.65 2.87 10.18C2.6 10.72 2.45 11.4 2.46 12C2.47 12.6 2.66 13.25 2.92 13.79C3.18 14.34 3.58 14.85 4.03 15.25C4.47 15.64 5.02 15.94 5.58 16.18C6.15 16.41 7.1 16.56 7.41 16.64" stroke-width="1.44"/><path d="M6.76 16.65Q8.19 16.53 9.63 16.6" stroke-width="1.456"/><path d="M13.93 7.66Q15.65 7.79 17.37 7.65" stroke-width="1.44"/><path d="M16.4 7.44C16.72 7.47 17.73 7.45 18.32 7.65C18.91 7.85 19.48 8.22 19.95 8.63C20.43 9.04 20.9 9.54 21.18 10.1C21.47 10.67 21.68 11.38 21.66 12C21.64 12.62 21.34 13.28 21.05 13.83C20.75 14.38 20.35 14.88 19.9 15.3C19.44 15.73 18.91 16.16 18.33 16.37C17.74 16.58 16.72 16.54 16.4 16.57" stroke-width="1.744"/><path d="M17.39 16.56Q15.63 16.36 13.87 16.47" stroke-width="1.6"/><path d="M8.06 12.06Q11.99 12.09 15.91 11.98" stroke-width="1.68"/></svg></span>
+            <h3 class="md-title">Citations and mentions</h3>
+          </div>
+          <p class="md-body">Links the answer actually cites, grouped by domain (with the first citation in bold), alongside the links only mentioned in the text. Both sit side by side, so you can tell a citation from a mention.</p>
+        </li>
+        <li>
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M6.24 12.8C6.11 12.34 5.46 10.94 5.47 10.02C5.47 9.1 5.88 8.12 6.28 7.26C6.68 6.4 7.16 5.45 7.87 4.83C8.58 4.22 9.6 3.76 10.53 3.56C11.46 3.36 12.52 3.44 13.45 3.65C14.39 3.86 15.4 4.23 16.15 4.81C16.9 5.39 17.55 6.27 17.97 7.14C18.38 8.01 18.64 9.06 18.64 10.02C18.64 10.98 18.08 12.42 17.97 12.9" stroke-width="1.68"/><path d="M5.89 11.7Q7.38 16.37 12.17 21.07" stroke-width="1.728"/><path d="M18.47 11.9Q16.4 16.35 11.66 21.29" stroke-width="1.488"/><path d="M9.67 10.42C9.67 10.28 9.62 9.86 9.66 9.59C9.7 9.31 9.76 9.01 9.9 8.77C10.04 8.53 10.28 8.34 10.5 8.14C10.71 7.95 10.94 7.71 11.21 7.6C11.49 7.48 11.82 7.46 12.13 7.46C12.44 7.47 12.77 7.51 13.05 7.62C13.34 7.74 13.59 7.95 13.82 8.15C14.06 8.36 14.29 8.59 14.46 8.86C14.62 9.14 14.79 9.46 14.83 9.78C14.86 10.09 14.76 10.44 14.67 10.76C14.57 11.07 14.45 11.39 14.27 11.66C14.09 11.94 13.84 12.21 13.56 12.4C13.29 12.6 12.95 12.74 12.61 12.83C12.27 12.93 11.9 13 11.54 12.97C11.18 12.95 10.79 12.85 10.47 12.69C10.14 12.52 9.83 12.26 9.6 11.98C9.37 11.7 9.2 11.36 9.07 11.01C8.94 10.67 8.87 10.11 8.83 9.93" stroke-width="1.392"/></svg></span>
+            <h3 class="md-title">Locations</h3>
+          </div>
+          <p class="md-body">Map places the answer points to, listed on their own.</p>
+        </li>
+        <li>
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M8.66 7.07Q14.66 7.18 20.66 7.12" stroke-width="1.68"/><path d="M8.79 12.02Q14.65 11.85 20.51 11.84" stroke-width="1.76"/><path d="M8.47 16.88Q14.24 17.04 20.02 17.2" stroke-width="1.648"/><path d="M5.11 6.9l.01 0M5.02 11.95l.01 0M5.06 16.95l.01 0" stroke-width="2.48"/></svg></span>
+            <h3 class="md-title">Sources</h3>
+          </div>
+          <p class="md-body">The whole source list the answer was built from, every fetched page in order of appearance, split into the ones actually cited and the rest, each domain carrying its most recent publication date.</p>
+        </li>
+        <li>
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M12.11 3.54Q13.14 6.62 14.33 9.65Q17.38 10.03 20.45 10.07Q18.16 12.11 15.77 14.03Q16.39 17 17.2 19.93Q14.61 18.45 12.19 16.69Q9.36 18.1 6.71 19.82Q7.53 16.76 8.41 13.71Q5.72 11.85 3.25 9.7Q6.55 9.38 9.86 9.56Q10.87 6.5 12.11 3.54Q12.45 4.28 12.67 5.07" stroke-width="1.824"/></svg></span>
+            <h3 class="md-title">Entities</h3>
+          </div>
+          <p class="md-body">Products, brands and other named things the answer refers to, kept apart from map places.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="media" aria-labelledby="media-title">
+    <div class="md-wrap">
+      <h2 id="media-title" class="md-headline">See it in action</h2>
+      <figure class="ph-frame video-wrap">
+        <div class="ph-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="video-stage">
+          <video class="demo-video" style="--ar: 2667 / 1710" playsinline preload="none"
+                 data-src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-demo-video.webm"
+                 data-poster="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-demo-video-thumbnail.avif"
+                 aria-label="Screen recording: a ChatGPT answer streaming on chatgpt.com while the extension's panel records the chat's query fan-outs, cited sources and locations as it updates."></video>
+          <button class="demo-play" type="button" aria-label="Play the demo video">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible" class="sketch-icon sketch-icon-play" data-sketch="" aria-hidden="true"><path d="M6.41 4.69Q12.29 8.79 18.7 12.01Q12.63 15.57 6.69 19.33Q6.54 12.01 6.41 4.69Q6.94 5.05 7.51 5.35" stroke-width="1.472"/></svg>
+          </button>
+        </div>
+      </figure>
+      <div class="media-grid">
+        <figure class="ph-frame shot">
+          <div class="ph-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-example-report.avif"
+               alt="The report page with a filter field and Export JSON, CSV and Markdown buttons above a stats strip counting 2 chats, 5 prompts, 5 fan-outs and 1.0 fan-outs per prompt, then a Commuter Bike Comparison chat card showing its prompt, its single query fan-out and a links column with 24 sources."
+               width="1437" height="907" loading="lazy" decoding="async">
+        </figure>
+        <figure class="ph-frame shot">
+          <div class="ph-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-example-sidepanel.avif"
+               alt="The side panel on a live chat: the Prompt card open on All (2) prompts, a query fan-outs section holding two expanded fan-out queries each with copy, Google, Bing and re-run buttons, and a links section counting 8 entries, with cited sources grouped by domain above the links only mentioned in the text."
+               width="556" height="1035" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tint art" id="how" aria-labelledby="how-title">
+    <div class="md-wrap">
+      <h2 id="how-title" class="md-headline">How it's used</h2>
+      <ol class="steps">
+        <li><strong>Add the extension</strong> to Chrome or Firefox. Free, no account, nothing to configure.</li>
+        <li><strong>Chat on chatgpt.com.</strong> The extension records live while the page streams the answer.</li>
+        <li><strong>Click the toolbar icon</strong> to open the side panel (Chrome) or sidebar (Firefox). The current chat's fan-outs, links and locations are already there. Use the rescan button to deep-scan the whole conversation, or open the full report page.</li>
+        <li><strong>Browse around without losing context.</strong> The panel stays open as you inspect cited links or search results in other tabs, with a click jump straight back to the chat.</li>
+      </ol>
+      <div class="callout">
+        <h3 class="md-title">Where it works</h3>
+        <ul>
+          <li><code>chatgpt.com</code> and <code>chat.openai.com</code>, in signed in chats.</li>
+          <li>Chrome 114+ (side panel API) or Firefox 140+ (sidebar).</li>
+        </ul>
+        <p class="md-body">Keep in mind: if you want an unbiased look at what a default user gets, run the check from a separate account with memory off and everything at defaults, or from a temporary chat set to unpersonalised.</p>
+      </div>
+      <!-- Browser + extension toolbar badge + live ChatGPT chat + docked side panel -->
+      <figure class="block-art reveal-art" role="img" aria-label="Diagram: a browser window whose toolbar shows the extension badge with its live fan-out count, an active ChatGPT chat on the left, and the side panel sliding in on the right as the captured fan-outs and cited domains fill it.">
+        <svg viewBox="0 0 260 236" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <clipPath id="how-panel-clip">
+              <rect x="12" y="20" width="236" height="196" rx="14"/>
+            </clipPath>
+          </defs>
+          <!-- 1. Browser window -->
+          <g class="art-step" style="--d: 40ms; --dy: 10px;">
+            <rect x="12" y="20" width="236" height="196" rx="14" fill="currentColor" fill-opacity="0.03"/>
+            <path d="M12 52 H248" opacity="0.65"/>
+            <circle cx="27" cy="36" r="2.5" fill="currentColor" stroke="none" opacity="0.5"/>
+            <circle cx="36" cy="36" r="2.5" fill="currentColor" stroke="none" opacity="0.5"/>
+            <circle cx="45" cy="36" r="2.5" fill="currentColor" stroke="none" opacity="0.5"/>
+            <rect x="60" y="28" width="142" height="16" rx="8" opacity="0.45"/>
+          </g>
+          <!-- 2. Toolbar extension icon + live count badge -->
+          <g class="art-step" style="--d: 180ms; --dy: -8px;">
+            <rect x="212" y="27" width="18" height="18" rx="5" fill="currentColor" fill-opacity="0.14"/>
+            <circle cx="221" cy="36" r="3.5" opacity="0.9"/>
+            <rect x="223" y="22" width="16" height="10" rx="5" fill="currentColor" stroke="none"/>
+            <path d="M228.5 27 H233.5" stroke="#ffffff" stroke-width="1.5"/>
+          </g>
+          <!-- 3. Active ChatGPT conversation in left pane -->
+          <g class="art-step" style="--d: 290ms; --dy: 8px;">
+            <rect x="76" y="66" width="64" height="22" rx="8" fill="currentColor" fill-opacity="0.08"/>
+            <path d="M86 77 H130" opacity="0.75"/>
+            <path d="M24 102 H138" opacity="0.65"/>
+            <path d="M24 115 H122" opacity="0.65"/>
+            <path d="M24 128 H132" opacity="0.65"/>
+            <rect x="24" y="141" width="38" height="12" rx="6" fill="currentColor" fill-opacity="0.08"/>
+            <rect x="66" y="141" width="32" height="12" rx="6" fill="currentColor" fill-opacity="0.08"/>
+            <circle cx="27" cy="176" r="3" fill="currentColor" stroke="none" opacity="0.7"/>
+            <path d="M36 176 H96" opacity="0.45"/>
+          </g>
+          <!-- 4. Side panel divider & panel slide-in -->
+          <path class="art-step art-draw" pathLength="1" style="--d: 390ms;" d="M152 52 V216" opacity="0.7"/>
+          <g class="art-step" style="--d: 450ms; --dx: 14px; --dy: 0px;">
+            <rect x="152" y="52" width="96" height="164" clip-path="url(#how-panel-clip)" fill="currentColor" fill-opacity="0.04" stroke="none"/>
+            <path d="M162 70 H206" opacity="0.85"/>
+            <path d="M236.5 72.2 A5 5 0 1 1 236 67" opacity="0.75"/>
+            <path d="M236 63.5 V67 H232.5" opacity="0.75"/>
+          </g>
+          <!-- 5. Captured fan-outs & cited domains populating inside the panel -->
+          <g class="art-step" style="--d: 540ms; --dx: 10px; --dy: 0px;">
+            <rect x="162" y="84" width="76" height="19" rx="5" fill="currentColor" fill-opacity="0.07"/>
+            <circle cx="170" cy="93.5" r="2" fill="currentColor" stroke="none"/>
+            <path d="M177 93.5 H228" opacity="0.75"/>
+          </g>
+          <g class="art-step" style="--d: 620ms; --dx: 10px; --dy: 0px;">
+            <rect x="162" y="109" width="76" height="19" rx="5" fill="currentColor" fill-opacity="0.07"/>
+            <circle cx="170" cy="118.5" r="2" fill="currentColor" stroke="none"/>
+            <path d="M177 118.5 H220" opacity="0.75"/>
+          </g>
+          <g class="art-step" style="--d: 700ms; --dx: 10px; --dy: 0px;">
+            <rect x="162" y="134" width="76" height="19" rx="5" fill="currentColor" fill-opacity="0.07"/>
+            <circle cx="170" cy="143.5" r="2" fill="currentColor" stroke="none"/>
+            <path d="M177 143.5 H224" opacity="0.75"/>
+          </g>
+          <g class="art-step" style="--d: 780ms; --dy: 6px;">
+            <path d="M162 168 H196" opacity="0.5"/>
+            <path d="M162 182 H232" opacity="0.7"/>
+            <path d="M162 194 H216" opacity="0.55"/>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="features" aria-labelledby="features-title">
+    <div class="md-wrap">
+      <h2 id="features-title" class="md-headline">What you can do with it</h2>
+
+      <div class="feature">
+        <div>
+          <h3 class="md-title">See every query fan-out, and act on it</h3>
+          <p class="md-body">Fan-outs are grouped per prompt, and you can switch to every prompt in the active chat at once. Each row is actionable too: copy the query, search it on Google or Bing, or re-run it in a new ChatGPT chat to compare answers.</p>
+        </div>
+        <div class="feature-media ph-frame video-wrap is-portrait">
+          <div class="ph-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="video-stage">
+            <video class="demo-video" style="--ar: 562 / 748" playsinline preload="none"
+                   data-src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-query-fan-out-section-demo-video.webm"
+                   data-poster="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-query-fan-out-section-demo-video-thumbnail.avif"
+                   aria-label="Screen recording of the fan-out list: the Prompt card opens the All (5) prompts menu for the commuter bike chat, then three fan-out cards for that chat, each with copy, Google, Bing and re-run buttons."></video>
+            <button class="demo-play" type="button" aria-label="Play the query fan-out demo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible" class="sketch-icon sketch-icon-play" data-sketch="" aria-hidden="true"><path d="M6.41 4.69Q12.29 8.79 18.7 12.01Q12.63 15.57 6.69 19.33Q6.54 12.01 6.41 4.69Q6.94 5.05 7.51 5.35" stroke-width="1.472"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3 class="md-title">Know what was cited and what was mentioned</h3>
+          <p class="md-body">Cited sources are grouped by domain, mentioned links are listed separately with their anchor text, and map locations get a section of their own.</p>
+        </div>
+        <div class="feature-media ph-frame video-wrap is-portrait">
+          <div class="ph-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="video-stage">
+            <video class="demo-video" style="--ar: 564 / 858" playsinline preload="none"
+                   data-src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-links-locations-sections-demo-video.webm"
+                   data-poster="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-links-locations-sections-demo-video-thumbnail.avif"
+                   aria-label="Screen recording of the links section: a tooltip explains that links are listed in order of appearance with the first cited source in bold, over 27 entries — cited sources grouped by domain, then the links only mentioned in the text."></video>
+            <button class="demo-play" type="button" aria-label="Play the links and locations demo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible" class="sketch-icon sketch-icon-play" data-sketch="" aria-hidden="true"><path d="M6.41 4.69Q12.29 8.79 18.7 12.01Q12.63 15.57 6.69 19.33Q6.54 12.01 6.41 4.69Q6.94 5.05 7.51 5.35" stroke-width="1.472"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3 class="md-title">See the sources behind the answer</h3>
+          <p class="md-body">Every page the answer pulled in is fetched with the rest of the conversation data and listed on its own: the ones actually cited first, the remaining ones underneath, each domain stamped with its most recent publication date..</p>
+        </div>
+        <div class="feature-media ph-frame video-wrap is-portrait">
+          <div class="ph-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="video-stage">
+            <video class="demo-video" style="--ar: 558 / 856" playsinline preload="none"
+                   data-src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-sources-section-demo-video.webm"
+                   data-poster="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-sources-section-demo-video-thumbnail.avif"
+                   aria-label="Screen recording of the sources section: 115 fetched pages split into main sources, where the first cited domain is bold and each carries its publication date, and more, where repeated domains show a count."></video>
+            <button class="demo-play" type="button" aria-label="Play the sources demo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible" class="sketch-icon sketch-icon-play" data-sketch="" aria-hidden="true"><path d="M6.41 4.69Q12.29 8.79 18.7 12.01Q12.63 15.57 6.69 19.33Q6.54 12.01 6.41 4.69Q6.94 5.05 7.51 5.35" stroke-width="1.472"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3 class="md-title">One report page, filterable and exportable</h3>
+          <p class="md-body">Every recorded chat in one place, with a stats strip on top: chats, prompts, fan-outs, fan-outs per prompt and the top cited domains. Open any chat for the per-prompt detail and the raw JSON.</p>
+        </div>
+        <div class="feature-media ph-frame video-wrap">
+          <div class="ph-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="video-stage">
+            <video class="demo-video" style="--ar: 1436 / 1010" playsinline preload="none"
+                   data-src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-report-page-demo-video.webm"
+                   data-poster="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/extension-demo/chatgpt-query-fan-out-extension-report-page-demo-video-thumbnail.avif"
+                   aria-label="Screen recording of the report page: 2 chats and 8 fan-outs under a stats strip of top cited domains, the filter field and export buttons, and a chat card opening to show its prompt, query fan-out and 11 sources."></video>
+            <button class="demo-play" type="button" aria-label="Play the report page demo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible" class="sketch-icon sketch-icon-play" data-sketch="" aria-hidden="true"><path d="M6.41 4.69Q12.29 8.79 18.7 12.01Q12.63 15.57 6.69 19.33Q6.54 12.01 6.41 4.69Q6.94 5.05 7.51 5.35" stroke-width="1.472"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="also">
+        <h3 class="md-title">Also included</h3>
+        <ul>
+          <li>See fan-outs for a single prompt, or for every prompt in the active chat.</li>
+          <li>Copy every fan-out at once, or act on one row: Google, Bing, or run it in a new chat.</li>
+          <li>Cited sources grouped by domain, with the first citation in bold.</li>
+          <li>Mentioned links listed separately with their anchor text, and map locations on their own.</li>
+          <li>Every fetched source listed in order of appearance, split into main sources and the rest, with the most recent publication date per domain.</li>
+          <li>Entities listed apart from map locations, each one with its link.</li>
+          <li>Export to JSON, CSV or Markdown for deeper analysis.</li>
+          <li>A text filter across all recorded chats.</li>
+          <li>Delete a single chat, or everything.</li>
+          <li>Theme: system's, light or dark.</li>
+          <li>Toolbar icon displays the fan-out count of the current chat.</li>
+          <li>Live updates: the panel re-renders as the chat streams and follows tab switches.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tint art" id="aeo" aria-labelledby="aeo-title">
+    <div class="md-wrap">
+      <h2 id="aeo-title" class="md-headline">Why this matters if you want to be cited in AI answers</h2>
+      <p class="md-body">If you work on SEO, and by extension AEO or GEO, this gives you concrete data to work with instead of guessing what the model searched. ChatGPT turns a conversational prompt into shorter search queries (the fan-outs), so you can see the exact topics and phrasing your pages need to rank for to even get retrieved.</p>
+      <p class="md-body">Because ChatGPT retrieves more pages than it cites, checking Main sources against More shows whether your page missed the search pool altogether or was fetched and passed over. Separating citations from links mentioned in the text also tells you whether ChatGPT used a page to back a claim or linked it directly inside the answer prose (both carry clicks, unlike an unlinked brand name). Look at how the winning pages structure their answers, along with their entities and publication dates, then test a query again in a clean chat instead of guessing.</p>
+      <!-- Fan-out queries -> won / co-cited / missed domains -> AI answer + feedback loop -->
+      <figure class="block-art reveal-art" role="img" aria-label="Diagram: three fan-out queries split into domains that won the citation, were co-cited, or were missed entirely, the winners converge into the AI answer, and a loop runs from that answer back to the queries.">
+        <svg viewBox="0 0 260 245" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 1. Left column: 3 fan-out queries -->
+          <g class="art-step" style="--d: 40ms; --dx: -12px; --dy: 0px;">
+            <rect x="12" y="22" width="66" height="32" rx="8" fill="currentColor" fill-opacity="0.05"/>
+            <circle cx="23" cy="37" r="2.8" opacity="0.8"/>
+            <path d="M25 39 L27 41" opacity="0.8"/>
+            <path d="M33 38 H68" opacity="0.75"/>
+          </g>
+          <g class="art-step" style="--d: 120ms; --dx: -12px; --dy: 0px;">
+            <rect x="12" y="74" width="66" height="32" rx="8" fill="currentColor" fill-opacity="0.05"/>
+            <circle cx="23" cy="89" r="2.8" opacity="0.8"/>
+            <path d="M25 91 L27 93" opacity="0.8"/>
+            <path d="M33 90 H62" opacity="0.75"/>
+          </g>
+          <g class="art-step" style="--d: 200ms; --dx: -12px; --dy: 0px;">
+            <rect x="12" y="126" width="66" height="32" rx="8" fill="currentColor" fill-opacity="0.05"/>
+            <circle cx="23" cy="141" r="2.8" opacity="0.6"/>
+            <path d="M25 143 L27 145" opacity="0.6"/>
+            <path d="M33 142 H65" opacity="0.55"/>
+          </g>
+          <!-- 2. Query -> domain outcome wires -->
+          <path class="art-step art-draw" pathLength="1" style="--d: 260ms;" d="M78 38 H98" opacity="0.85"/>
+          <path class="art-step art-draw" pathLength="1" style="--d: 320ms;" d="M78 90 H98" opacity="0.65"/>
+          <path class="art-step" style="--d: 380ms; --dx: -6px; --dy: 0px;" d="M78 142 H98" stroke-dasharray="3 3.5" opacity="0.45"/>
+          <!-- 3. Middle column: Won (check), Co-cited (dot), Missed (dashed X) -->
+          <g class="art-step" style="--d: 340ms; --dy: 6px;">
+            <rect x="98" y="22" width="66" height="32" rx="8" fill="currentColor" fill-opacity="0.12"/>
+            <path d="M108 38.5 L111.5 42 L119 34" stroke-width="1.65"/>
+            <path d="M126 38 H154" opacity="0.88"/>
+          </g>
+          <g class="art-step" style="--d: 420ms; --dy: 6px;">
+            <rect x="98" y="74" width="66" height="32" rx="8" fill="currentColor" fill-opacity="0.05"/>
+            <circle cx="112" cy="90" r="3" fill="currentColor" stroke="none" opacity="0.75"/>
+            <path d="M121 90 H152" opacity="0.65"/>
+          </g>
+          <g class="art-step" style="--d: 500ms; --dy: 6px;">
+            <rect x="98" y="126" width="66" height="32" rx="8" stroke-dasharray="3.5 3.5" opacity="0.5"/>
+            <path d="M109 139 L115 145 M115 139 L109 145" opacity="0.65"/>
+            <path d="M122 142 H152" opacity="0.4"/>
+          </g>
+          <!-- 4. Won & co-cited wires converging into AI Answer -->
+          <path class="art-step art-draw" pathLength="1" style="--d: 520ms;" d="M164 38 C175 38 175 62 186 62" opacity="0.85"/>
+          <path class="art-step art-draw" pathLength="1" style="--d: 580ms;" d="M164 90 H186" opacity="0.65"/>
+          <!-- 5. Right column: AI Answer card vertically centered with the 3 rows -->
+          <g class="art-step" style="--d: 640ms; --dx: 12px; --dy: 0px;">
+            <rect x="186" y="34" width="62" height="112" rx="12" fill="currentColor" fill-opacity="0.07"/>
+            <circle cx="198" cy="50" r="2.5" fill="currentColor" stroke="none" opacity="0.85"/>
+            <path d="M205 50 H236" opacity="0.85"/>
+            <path d="M196 66 H238" opacity="0.65"/>
+            <path d="M196 78 H232" opacity="0.65"/>
+            <path d="M196 90 H236" opacity="0.65"/>
+            <rect x="196" y="104" width="32" height="12" rx="6" fill="currentColor" fill-opacity="0.18"/>
+            <rect x="196" y="121" width="38" height="12" rx="6" fill="currentColor" fill-opacity="0.09"/>
+          </g>
+          <!-- 6. Symmetric AEO/GEO feedback loop from AI Answer back to fan-out queries -->
+          <path class="art-step art-draw" pathLength="1" style="--d: 780ms;" d="M217 146 V182 Q217 202 197 202 H65 Q45 202 45 182 V166" opacity="0.72"/>
+          <path class="art-step" style="--d: 920ms; --dy: 6px;" d="M40.5 172 L45 166 L49.5 172" opacity="0.8"/>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="who" aria-labelledby="who-title">
+    <div class="md-wrap">
+      <h2 id="who-title" class="md-headline">Who it's for</h2>
+      <ul class="cards who-grid">
+        <li>
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M3.77 14.82C3.69 14.24 3.16 12.44 3.29 11.31C3.42 10.18 4.02 9.08 4.56 8.03C5.1 6.98 5.66 5.79 6.55 5.02C7.45 4.26 8.74 3.68 9.92 3.44C11.1 3.2 12.45 3.32 13.62 3.58C14.79 3.84 15.95 4.34 16.97 4.98C17.99 5.61 19.12 6.4 19.74 7.39C20.36 8.38 20.5 9.71 20.68 10.91C20.86 12.1 21.12 13.44 20.81 14.58C20.5 15.71 19.63 16.82 18.8 17.72C17.98 18.61 16.94 19.39 15.84 19.94C14.74 20.49 13.43 20.99 12.21 21.03C10.99 21.06 9.67 20.63 8.51 20.16C7.36 19.69 6.21 19.04 5.29 18.19C4.37 17.34 3.43 16.24 3.02 15.08C2.6 13.93 2.69 12.51 2.8 11.26C2.92 10.01 3.57 8.18 3.72 7.56" stroke-width="1.776"/><path d="M8.31 9.41C8.47 9.22 8.88 8.56 9.28 8.3C9.68 8.04 10.24 7.96 10.72 7.84C11.2 7.73 11.69 7.59 12.18 7.6C12.67 7.6 13.19 7.7 13.66 7.87C14.12 8.03 14.57 8.29 14.96 8.59C15.34 8.88 15.7 9.24 15.98 9.64C16.26 10.03 16.51 10.49 16.63 10.96C16.76 11.42 16.77 11.94 16.72 12.41C16.67 12.89 16.52 13.38 16.31 13.82C16.1 14.25 15.82 14.69 15.47 15.03C15.13 15.37 14.69 15.65 14.25 15.87C13.81 16.09 13.32 16.27 12.84 16.37C12.35 16.47 11.82 16.53 11.31 16.49C10.81 16.44 10.27 16.32 9.82 16.1C9.36 15.89 8.93 15.55 8.59 15.19C8.25 14.83 8.01 14.38 7.79 13.95C7.56 13.51 7.32 13.05 7.25 12.58C7.19 12.11 7.36 11.37 7.38 11.12" stroke-width="1.728"/><path d="M12.08 12.02l.01 0" stroke-width="2.48"/></svg></span>
+            <h3 class="md-title">AEO/GEO &amp; SEO specialists</h3>
+          </div>
+          <p class="md-body">Track which queries surface your content in AI answers, and which sources win the citation.</p>
+        </li>
+        <li>
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M4.15 4.31Q12.05 4.67 19.96 4.31Q20.4 9.95 20.13 15.6Q15 15.88 9.88 15.62Q7.78 17.59 5.61 19.47Q5.42 17.47 5.32 15.46Q4.57 15.57 3.8 15.59Q3.8 9.94 4.15 4.31Q5.08 4.38 6.02 4.31" stroke-width="1.808"/></svg></span>
+            <h3 class="md-title">Content strategists</h3>
+          </div>
+          <p class="md-body">See the real questions people ask around your topic, and what the model searched to answer them.</p>
+        </li>
+        <li>
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M2.3 12.21Q12.11 3.96 21.8 12.36" stroke-width="1.632"/><path d="M21.89 11.58Q11.92 19.86 2.27 11.61" stroke-width="1.728"/><path d="M13.66 9.74C13.79 9.88 14.21 10.27 14.44 10.57C14.67 10.88 14.97 11.21 15.04 11.57C15.11 11.92 14.97 12.34 14.87 12.71C14.77 13.08 14.65 13.47 14.41 13.78C14.18 14.09 13.82 14.34 13.46 14.54C13.1 14.75 12.69 14.96 12.27 15.02C11.86 15.08 11.36 15.04 10.96 14.91C10.55 14.78 10.18 14.51 9.85 14.24C9.52 13.97 9.18 13.65 8.98 13.29C8.79 12.93 8.69 12.47 8.67 12.05C8.65 11.64 8.71 11.18 8.87 10.78C9.02 10.38 9.29 9.98 9.61 9.68C9.93 9.37 10.36 9.14 10.79 8.96C11.22 8.79 11.71 8.63 12.18 8.63C12.65 8.62 13.18 8.72 13.61 8.92C14.04 9.12 14.41 9.46 14.74 9.81C15.07 10.15 15.45 10.78 15.59 10.97" stroke-width="1.552"/></svg></span>
+            <h3 class="md-title">Researchers and journalists</h3>
+          </div>
+          <p class="md-body">Check every claim against the sources the answer actually used.</p>
+        </li>
+        <li>
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M6.49 3.04Q6.05 9.23 6.37 15.41" stroke-width="1.728"/><path d="M8.64 19.24C8.55 19.38 8.31 19.86 8.05 20.08C7.79 20.29 7.41 20.46 7.07 20.53C6.73 20.6 6.34 20.55 5.99 20.48C5.63 20.42 5.25 20.34 4.95 20.16C4.64 19.98 4.36 19.7 4.15 19.41C3.94 19.12 3.74 18.77 3.67 18.41C3.6 18.06 3.65 17.66 3.74 17.3C3.83 16.95 4 16.58 4.22 16.28C4.44 15.97 4.74 15.67 5.07 15.47C5.41 15.27 5.83 15.15 6.23 15.1C6.63 15.05 7.08 15.05 7.47 15.16C7.86 15.27 8.27 15.49 8.57 15.75C8.88 16.01 9.12 16.37 9.31 16.74C9.5 17.1 9.68 17.51 9.7 17.91C9.73 18.31 9.63 18.76 9.47 19.15C9.32 19.53 9.09 19.92 8.79 20.23C8.5 20.53 7.89 20.84 7.71 20.96" stroke-width="1.808"/><path d="M18.06 4.03C18.2 4.09 18.67 4.18 18.94 4.34C19.21 4.49 19.48 4.71 19.66 4.96C19.83 5.21 19.89 5.55 19.97 5.85C20.06 6.15 20.17 6.47 20.15 6.78C20.14 7.08 20.03 7.42 19.9 7.7C19.76 7.99 19.56 8.27 19.34 8.5C19.11 8.74 18.84 8.98 18.54 9.11C18.24 9.24 17.87 9.27 17.53 9.29C17.19 9.3 16.82 9.32 16.49 9.22C16.17 9.13 15.85 8.92 15.58 8.7C15.31 8.48 15.06 8.2 14.88 7.89C14.71 7.59 14.56 7.23 14.51 6.88C14.46 6.54 14.51 6.16 14.58 5.81C14.65 5.45 14.74 5.07 14.93 4.76C15.12 4.45 15.41 4.17 15.71 3.95C16.01 3.73 16.37 3.54 16.73 3.43C17.09 3.33 17.5 3.29 17.88 3.32C18.26 3.35 18.83 3.57 19.02 3.62" stroke-width="1.68"/><path d="M17.55 8.48Q17.45 15.9 8.88 17.4" stroke-width="1.536"/></svg></span>
+            <h3 class="md-title">Prompt engineers and developers</h3>
+          </div>
+          <p class="md-body">Debug what the model does with a prompt, query by query.</p>
+        </li>
+        <li>
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M10.29 7.31Q8.52 7.58 6.73 7.71" stroke-width="1.376"/><path d="M7.39 7.49C7.08 7.51 6.07 7.4 5.51 7.61C4.95 7.83 4.49 8.35 4.05 8.78C3.61 9.21 3.13 9.65 2.87 10.18C2.6 10.72 2.45 11.4 2.46 12C2.47 12.6 2.66 13.25 2.92 13.79C3.18 14.34 3.58 14.85 4.03 15.25C4.47 15.64 5.02 15.94 5.58 16.18C6.15 16.41 7.1 16.56 7.41 16.64" stroke-width="1.44"/><path d="M6.76 16.65Q8.19 16.53 9.63 16.6" stroke-width="1.456"/><path d="M13.93 7.66Q15.65 7.79 17.37 7.65" stroke-width="1.44"/><path d="M16.4 7.44C16.72 7.47 17.73 7.45 18.32 7.65C18.91 7.85 19.48 8.22 19.95 8.63C20.43 9.04 20.9 9.54 21.18 10.1C21.47 10.67 21.68 11.38 21.66 12C21.64 12.62 21.34 13.28 21.05 13.83C20.75 14.38 20.35 14.88 19.9 15.3C19.44 15.73 18.91 16.16 18.33 16.37C17.74 16.58 16.72 16.54 16.4 16.57" stroke-width="1.744"/><path d="M17.39 16.56Q15.63 16.36 13.87 16.47" stroke-width="1.6"/><path d="M8.06 12.06Q11.99 12.09 15.91 11.98" stroke-width="1.68"/></svg></span>
+            <h3 class="md-title">Digital PR and link builders</h3>
+          </div>
+          <p class="md-body">See which publications the model cites for a query, so the outreach targets are evidence based.</p>
+        </li>
+        <li>
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M8.87 5.07C9.09 5.07 9.74 5.05 10.17 5.11C10.61 5.16 11.12 5.18 11.5 5.39C11.88 5.61 12.18 6.02 12.43 6.39C12.69 6.76 12.9 7.17 13.04 7.6C13.19 8.04 13.33 8.53 13.3 8.98C13.27 9.44 13.06 9.91 12.85 10.34C12.64 10.77 12.39 11.24 12.04 11.55C11.68 11.86 11.17 12.03 10.71 12.19C10.25 12.34 9.75 12.48 9.26 12.48C8.78 12.49 8.24 12.4 7.77 12.21C7.31 12.03 6.85 11.72 6.48 11.37C6.12 11.01 5.78 10.56 5.58 10.08C5.38 9.61 5.29 9.06 5.27 8.54C5.26 8.02 5.3 7.45 5.48 6.96C5.65 6.47 5.99 6.01 6.35 5.62C6.7 5.22 7.13 4.87 7.6 4.61C8.07 4.35 8.89 4.15 9.15 4.05" stroke-width="1.52"/><path d="M2.75 19.29C2.96 18.82 3.36 17.23 3.99 16.46C4.61 15.68 5.58 15.02 6.5 14.63C7.41 14.24 8.51 14.08 9.5 14.1C10.49 14.13 11.55 14.36 12.44 14.77C13.33 15.19 14.2 15.85 14.84 16.6C15.49 17.35 16.06 18.83 16.3 19.27" stroke-width="1.792"/><path d="M15.9 4.96C16.14 5.06 16.87 5.28 17.29 5.54C17.71 5.8 18.13 6.12 18.42 6.51C18.71 6.91 18.94 7.41 19.04 7.9C19.13 8.39 19.14 8.98 18.98 9.43C18.82 9.89 18.42 10.28 18.09 10.64C17.76 11.01 17.43 11.42 17.01 11.62C16.59 11.83 16.06 11.85 15.57 11.88C15.08 11.9 14.33 11.79 14.08 11.77" stroke-width="1.536"/><path d="M13.88 15.45C14.29 15.39 15.52 15.06 16.34 15.08C17.16 15.1 18.1 15.22 18.82 15.59C19.53 15.96 20.16 16.67 20.65 17.33C21.14 17.99 21.57 19.19 21.76 19.56" stroke-width="1.824"/></svg></span>
+            <h3 class="md-title">Anyone curious</h3>
+          </div>
+          <p class="md-body">See what the model actually did behind your answer.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block tint art" id="why-chatgpt" aria-labelledby="why-chatgpt-title">
+    <div class="md-wrap">
+      <h2 id="why-chatgpt-title" class="md-headline">Why ChatGPT only</h2>
+      <p class="md-body">ChatGPT is by far the most used LLM chatbot, so that's where I pointed the extension. I tried hard to cover Gemini, Copilot and Claude too, but without success; their pages don't expose the fan-out queries in a way I could reliably read. So instead of advertising multi-platform support that isn't there, this does ChatGPT, and does it properly.</p>
+      <p class="md-body">The other reason is the existing extensions themselves. Many are promotional to the point of weird ad banners everywhere, list features they barely have, and carry a creator name that most likely never used the thing. I even got “fan-out queries are not getting published on this platform” inside one of them, which was rude at least. So this page stays lean: if a feature isn't in, it isn't listed.</p>
+      <p class="md-body">
+        One possible con: OpenAI updates ChatGPT often. When the page changes shape, a tool like this can
+        stop catching what it used to, until I work out what changed and patch it.
+      </p>
+      <figure class="block-art art-logos reveal-art" role="img" aria-label="Logos of the assistants that fan out their searches: ChatGPT, Gemini, Copilot and Claude, with ChatGPT highlighted.">
+        <div class="logo-tile is-active art-step" style="--d: 40ms;">
+          <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/chatgpt.svg" alt="" width="34" height="34" loading="lazy">
+          <span class="logo-name">ChatGPT</span>
+        </div>
+        <div class="logo-tile art-step" style="--d: 140ms;">
+          <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/gemini.svg" alt="" width="34" height="34" loading="lazy">
+          <span class="logo-name">Gemini</span>
+        </div>
+        <div class="logo-tile art-step" style="--d: 240ms;">
+          <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/copilot.svg" alt="" width="34" height="34" loading="lazy">
+          <span class="logo-name">Copilot</span>
+        </div>
+        <div class="logo-tile art-step" style="--d: 340ms;">
+          <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/claude.svg" alt="" width="34" height="34" loading="lazy">
+          <span class="logo-name">Claude</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block art" id="privacy" aria-labelledby="privacy-title">
+    <div class="md-wrap">
+      <h2 id="privacy-title" class="md-headline">Privacy and security</h2>
+      <p class="md-body">Your prompts, fan-outs, links, sources, places and entities are stored in your browser's local storage (<code>chrome.storage.local</code>). The extension makes no network requests of its own; it only reads what the ChatGPT page already loads. Nothing is ever sent anywhere.</p>
+
+      <h3 class="md-title">What the permissions are for, in plain language</h3>
+      <dl class="perm-list">
+        <div><dt><code>storage</code></dt><dd>Saves the recorded chats on your device so the panel and the report page can read them.</dd></div>
+        <div><dt><code>tabs</code></dt><dd>Lets the panel track which tab holds the open chat, open Google/Bing/source links, and jump back to the chat.</dd></div>
+        <div><dt><code>scripting</code> + <code>activeTab</code></dt><dd>Injects a one-shot fetcher inside the active ChatGPT tab to scan the current conversation.</dd></div>
+        <div><dt><code>sidePanel</code></dt><dd><strong>(Chrome only)</strong> Opens the panel UI when you click the toolbar icon.</dd></div>
+        <div><dt>Host access</dt><dd>Only <code>https://chatgpt.com/*</code> and <code>https://chat.openai.com/*</code> are read. No other site, ever.</dd></div>
+      </dl>
+
+      <h3 class="md-title">What it never does</h3>
+      <ul class="never">
+        <li>Makes network requests of its own</li>
+        <li>Uses accounts, sign-in, or analytics</li>
+        <li>Talks to third-party services</li>
+        <li>Reads any site other than ChatGPT</li>
+        <li>Sends anything off your device</li>
+      </ul>
+
+      <p class="md-body">You can inspect, export (JSON, CSV or Markdown) or delete all recorded data at any time from the report page. Full details: the <a href="/ak/chatgpt-query-fan-out-browser-tool/chrome/policy">Chrome privacy policy</a> and the <a href="/ak/chatgpt-query-fan-out-browser-tool/firefox/policy">Firefox privacy policy</a>.</p>
+      <!-- Local browser vault + on-device storage stack + blocked outbound network gate -->
+      <figure class="block-art reveal-art" role="img" aria-label="Diagram: your prompts, fan-outs and links stacked inside a local browser vault behind a shield, next to an outbound network gate that stays shut, with a verified badge in the corner.">
+        <svg viewBox="0 0 260 250" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 1. Local browser / device container -->
+          <g class="art-step" style="--d: 40ms; --dy: 10px;">
+            <rect x="14" y="24" width="164" height="200" rx="16" fill="currentColor" fill-opacity="0.03"/>
+            <path d="M14 52 H178" opacity="0.55"/>
+            <rect x="28" y="33" width="42" height="10" rx="5" fill="currentColor" fill-opacity="0.12"/>
+          </g>
+          <!-- 2. Shield boundary inside local browser -->
+          <path class="art-step art-draw" pathLength="1" style="--d: 180ms;" d="M96 68 L148 87 V130 C148 159 125 182 96 196 C67 182 44 159 44 130 V87 Z" fill="currentColor" fill-opacity="0.04"/>
+          <!-- 3. Local storage database stack assembling inside shield -->
+          <g class="art-step" style="--d: 320ms; --dy: -8px;">
+            <ellipse cx="96" cy="108" rx="22" ry="7" fill="currentColor" fill-opacity="0.1"/>
+          </g>
+          <g class="art-step" style="--d: 410ms; --dy: -8px;">
+            <path d="M74 108 V124 C74 128 118 128 118 124 V108" opacity="0.85"/>
+          </g>
+          <g class="art-step" style="--d: 500ms; --dy: -8px;">
+            <path d="M74 124 V140 C74 144 118 144 118 140 V124" opacity="0.7"/>
+          </g>
+          <!-- 4. Outbound cloud + blocked gate -->
+          <g class="art-step" style="--d: 560ms; --dx: 10px; --dy: 0px;">
+            <path d="M222 132 H246 C250 132 252 126 248 122 C248 115 241 111 235 113 C231 107 220 109 218 117 C214 118 214 132 222 132 Z" opacity="0.4"/>
+          </g>
+          <path class="art-step" style="--d: 610ms; --dx: -6px; --dy: 0px;" d="M178 122 H194" stroke-dasharray="3 4" opacity="0.65"/>
+          <g class="art-step" style="--d: 680ms; --dy: 0px;">
+            <path d="M204 102 V142" opacity="0.5"/>
+            <circle cx="204" cy="122" r="9.5" fill="#ffffff" stroke="#a6431e"/>
+            <path d="M200.5 118.5 L207.5 125.5 M207.5 118.5 L200.5 125.5" stroke="#a6431e" stroke-width="1.5"/>
+          </g>
+          <!-- 5. Verified check badge at bottom-right corner -->
+          <g class="art-step" style="--d: 760ms; --dy: 6px;">
+			<g transform="translate(156, 202)">
+			  <circle cx="0" cy="0" r="13" fill="#ffffff" stroke="none"/>
+			  <circle cx="0" cy="0" r="13" fill="currentColor" fill-opacity="0.14"/>
+			  <path d="M-5.5 0.5 L-2 4 L5.5 -4" stroke-width="1.75"/>
+			</g>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block cta-section" id="browser" aria-labelledby="cta-title">
+    <div class="md-wrap">
+      <div class="cta-panel">
+        <h2 id="cta-title" class="md-headline">Ready to see what ChatGPT actually searches?</h2>
+        <p class="md-body">Free, local, no account. Pick your browser and open your next chat.</p>
+        <div class="browser-cards-wrap">
+          <figure class="firefox-shot" aria-hidden="true">
+            <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/fox.webp" alt="" width="1536" height="864" loading="lazy">
+          </figure>
+          <ul class="browser-cards">
+            <li class="browser-card chrome">
+              <img class="mascot" src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/chrome/chrome.svg" alt="" aria-hidden="true" width="150" height="150">
+              <h3>
+                <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/chrome/chrome.svg" alt="" width="26" height="26">
+                Chrome
+              </h3>
+              <p class="md-body">Opens as a side panel. Requires Chrome 114 or newer.</p>
+              <div class="card-actions">
+                <a class="btn btn-chrome" href="https://chromewebstore.google.com/detail/TODO" rel="noopener">Add to Chrome</a>
+                <a class="btn outlined" href="/ak/chatgpt-query-fan-out-browser-tool/chrome">Chrome details</a>
+              </div>
+            </li>
+            <li class="browser-card firefox">
+              <img class="mascot" src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/firefox.svg" alt="" aria-hidden="true" width="150" height="150">
+              <h3>
+                <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/firefox.svg" alt="" width="26" height="26">
+                Firefox
+              </h3>
+              <p class="md-body">Opens in the Firefox sidebar. Requires Firefox 140 or newer.</p>
+              <div class="card-actions">
+                <a class="btn btn-firefox" href="https://addons.mozilla.org/en-US/firefox/addon/TODO/" rel="noopener">Add to Firefox</a>
+                <a class="btn outlined" href="/ak/chatgpt-query-fan-out-browser-tool/firefox">Firefox details</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="postfooter">
+      <span class="postfooter-mark">ak</span>
+      <div class="postfooter-top">
+        <div class="postfooter-topics">
+          <span class="postfooter-topics-label">Follow the 🐰 <span>›</span></span>
+          <nav class="postfooter-tags">
+            <a href="https://alexanderkyriakou.eu/thoughts/tools">tools</a>
+            <a href="https://alexanderkyriakou.eu/thoughts/seo">seo</a>
+            <a href="https://alexanderkyriakou.eu/thoughts/data">data</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="postfooter-bottom">
+        <div class="postfooter-info">
+          <p>Author is I, <a href="https://alexanderkyriakou.eu/">Alexander Kyriakou</a></p>
+          <p class="postfooter-assistants">
+            <span class="postfooter-proofreader">Code assistants<button type="button" class="postfooter-info-trigger" aria-label="About the code assistants" aria-describedby="assistant-tooltip">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="8" cy="8" r="6.5" /> <path d="M8 7.5v4" /> <circle cx="8" cy="5" r="0.55" fill="currentColor" stroke="none" /> </svg>
+              </button><span class="postfooter-tooltip" id="assistant-tooltip" role="tooltip">This page and the extension were built by Alexander Kyriakou with Mistral Large 4 and Gemini Hydrogen as teammates. The output was reviewed and edited by me.</span></span>, Mistral Large 4 · Gemini Hydrogen
+          </p>
+          <p class="postfooter-dates">
+            <span>
+              <span>Published</span>
+              <time datetime="2026-11-30">Nov 30, 2026</time>
+            </span>
+          </p>
+        </div>
+        <div class="postfooter-share">
+          <button type="button" title="Copy page URL">
+            <span class="postfooter-share-label">Share me</span>
+            <span class="link-copied">Link copied <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible" aria-hidden="true"><path d="M5.9 12.16C5.7 11.96 4.99 11.46 4.69 11C4.39 10.54 4.17 9.94 4.1 9.39C4.04 8.83 4.08 8.17 4.29 7.66C4.49 7.15 4.93 6.69 5.33 6.3C5.73 5.92 6.19 5.57 6.69 5.35C7.19 5.12 7.79 4.92 8.33 4.93C8.87 4.95 9.44 5.21 9.93 5.46C10.42 5.72 10.95 6.03 11.28 6.45C11.61 6.87 11.79 7.46 11.91 7.98C12.04 8.51 12.03 9.34 12.05 9.61"/><path d="M11.7 9.5C11.75 9.22 11.78 8.34 11.98 7.83C12.17 7.33 12.5 6.85 12.86 6.46C13.22 6.06 13.66 5.69 14.13 5.47C14.61 5.25 15.18 5.13 15.71 5.13C16.23 5.12 16.79 5.25 17.27 5.45C17.75 5.65 18.2 5.98 18.59 6.34C18.98 6.71 19.43 7.14 19.61 7.63C19.79 8.12 19.71 8.73 19.68 9.28C19.65 9.83 19.65 10.44 19.42 10.93C19.19 11.41 18.49 11.98 18.3 12.19"/><path d="M5.25 11.68Q8.32 15.78 11.98 19.36Q15.21 15.38 18.68 11.6"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </footer>
+</main>
+
+<footer>
+  <div class="footer">
+      <div class="f-container">
+          <div class="f-groups">
+                  <div class="wcities">
+                    <p>Walkable cities prioritize people's communities and quality of life over cars. Let's embrace them.</p>
+                  </div>
+                  <div class="f-group-2">
+                      <ul class="f-socials">
+                        <li><a href="https://www.linkedin.com/in/alexanderkyriakou/" title="Alexander Kyriakou on Linkedin" target="_blank" rel="me noopener noreferrer"><svg width="80px" height="80px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path d="M12 9.55C12.917 8.613 14.111 8 15.5 8a5.5 5.5 0 0 1 5.5 5.5V21h-2v-7.5a3.5 3.5 0 0 0-7 0V21h-2V8.5h2v1.05zM5 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm-1 2h2V21H4V8.5z"/> </g> </svg></a></li>
+                        <li><a href="https://www.facebook.com/kyriakoualexander/" title="Alexander Kyriakou on Facebook" target="_blank" rel="me noopener noreferrer"><svg width="80px" height="80px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path fill-rule="nonzero" d="M13 9h4.5l-.5 2h-4v9h-2v-9H7V9h4V7.128c0-1.783.186-2.43.534-3.082a3.635 3.635 0 0 1 1.512-1.512C13.698 2.186 14.345 2 16.128 2c.522 0 .98.05 1.372.15V4h-1.372c-1.324 0-1.727.078-2.138.298-.304.162-.53.388-.692.692-.22.411-.298.814-.298 2.138V9z"/> </g> </svg></a></li>
+                        <li><a href="https://alexanderkyriakou.eu/contact" title="Contact Alexander Kyriakou"><svg width="80px" height="80px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path d="M5.455 15L1 18.5V3a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v12H5.455zm-.692-2H16V4H3v10.385L4.763 13zM8 17h10.237L20 18.385V8h1a1 1 0 0 1 1 1v13.5L17.545 19H9a1 1 0 0 1-1-1v-1z"/> </g> </svg></a></li>
+                      </ul>
+                  </div>
+          </div>
+      </div>
+      <div class="footer-scene">
+        <picture>
+          <source media="(width < 768px)" srcset="https://alexanderkyriakou.eu/assets/images/footer_bg-mobile.png" />
+          <source media="(width >= 768px)" srcset="https://alexanderkyriakou.eu/assets/images/footer_bg.webp" />
+          <img draggable="false" class="footer-bg" src="https://alexanderkyriakou.eu/assets/images/footer_bg.webp" loading="lazy" width="1348" height="266" alt="Illustration of a city outline, transparent">
+        </picture>
+        <img draggable="false" class="footer-bg-three" src="https://alexanderkyriakou.eu/assets/images/calvin-hobbes-transparent.webp" width="366" height="206" loading="lazy" alt="Calvin and Hobbes dancing together, transparent">
+
+        <a class="footer-bg-four" href="#top">
+        <img src="https://alexanderkyriakou.eu/assets/images/calvin-baloon.webp" width="68" height="119" alt="Going up?" draggable="false" loading="lazy"><span class="bubble"><span class="bubble-text">Going up? Tickle me</span></span></a>
+      </div>
+
+        <img draggable="false" class="footer-bg-one" src="https://alexanderkyriakou.eu/assets/images/mf-bicycle.webp" width="500" height="500" loading="lazy" alt="Woman and a man riding a bicycle, animated, transparent">
+
+        <img draggable="false" class="footer-bg-two" src="https://alexanderkyriakou.eu/assets/images/city-cyclist.gif" width="300" height="330" loading="lazy" alt="Cyclist riding a city bike with book attached, animated, transparent">
+
+      </div>
+
+      <div class="copyright">
+         Handcrafted by Alexander Kyriakou <span class="copyright-symbol">©</span> <span id="copy-year"></span><br/><a href="https://github.com/alexanderkyriakou/alexanderkyriakou.eu" title="Snoop around on GitHub" target="_blank" rel="noopener">Source code on GitHub</a> · <a href="https://alexanderkyriakou.eu/licensing" title="Licensing and copyright for alexanderkyriakou.eu" target="_blank">Licensing</a>
+      </div>
+</footer>
+
+<script defer src="https://alexanderkyriakou.eu/assets/js/main.js"></script>
+<script defer src="https://alexanderkyriakou.eu/assets/js/balloon-pop.js"></script>
+<script>
+  // Same button style everywhere; the store button for the other browser is slightly greyed out.
+  var ua = navigator.userAgent;
+  function muteOther(keep) {
+    if (!keep) return;
+    document.querySelectorAll('.btn-chrome, .btn-firefox').forEach(function (b) {
+      if (!b.classList.contains(keep)) b.classList.add('is-muted');
+    });
+  }
+  if (/firefox/i.test(ua)) muteOther('btn-firefox');
+  else if (/chrome|chromium|edg/i.test(ua)) muteOther('btn-chrome');
+
+  // Scroll build-up for section artwork
+  if (document.documentElement.classList.contains('io-ready')) {
+    var artTargets = document.querySelectorAll('.reveal-art');
+    var artObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        artObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.18 });
+    artTargets.forEach(function (el) { artObserver.observe(el); });
+  }
+
+  // Demo clips: lazyloaded near the viewport, poster with a centred play button until
+  // playback, at which point the native control bar takes over.
+  document.querySelectorAll('.video-stage').forEach(function (stage) {
+    var video = stage.querySelector('.demo-video');
+    if (!video) return;
+
+    var loadClip = function () {
+      video.poster = video.dataset.poster;
+      video.src = video.dataset.src;
+      video.preload = 'metadata';
+      video.load();
+    };
+    var showPlayer = function () {
+      video.controls = true;
+      stage.classList.add('is-playing');
+    };
+
+    if ('IntersectionObserver' in window) {
+      var clipObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          loadClip();
+          clipObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: '400px 0px' });
+      clipObserver.observe(stage);
+    } else {
+      loadClip();
+    }
+
+    var playButton = stage.querySelector('.demo-play');
+    if (playButton) {
+      playButton.addEventListener('click', function () {
+        showPlayer();
+        var started = video.play();
+        if (started && started.catch) started.catch(function () {});
+      });
+    }
+    video.addEventListener('play', showPlayer);
+  });
+</script>
+
+</body>
+</html>

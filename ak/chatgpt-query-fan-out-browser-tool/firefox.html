@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ChatGPT Query Fan-Out, Citations and Sources Recorder for Firefox</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="See the hidden searches behind every ChatGPT answer. Free Firefox sidebar: fan-outs, cited vs. mentioned links and sources with dates, all stored locally.">
+  <meta name="author" content="Alexander Kyriakou">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox">
+  <link rel="alternate" type="text/markdown" href="https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox.md" title="ChatGPT Query Fan-Out Extractor for Firefox - Markdown">
+
+  <link rel="stylesheet" href="https://alexanderkyriakou.eu/assets/css/main.css">
+  <link rel="stylesheet" href="https://alexanderkyriakou.eu/assets/css/thoughts.css">
+
+  <link rel="preload" href="https://alexanderkyriakou.eu/assets/fonts/commissioner-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://alexanderkyriakou.eu/assets/fonts/commissioner-medium-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://alexanderkyriakou.eu/assets/fonts/commissioner-semibold-600.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="me" href="https://www.linkedin.com/in/alexanderkyriakou">
+  <link rel="me" href="https://www.facebook.com/kyriakoualexander/">
+  <link rel="me" href="https://bsky.app/profile/alexanderkyriakou.eu">
+  <link rel="me" href="https://x.com/alkyriakou">
+
+  <link rel="icon" href="https://alexanderkyriakou.eu/assets/images/favicon/favicon.svg">
+  <link rel="icon" href="https://alexanderkyriakou.eu/favicon.ico">
+  <link rel="apple-touch-icon" sizes="512x512" href="https://alexanderkyriakou.eu/assets/images/favicon/apple-touch-icon.png">
+
+  <!--og tags start-->
+  <meta property="og:title" content="ChatGPT Query Fan-Out Viewer for Firefox: the sidebar build"/>
+  <meta property="og:description" content="See the hidden searches behind every ChatGPT answer. Free Firefox sidebar: fan-outs, cited vs. mentioned links and sources with dates, all stored locally."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Alexander Kyriakou"/>
+  <meta property="og:url" content="https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox"/>
+  <meta property="og:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/og/flock-pigeons-flying-over-lake-antonis-tritsis-park-november-2026.jpg"/>
+  <meta property="og:image:alt" content="A flock of pigeons and doves with white, brown, and grey plumage flying with spread wings above a rippling lake lined with tall green and brown reeds and shrubs at Antonis Tritsis Park in November 2026. Firefox logo at the top right corner."/>
+  <!--og tags end-->
+
+  <!--twitter tags start-->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ChatGPT Query Fan-Out Viewer for Firefox: the sidebar build">
+  <meta name="twitter:description" content="See the hidden searches behind every ChatGPT answer. Free Firefox sidebar: fan-outs, cited vs. mentioned links and sources with dates, all stored locally.">
+  <meta name="twitter:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/og/firefox/og/flock-pigeons-flying-over-lake-antonis-tritsis-park-november-2026.jpg">
+  <meta name="twitter:dnt" content="on">
+  <!--twitter tags end-->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#page",
+        "url": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox",
+        "name": "ChatGPT Query Fan-Out, Citations and Sources Recorder for Firefox",
+        "description": "See the hidden searches behind every ChatGPT answer. Free Firefox sidebar: fan-outs, cited vs. mentioned links and sources with dates, all stored locally.",
+        "inLanguage": "en",
+        "datePublished": "2026-11-30",
+        "dateModified": "2026-11-30",
+        "author": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/#website"
+        },
+        "mainEntity": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#app"
+        },
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#app"
+        },
+        "breadcrumb": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#breadcrumb"
+        },
+        "hasPart": [
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#setup"
+          },
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#troubleshooting"
+          }
+        ],
+        "relatedLink": [
+          "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox/policy"
+        ],
+        "primaryImageOfPage": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#image-og-photo"
+        },
+        "image": [
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#image-og-photo"
+          },
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#image-report-page"
+          }
+        ],
+        "video": [
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#video-report-page"
+          }
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "SEO and AEO/GEO practitioners, content strategists and site owners working in Firefox 140 or newer"
+        },
+        "keywords": "ChatGPT query fan-out, Firefox sidebar, ChatGPT citations, cited vs mentioned links, ChatGPT sources, AEO, GEO, AI search visibility, Firefox extension, sidebar_action",
+        "copyrightHolder": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightYear": 2026,
+        "license": "https://alexanderkyriakou.eu/licensing",
+        "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+        "creditText": "Original page content © 2026 Alexander Kyriakou."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "ak",
+            "item": "https://alexanderkyriakou.eu/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Query Fan-Out Extractor for ChatGPT",
+            "item": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Firefox",
+            "item": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#app",
+        "url": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox",
+        "name": "Query Fan-Out, Sources & Citations Viewer for ChatGPT - Firefox sidebar",
+        "alternateName": "ChatGPT Query Fan-Out, Citations and Sources Viewer",
+        "description": "Free browser extension that records what ChatGPT searches before it answers, inside the Firefox sidebar: the query fan-outs behind each prompt, cited versus merely mentioned links, the full fetched source list with dates, map places and named entities. Captured from Firefox as the answer streams, kept in the extension's own local storage, with no account and no outbound requests.",
+        "applicationCategory": "BrowserApplication",
+        "applicationSubCategory": "AI search visibility (AEO/GEO) and technical SEO - Firefox sidebar extension",
+        "operatingSystem": "Firefox 140+ (sidebar)",
+        "browserRequirements": "Requires Firefox 140+ for sidebar_action. No account, nothing to configure.",
+        "softwareVersion": "1.0.0",
+        "releaseNotes": "1.0.0 (30 Nov 2026): Initial Firefox release",
+        "permissions": "storage - Keeps recorded chats in this Firefox profile, so the sidebar and the report page still have them after a restart.; tabs - Tells the sidebar which tab holds the chat, opens Google, Bing, a new chat or a cited source, and brings you back to the conversation afterwards.; scripting + activeTab - Runs a one-shot reader inside the active ChatGPT tab when you scan or press ⟳, so the finished conversation can be read in full.; sidebar_action - Firefox's own API for putting the extension in the sidebar, the same surface Bookmarks and History use.; Host access - Explicitly restricted to https://chatgpt.com/* and https://chat.openai.com/*. Removing the add-on takes its local storage with it (export first). Anyone with access to this OS or Firefox profile can read the report. No account, analytics, telemetry or third-party server calls.",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR",
+          "url": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox"
+        },
+        "installUrl": [
+          "https://addons.mozilla.org/en-US/firefox/addon/TODO/"
+        ],
+        "screenshot": [
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#image-report-page"
+          }
+        ],
+        "featureList": [
+          "Docked & resizable - Drag Firefox's splitter wider when a query runs long or a URL needs room, and narrow it when the answer deserves the width.",
+          "Left or right, your call - Firefox parks sidebars on the left by default. You can switch the side to the right if you want to, and it stays there for every session after.",
+          "Live badge counter - The toolbar button carries the fan-out count for the chat tab you are on, to indulge your curiosity in a glance.",
+          "Synced theme - System, Light or Dark in one click, and the choice follows you into the report tab as well.",
+          "Actionable rows & tab jump - Copy any query, run it on Google or Bing, or re-run it in a clean ChatGPT tab and compare what comes back; then jump straight from the panel to the source chat.",
+          "Live stats strip - Chats, prompts, fan-outs, fan-outs per prompt and the domains cited most. It recalculates as you filter.",
+          "Cross-chat filter - One box searches prompt text, fan-out queries, URLs, domains, page titles and entity names at the same time.",
+          "Per-prompt breakdown - Where each query came from (model, stream/API or the visible interface), cited links grouped by domain with the first citation in bold, text-only mentions, fetched sources with their latest dates, map places, entities and the raw JSON.",
+          "Export & deep links - Filtered or full datasets out to JSON, CSV or Markdown, a single chat or all of them deleted, and a link back for every chat."
+        ],
+        "softwareHelp": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#setup"
+        },
+        "author": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "publisher": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightHolder": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightYear": 2026,
+        "license": "https://alexanderkyriakou.eu/licensing",
+        "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+        "creditText": "Original software © 2026 Alexander Kyriakou. ChatGPT, Firefox and other product names are trademarks of their respective owners.",
+        "mainEntityOfPage": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#page"
+        },
+        "usageInfo": "https://alexanderkyriakou.eu/assets/licenses/chatgpt-query-fan-out-browser-tool-LICENSE.md"
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#setup",
+        "url": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#setup",
+        "name": "Setting it up in Firefox",
+        "description": "Installing the extension in Firefox: add it from the store, pin its icon, then open chatgpt.com signed in so the Firefox sidebar can capture the open chat.",
+        "totalTime": "PT2M",
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#app"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#page"
+        },
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Add it from addons.mozilla.org",
+            "text": "Add it from addons.mozilla.org. You need Firefox 140+."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Find its icon in the toolbar",
+            "text": "Find its icon in the toolbar. A fresh install sometimes places new ones in the Extensions menu, pin it if so."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "The sidebar opens once when installation finishes",
+            "text": "The sidebar opens once when installation finishes. Close it whenever you like, keep it on the left or move it to the right."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Open chatgpt.com and sign in",
+            "text": "Open chatgpt.com and sign in. Click the icon to fetch the chat you already have open, else use manual refresh."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#troubleshooting",
+        "url": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#issues",
+        "name": "Compatibility & when something looks off",
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#app"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#page"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "The sidebar never appeared",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It opens once when installation finishes, then stays wherever you last left it. Click the add-on's toolbar icon; if that icon is not there, look in the puzzle-shaped Extensions menu and pin it, or open it from Alt: View → Sidebar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "It sits on the left and you read on the right",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the sidebar's own menu (or Customize Sidebar) and switch the side to the right, or set sidebar.position_start to false in about:config. The preference covers every sidebar in Firefox."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Sources or dates are missing after a live chat",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Wait for the answer to finish streaming, then click ⟳ once in the panel header. That rescan is what reads sources, dates, places and entities out of the stored conversation payload."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Nothing new has been captured after a ChatGPT update",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OpenAI reshapes the ChatGPT front-end often, and the extractors can end up reading a page that no longer looks the same. Check the update log for a newer version."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Panel says “Open a ChatGPT chat to see live data”",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Host access is locked to chatgpt.com and chat.openai.com, so any other tab is out of scope by design. The panel loads the latest chat it has, if there is one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Using LibreWolf, Waterfox, Floorp or Zen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They are all Gecko builds and the add-on may well run there, but it is built and tested for Firefox 140 or newer only. Treat the other browsers as untested rather than supported."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#image-og-photo",
+        "contentUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/og/flock-pigeons-flying-over-lake-antonis-tritsis-park-november-2026.jpg",
+        "name": "Pigeons and doves over the lake at Antonis Tritsis Park",
+        "caption": "A flock of pigeons and doves with white, brown, and grey plumage flying with spread wings above a rippling lake lined with tall green and brown reeds and shrubs at Antonis Tritsis Park in November 2026. Firefox logo at the top right corner.",
+        "encodingFormat": "image/jpeg",
+        "width": {
+          "@type": "QuantitativeValue",
+          "value": 1719,
+          "unitText": "px"
+        },
+        "height": {
+          "@type": "QuantitativeValue",
+          "value": 900,
+          "unitText": "px"
+        },
+        "representativeOfPage": true,
+        "creator": {
+          "@type": "Person",
+          "name": "Antonia Garifalou",
+          "jobTitle": "Pet Care Nutrition Consultant",
+          "url": "https://www.pet-astero.gr/pages/%CE%B3%CE%B1%CF%81%CF%85%CF%86%CE%AC%CE%BB%CE%BF%CF%85-%CE%B1%CE%BD%CF%84%CF%89%CE%BD%CE%AF%CE%B1-pet-care-nutrition-consultant"
+        },
+        "creditText": "Photo by Antonia Garifalou",
+        "license": "https://alexanderkyriakou.eu/licensing",
+        "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Antonis Tritsis Park, Athens"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#page"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#image-report-page",
+        "contentUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-toolfirefox/chatgpt-query-fan-out-extension-chrome-report-page-demo-thumbnail.avif",
+        "name": "The report page in the Firefox sidebar",
+        "caption": "Screen recording of the report page: a filter field and the Export JSON, CSV and Markdown buttons above a stats strip counting 3 chats, 12 prompts, 12 fan-outs and the top cited domains, then the Heavy Chewer Toys chat opened to its prompt about dog toys that survive a heavy chewer, showing that prompt's single query fan-out beside a panel of 2 mentioned links above 24 sources with their dates.",
+        "encodingFormat": "image/avif",
+        "width": {
+          "@type": "QuantitativeValue",
+          "value": 1560,
+          "unitText": "px"
+        },
+        "height": {
+          "@type": "QuantitativeValue",
+          "value": 1284,
+          "unitText": "px"
+        },
+        "creator": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightHolder": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightYear": 2026,
+        "copyrightNotice": "© 2026 Alexander Kyriakou",
+        "creditText": "Alexander Kyriakou",
+        "license": "https://alexanderkyriakou.eu/licensing",
+        "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#app"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#page"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#video-report-page",
+        "name": "Demo: the report page, filterable and exportable",
+        "description": "Screen recording of the report page: a filter field and the Export JSON, CSV and Markdown buttons above a stats strip counting 3 chats, 12 prompts, 12 fan-outs and the top cited domains, then the Heavy Chewer Toys chat opened to its prompt about dog toys that survive a heavy chewer, showing that prompt's single query fan-out beside a panel of 2 mentioned links above 24 sources with their dates.",
+        "contentUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-toolfirefox/chatgpt-query-fan-out-extension-chrome-report-page-demo.webm",
+        "thumbnailUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/chatgpt-query-fan-out-browser-toolfirefox/chatgpt-query-fan-out-extension-chrome-report-page-demo-thumbnail.avif",
+        "encodingFormat": "video/webm",
+        "width": {
+          "@type": "QuantitativeValue",
+          "value": 1560,
+          "unitText": "px"
+        },
+        "height": {
+          "@type": "QuantitativeValue",
+          "value": 1284,
+          "unitText": "px"
+        },
+        "inLanguage": "en",
+        "creator": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "publisher": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightHolder": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "copyrightYear": 2026,
+        "copyrightNotice": "© 2026 Alexander Kyriakou",
+        "creditText": "Alexander Kyriakou",
+        "license": "https://alexanderkyriakou.eu/licensing",
+        "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#app"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#page"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --md-brand: #ff7139;
+      --md-primary: #5b2acb;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #ffe2d3;
+      --md-on-primary-container: #5c1f02;
+      --md-secondary: #6b5563;
+      --md-secondary-container: #fdf0e9;
+      --md-on-secondary-container: #3f1d0b;
+      --md-surface: #ffffff;
+      --md-on-surface: #16191d;
+      --md-surface-variant: #e9e7ee;
+      --md-on-surface-variant: #464b53;
+      --md-surface-container-lowest: #ffffff;
+      --md-surface-container-low: #fbfaf9;
+      --md-surface-container: #f4f2f1;
+      --md-outline: #7b8492;
+      --md-outline-variant: #e3e0e6;
+      --md-hairline: rgba(15, 23, 42, 0.075);
+      --md-inverse-surface: #2f3133;
+      --md-inverse-on-surface: #f1f0f4;
+
+      --fx-orange: #ff7139;
+      --fx-amber: #ffb13c;
+      --fx-purple: #9059ff;
+      --fx-violet: #592acb;
+      --fx-blue: #0060df;
+      --fx-green: #058b00;
+
+      --md-chip-earth: #d97a54;
+      --md-chip-teal: #2ea1a1;
+      --md-chip-indigo: #6363d6;
+      --md-chip-pink: #cc6e99;
+      --md-chip-amber: #c98f3b;
+
+      --chatgpt-bubble: #e7f3fe;
+      --chatgpt-text: #0c274a;
+
+      --md-shape-xs: 4px;
+      --md-shape-sm: 8px;
+      --md-shape-md: 12px;
+      --md-shape-lg: 16px;
+      --md-shape-xl: 24px;
+
+      --md-elev-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 2px 6px rgba(15, 23, 42, 0.03);
+      --md-elev-2: 0 2px 6px rgba(15, 23, 42, 0.05), 0 10px 24px -6px rgba(15, 23, 42, 0.08);
+      --md-elev-3: 0 6px 16px rgba(15, 23, 42, 0.08), 0 20px 36px -10px rgba(15, 23, 42, 0.12);
+
+      --md-font: 'Commissioner', system-ui, -apple-system, sans-serif;
+      --md-serif: 'STIX Two Text', Georgia, serif;
+      --md-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      --md-ease: cubic-bezier(0.22, 0.7, 0.25, 1);
+      --md-wrap: 1120px;
+      --md-focus: #0060df;
+    }
+
+    main { overflow-x: clip; }
+
+    main > section {
+      font-family: var(--md-font);
+      background: var(--md-surface);
+      color: var(--md-on-surface);
+      font-size: 1rem;
+      line-height: 1.5;
+      letter-spacing: 0.15px;
+      scroll-margin-top: 0;
+    }
+    .md-wrap { max-width: var(--md-wrap); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+
+    .skip-link {
+      position: absolute; inset-inline-start: 1rem; top: -4rem;
+      font-family: var(--md-font); text-decoration: none;
+      background: var(--md-inverse-surface); color: var(--md-inverse-on-surface);
+      padding: 0.5rem 1rem; border-radius: var(--md-shape-sm); z-index: 10;
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus { top: 1rem; }
+
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--md-focus); outline-offset: 2px; border-radius: var(--md-shape-xs);
+    }
+    main > section code {
+      font-family: var(--md-mono); font-size: 0.84em;
+      background: var(--md-surface-container); color: var(--md-on-surface);
+      border: 1px solid var(--md-outline-variant);
+      padding: 0.1em 0.42em; border-radius: var(--md-shape-xs);
+    }
+
+    /* Typography */
+    .md-display {
+      font-size: clamp(1.75rem, 3.1vw, 2.55rem);
+      line-height: 1.12; letter-spacing: -0.02em; font-weight: 600;
+      margin: 0 0 1.15rem; text-wrap: balance;
+    }
+    .md-headline {
+      font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+      line-height: 1.2; letter-spacing: -0.018em; font-weight: 600;
+      margin: 0 0 0.85rem; text-wrap: balance;
+    }
+    .md-title {
+      font-size: 1.06rem; line-height: 1.38; font-weight: 600;
+      margin: 0 0 0.4rem; color: var(--md-on-surface);
+    }
+    h3.md-title { font-size: 1.16rem; }
+    .card-head .md-title { font-size: 1.04rem; margin: 0; }
+    .md-body {
+      font-size: 1rem; line-height: 1.64; color: var(--md-on-surface-variant);
+      margin: 0 0 0.95rem; max-width: 44em; text-wrap: pretty;
+    }
+
+    /* Entrance animations */
+    @keyframes lp-enter {
+      from { opacity: 0; transform: translate3d(0, 18px, 0); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes lp-fan-wire {
+      from { stroke-dashoffset: 1; opacity: 0; }
+      to   { stroke-dashoffset: 0; opacity: 0.42; }
+    }
+    @keyframes lp-fan-row {
+      from { opacity: 0; transform: translate3d(8px, 0, 0); }
+      to   { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy { animation: lp-enter 680ms var(--md-ease) 80ms both; }
+      .hero-browser { animation: lp-enter 740ms var(--md-ease) 180ms both; }
+      .hero-fox { animation: lp-enter 720ms var(--md-ease) 420ms both; }
+      .fan-item .fan-wire {
+        stroke-dasharray: 1;
+        animation: lp-fan-wire 500ms var(--md-ease) calc(340ms + var(--i, 0) * 60ms) both;
+      }
+      .fan-item .fan-pill {
+        animation: lp-fan-row 460ms var(--md-ease) calc(380ms + var(--i, 0) * 60ms) both;
+      }
+    }
+
+    /* Hero: Firefox logo gradient wash + 64px architectural grid */
+    .hero {
+      position: relative;
+      padding-block: clamp(2.5rem, 6.5vw, 5.25rem) clamp(3rem, 7vw, 5.25rem);
+      background-color: var(--md-surface);
+      background-image:
+        radial-gradient(56% 62% at 82% 24%, rgba(255, 113, 57, 0.14), rgba(255, 113, 57, 0) 70%),
+        radial-gradient(34% 38% at 10% 82%, rgba(144, 89, 255, 0.085), rgba(144, 89, 255, 0) 70%),
+        radial-gradient(28% 34% at 24% 8%, rgba(255, 177, 60, 0.12), rgba(255, 177, 60, 0) 70%),
+        repeating-linear-gradient(90deg, rgba(68, 71, 77, 0.04) 0 1px, transparent 1px 64px),
+        repeating-linear-gradient(180deg, rgba(68, 71, 77, 0.04) 0 1px, transparent 1px 64px),
+        linear-gradient(180deg, #fdf7f3 0%, #fefbf9 68%, var(--md-surface) 100%);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset-inline: 0; inset-block-start: 100%; height: 84px;
+      background-image: repeating-linear-gradient(90deg, rgba(68, 71, 77, 0.04) 0 1px, transparent 1px 64px);
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 85%);
+      mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 85%);
+      pointer-events: none;
+    }
+    .hero .md-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: clamp(2rem, 4.5vw, 3.5rem);
+      align-items: center;
+      max-width: 1200px;
+    }
+
+    /* Breadcrumb bar inside hero */
+    .crumb-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.7rem;
+      margin-block-end: 1.25rem; font-size: 0.84rem; color: var(--md-on-surface-variant);
+    }
+    .crumb-bar a {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+    }
+    /* Idle colour only: hover is left to the site's own link styling */
+    .crumb-bar a:not(:hover) { color: var(--md-on-surface-variant); text-decoration: none; }
+    .crumb-sep { color: var(--md-outline); opacity: 0.65; }
+    .crumb-current { font-weight: 600; color: var(--md-on-surface); }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.55rem; max-width: 100%;
+      background: var(--md-surface-container-lowest); color: var(--md-on-primary-container);
+      border: 1px solid rgba(255, 113, 57, 0.4);
+      border-radius: 10px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+      box-shadow: var(--md-elev-1); font-size: 0.82rem; font-weight: 600; margin-block-end: 1.25rem;
+    }
+    .hero-badge img { width: 24px; height: 24px; border-radius: 6px; flex: 0 0 auto; }
+    .hero-badge .badge-name { min-width: 0; }
+
+    .hero .md-body { font-size: clamp(1rem, 1.3vw, 1.06rem); margin-block-end: 1.35rem; }
+
+    /* Metadata chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0 0 1.65rem; padding: 0; }
+    .chips li {
+      display: inline-flex; align-items: center; height: 31px;
+      border: 1px solid color-mix(in srgb, var(--chip, var(--md-outline)) 68%, var(--md-outline-variant));
+      border-radius: var(--md-shape-sm);
+      padding-inline: 0.75rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.055em;
+      text-transform: uppercase; color: var(--md-on-surface-variant);
+      background: var(--md-surface-container-lowest);
+    }
+    .chip-teal { --chip: var(--md-chip-teal); }
+    .chip-indigo { --chip: var(--md-chip-indigo); }
+    .chip-pink { --chip: var(--md-chip-pink); }
+    .chip-amber { --chip: var(--md-chip-amber); }
+
+    /* Buttons */
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+      height: 44px; padding-inline: 1.35rem; border-radius: 11px;
+      font-family: var(--md-font); font-size: 0.94rem; font-weight: 600; letter-spacing: 0.01em;
+      text-decoration: none; color: var(--md-on-primary);
+      background-color: var(--md-primary);
+      background-image: linear-gradient(180deg, #6f40e0 0%, #4f21b8 100%);
+      border: 1px solid transparent;
+      box-shadow: 0 1px 2px rgba(79, 33, 184, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover {
+      background-image: linear-gradient(180deg, #6132d6 0%, #431ba4 100%);
+      box-shadow: 0 6px 16px rgba(79, 33, 184, 0.3); transform: translateY(-1px); text-decoration: none;
+    }
+    .btn:active { background-image: linear-gradient(180deg, #5426c4 0%, #3b1590 100%); transform: translateY(0); }
+    .btn img { width: 20px; height: 20px; flex: 0 0 auto; }
+    .btn.btn-xl { height: 56px; padding-inline: 1.75rem; font-size: 1.08rem; border-radius: 13px; gap: 0.7rem; }
+    .btn.btn-xl img { width: 24px; height: 24px; }
+    .btn.outlined {
+      background-color: var(--md-surface-container-lowest); background-image: none;
+      color: var(--md-on-surface);
+      border: 1px solid var(--md-outline-variant); box-shadow: var(--md-elev-1);
+    }
+    .btn.outlined:hover {
+      background-color: var(--md-surface-container-low); border-color: var(--md-primary);
+      color: var(--md-primary); box-shadow: var(--md-elev-1); background-image: none;
+    }
+
+    /* Quick jump strip under hero CTA */
+    .quick-nav {
+      display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem;
+      margin-block-start: 1.65rem; padding-block-start: 1.15rem;
+      border-block-start: 1px solid var(--md-hairline);
+      font-size: 0.84rem;
+    }
+    .quick-nav span { color: var(--md-outline); font-weight: 500; }
+    .quick-nav a { font-weight: 500; }
+    /* Idle colour only: hover is left to the site's own link styling */
+    .quick-nav a:not(:hover) { color: var(--md-on-surface-variant); text-decoration: none; }
+
+    /* Bespoke Hero Firefox Browser + Docked Sidebar Frame */
+    .hero-visual { position: relative; }
+    @media (min-width: 921px) {
+      .hero-visual { margin-block-start: 1.75rem; }
+    }
+    .hero-fox {
+      position: absolute; z-index: 0; pointer-events: none;
+      inset-inline: 0; top: 0; margin-inline: auto;
+      translate: 0 -68%;
+      width: min(58%, 300px); height: auto;
+    }
+    .hero-browser {
+      position: relative; z-index: 1;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 20px;
+      box-shadow: var(--md-elev-3);
+      overflow: hidden;
+    }
+    .fx-topbar {
+      display: flex; align-items: center; gap: 0.55rem;
+      padding: 0.5rem 0.7rem;
+      background: var(--md-surface-container-low);
+      border-block-end: 1px solid var(--md-outline-variant);
+    }
+    .fx-tab {
+      display: inline-flex; align-items: center; gap: 0.35rem; flex: 0 0 auto;
+      max-width: 8.5rem; padding: 0.24rem 0.55rem;
+      border-radius: 7px 7px 4px 4px;
+      background: var(--md-surface-container-lowest);
+      border: 1px solid var(--md-outline-variant);
+      font-size: 0.72rem; color: var(--md-on-surface-variant);
+      overflow: hidden; white-space: nowrap;
+    }
+    .fx-tab img { width: 12px; height: 12px; flex: 0 0 auto; display: block; }
+    .fx-urlbar {
+      flex: 1 1 auto; min-width: 0;
+      display: flex; align-items: center; gap: 0.4rem;
+      padding: 0.24rem 0.65rem; border-radius: 999px;
+      background: var(--md-surface-container-lowest);
+      border: 1px solid var(--md-outline-variant);
+      font-family: var(--md-mono); font-size: 0.72rem; color: var(--md-on-surface-variant);
+    }
+    .fx-urlbar svg { width: 11px; height: 11px; flex: 0 0 auto; color: var(--md-outline); }
+    .fx-toolbar-btn {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 8px;
+      background: #f4f0fd; border: 1px solid rgba(91, 42, 203, 0.3);
+      flex: 0 0 auto;
+    }
+    .fx-toolbar-btn img { width: 16px; height: 16px; display: block; border-radius: 4px; }
+    .fx-badge {
+      position: absolute; top: -4px; right: -5px;
+      min-width: 15px; height: 15px; padding-inline: 3px;
+      border-radius: 999px; background: var(--md-primary); color: #fff;
+      font-family: var(--md-mono); font-size: 0.62rem; font-weight: 600;
+      display: grid; place-items: center; border: 1.5px solid #fff;
+    }
+
+    .hero-browser-body { padding: 0.7rem; background: var(--md-surface-container-lowest); }
+    .hero-browser-body svg { display: block; width: 100%; height: auto; font-family: var(--md-font); overflow: visible; }
+    .fan-item { --hue: var(--fx-orange); cursor: default; transition: opacity 0.2s ease; }
+    .fan-item.i1 { --i: 0; --hue: var(--fx-orange); }
+    .fan-item.i2 { --i: 1; --hue: var(--md-chip-teal); }
+    .fan-item.i3 { --i: 2; --hue: var(--fx-purple); }
+    .fan-item.i4 { --i: 3; --hue: var(--md-chip-amber); }
+    .fan-wire {
+      fill: none; stroke: var(--hue); stroke-width: 1.35; opacity: 0.42;
+      transition: stroke-width 0.2s ease, opacity 0.2s ease;
+    }
+    .fan-row-bg {
+      fill: var(--md-surface-container-lowest);
+      stroke: color-mix(in srgb, var(--hue) 26%, var(--md-outline-variant));
+      stroke-width: 1;
+      transition: fill 0.2s ease, stroke 0.2s ease;
+    }
+    .fan-dot { fill: var(--hue); opacity: 0.9; }
+    .fan-label { fill: var(--md-on-surface-variant); font-weight: 500; transition: fill 0.2s ease; }
+    .fan-item:hover .fan-wire { opacity: 1; stroke-width: 2; }
+    .fan-item:hover .fan-row-bg {
+      fill: color-mix(in srgb, var(--hue) 8%, var(--md-surface-container-lowest));
+      stroke: color-mix(in srgb, var(--hue) 70%, var(--md-outline-variant));
+    }
+    .fan-item:hover .fan-label { fill: var(--md-on-surface); }
+    .hero-browser-body:has(.fan-item:hover) .fan-item:not(:hover) { opacity: 0.45; }
+
+    /* Sections */
+    section.block { padding-block: clamp(3rem, 6.2vw, 4.75rem); }
+    section.tint {
+      background-color: var(--md-surface-container-low);
+      border-block: 1px solid var(--md-hairline);
+    }
+
+    /* Split layout */
+    .split {
+      display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: clamp(1.75rem, 4.5vw, 3.25rem); align-items: center;
+    }
+    .split.split-top { align-items: start; }
+
+    /* Steps with guide line */
+    .steps {
+      position: relative; margin: 1.25rem 0 0; padding: 0; list-style: none;
+      counter-reset: step; width: 100%; max-width: 44em; display: grid; gap: 0.85rem;
+    }
+    .steps::before {
+      content: ""; position: absolute; inset-inline-start: 1.9rem; inset-block: 1.65rem;
+      width: 2px; background: var(--md-outline-variant); z-index: 0;
+    }
+    .steps li {
+      position: relative; z-index: 1; counter-increment: step;
+      padding: 1rem 1.2rem 1rem 3.75rem;
+      background: var(--md-surface-container-lowest); border-radius: var(--md-shape-lg);
+      border: 1px solid var(--md-outline-variant); color: var(--md-on-surface-variant);
+      box-shadow: var(--md-elev-1); line-height: 1.6;
+    }
+    .steps li strong { color: var(--md-on-surface); }
+    .steps li::before {
+      content: counter(step); position: absolute; inset-inline-start: 0.98rem; inset-block-start: 50%; translate: 0 -50%;
+      width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
+      background: var(--md-primary-container); color: var(--md-on-primary-container);
+      border: 2px solid var(--md-surface-container-lowest);
+      font-size: 0.84rem; font-weight: 600;
+    }
+
+    /* Callouts */
+    .callout {
+      margin: 1.5rem 0 0; padding: 1.2rem 1.35rem; width: 100%; max-width: 50em; box-sizing: border-box;
+      background: var(--md-surface-container-lowest); color: var(--md-on-secondary-container);
+      border: 1px solid var(--md-outline-variant); border-radius: var(--md-shape-lg);
+      box-shadow: var(--md-elev-1);
+    }
+    .callout .md-title { color: var(--md-on-surface); margin-block-end: 0.45rem; }
+    .callout .md-body { color: var(--md-on-surface-variant); font-size: 0.94rem; line-height: 1.58; margin-block-end: 0.65rem; }
+    .callout .md-body:last-child {
+      margin-block-end: 0; padding-block-start: 0.65rem;
+      border-block-start: 1px solid var(--md-hairline);
+      font-family: var(--md-serif); font-size: 1rem; font-style: italic; color: var(--md-on-surface);
+    }
+
+    /* Architectural UI Preview Frame */
+    .ui-frame {
+      background: var(--md-surface-container-lowest);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-shape-lg);
+      box-shadow: var(--md-elev-2);
+      overflow: hidden;
+    }
+    .ui-frame-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+      padding: 0.55rem 0.9rem;
+      background: var(--md-surface-container-low);
+      border-block-end: 1px solid var(--md-outline-variant);
+      font-family: var(--md-mono); font-size: 0.72rem; color: var(--md-on-surface-variant);
+    }
+    .ui-frame-title { font-weight: 600; color: var(--md-on-surface); }
+    .ui-frame-body { padding: 1.15rem; }
+    .ui-frame-body svg { display: block; width: 100%; height: auto; font-family: var(--md-font); }
+
+    /* Placeholder frame for screenshots/videos */
+    .ph-frame {
+      position: relative;
+      background: var(--md-surface-container-low);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-shape-lg);
+      box-shadow: var(--md-elev-1);
+      overflow: hidden;
+    }
+    .ph-bar {
+      display: flex; align-items: center; gap: 0.4rem;
+      padding: 0.55rem 0.85rem;
+      background: var(--md-surface-container-lowest);
+      border-block-end: 1px solid var(--md-outline-variant);
+    }
+    .ph-bar span { width: 8px; height: 8px; border-radius: 50%; }
+    .ph-bar span:nth-child(1) { background: var(--fx-orange); }
+    .ph-bar span:nth-child(2) { background: var(--fx-amber); }
+    .ph-bar span:nth-child(3) { background: var(--fx-purple); }
+    .ph {
+      margin: 0; border: none; background: transparent;
+      color: var(--md-on-surface-variant);
+      aspect-ratio: 16 / 10; min-height: 240px;
+      display: grid; place-items: center;
+      padding: 1.5rem; text-align: center; font-size: 0.92rem; box-sizing: border-box;
+    }
+    .ph-logo {
+      position: absolute; inset-inline-end: 14px; inset-block-end: 12px; z-index: 1;
+      width: 28px; height: 28px; opacity: 0.48; pointer-events: none;
+    }
+
+    /* Report page demo clip: poster with a centred play button, native bar once playing */
+    .video-stage { position: relative; }
+    .demo-video {
+      display: block; width: 100%; height: auto;
+      aspect-ratio: var(--ar, 16 / 9);
+      object-fit: cover;
+      background: var(--md-surface-container-low);
+    }
+    .demo-video:focus-visible { outline: 2px solid var(--md-primary); outline-offset: -2px; }
+    .demo-play {
+      position: absolute; inset-block-start: 50%; inset-inline-start: 50%;
+      translate: -50% -50%; padding: 0;
+      width: clamp(56px, 7vw, 72px); aspect-ratio: 1;
+      display: grid; place-items: center;
+      border: 1px solid var(--md-outline-variant); border-radius: 50%; cursor: pointer;
+      appearance: none; font: inherit;
+      background: var(--md-surface-container-lowest); color: var(--fx-orange);
+      box-shadow: var(--md-elev-2);
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .demo-play:hover {
+      background: var(--fx-orange); color: #ffffff;
+      border-color: var(--fx-orange);
+      box-shadow: 0 6px 16px rgba(255, 113, 57, 0.3);
+    }
+    .demo-play:focus-visible { outline: 3px solid var(--md-focus); outline-offset: 3px; border-radius: 50%; }
+    .demo-play svg { display: block; width: 46%; height: 46%; }
+    .video-stage.is-playing .demo-play { display: none; }
+
+    /* Cards */
+    .cards { display: grid; gap: 0.95rem; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards li {
+      display: flex; flex-direction: column;
+      background: var(--md-surface-container-lowest); border-radius: var(--md-shape-lg);
+      padding: 1.2rem; border: 1px solid var(--md-outline-variant);
+      box-shadow: var(--md-elev-1);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .cards li:hover { box-shadow: var(--md-elev-2); border-color: var(--md-outline); transform: translateY(-2px); }
+    .cards.pair li:nth-child(1) { --icon-bg: #ffe2d3; --icon-fg: #a8380a; }
+    .cards.pair li:nth-child(2) { --icon-bg: #d4f0f0; --icon-fg: #126b6b; }
+    .cards.pair li:nth-child(3) { --icon-bg: #e7e2fd; --icon-fg: #4a2fa8; }
+    .cards.pair li:nth-child(4) { --icon-bg: #fff0d1; --icon-fg: #8a5a00; }
+    .cards.pair li:nth-child(5) { --icon-bg: #f8dce8; --icon-fg: #8f2355; }
+    .cards.pair li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+    .card-head { display: flex; align-items: center; gap: 0.7rem; margin-block-end: 0.55rem; }
+    .card-head .card-icon {
+      width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; flex: 0 0 auto;
+      background: var(--icon-bg, var(--md-primary-container));
+      color: var(--icon-fg, var(--md-on-primary-container));
+    }
+    .card-head .card-icon svg { width: 18px; height: 18px; display: block; }
+    .cards .md-body { font-size: 0.92rem; line-height: 1.56; margin: 0; }
+
+    /* Interactive Authentic Firefox Sidebar Preview */
+    .panel-demo-controls { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    .seg-btn {
+      font-family: var(--md-mono); font-size: 0.7rem; font-weight: 600;
+      padding: 0.22rem 0.55rem; border-radius: 6px; cursor: pointer;
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-container-lowest); color: var(--md-on-surface-variant);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--md-primary); color: #fff; border-color: var(--md-primary);
+    }
+
+    .panel-stage {
+      --sp-width: 58%;
+      display: grid; grid-template-columns: var(--sp-width) 1fr;
+      background: #f1f0f4;
+      transition: grid-template-columns 0.28s var(--md-ease);
+    }
+    .panel-stage.is-wide { --sp-width: 74%; }
+    .panel-stage.is-right { grid-template-columns: 1fr var(--sp-width); }
+    .panel-stage .sp-fx-shell { order: 1; }
+    .panel-stage .panel-stage-page { order: 2; }
+    .panel-stage.is-right .sp-fx-shell { order: 2; }
+    .panel-stage.is-right .panel-stage-page { order: 1; }
+
+    .panel-stage-page {
+      padding: 0.9rem 0.75rem;
+      border-inline-start: 2px solid #cfcfd8;
+      background: #ffffff;
+      display: flex; flex-direction: column; gap: 0.5rem; overflow: hidden;
+    }
+    .panel-stage.is-right .panel-stage-page {
+      border-inline-start: 0; border-inline-end: 2px solid #cfcfd8;
+    }
+    .skeleton-line { height: 7px; border-radius: 4px; background: var(--md-surface-variant); }
+    .skeleton-pill {
+      align-self: flex-end; padding: 0.34rem 0.58rem; border-radius: 10px;
+      background: var(--chatgpt-bubble); color: var(--chatgpt-text);
+      font-size: 0.68rem; font-weight: 500; line-height: 1.3;
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    /* Authentic Firefox Sidebar Container */
+    .sp-fx-shell {
+      --sp-shell: #f9f9fb;
+      --sp-surface: #f1f0f4;
+      --sp-card: #ffffff;
+      --sp-inner: #ffffff;
+      --sp-fg: #15141a;
+      --sp-muted: #5b5b66;
+      --sp-border: #cfcfd8;
+      --sp-link: #0060df;
+      background: var(--sp-surface); color: var(--sp-fg);
+      display: flex; flex-direction: column; min-width: 0;
+      font-size: 0.74rem; line-height: 1.4;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .panel-stage.is-dark .sp-fx-shell {
+      --sp-shell: #23222b;
+      --sp-surface: #1c1b22;
+      --sp-card: #2b2a33;
+      --sp-inner: #15141a;
+      --sp-fg: #fbfbfe;
+      --sp-muted: #a9a8b3;
+      --sp-border: #52525e;
+      --sp-link: #00ddff;
+    }
+    .sp-win-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;
+      padding: 0.42rem 0.65rem;
+      background: var(--sp-shell); color: var(--sp-fg);
+      border-block-end: 1px solid var(--sp-border);
+      font-size: 0.68rem; font-weight: 500;
+    }
+    .sp-win-title { display: inline-flex; align-items: center; gap: 0.4rem; min-width: 0; }
+    .sp-win-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sp-win-title img { width: 13px; height: 13px; flex: 0 0 auto; border-radius: 3px; }
+    .sp-win-close { width: 12px; height: 12px; flex: 0 0 auto; opacity: 0.75; }
+
+    .sp-app-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      padding: 0.52rem 0.75rem;
+      background: var(--sp-shell);
+      border-block-end: 1px solid var(--sp-border);
+    }
+    .sp-app-brand { display: inline-flex; align-items: center; gap: 0.42rem; font-weight: 600; font-size: 0.8rem; min-width: 0; }
+    .sp-app-brand img { width: 16px; height: 16px; flex: 0 0 auto; }
+    .sp-icon-btns { display: inline-flex; gap: 0.3rem; flex: 0 0 auto; }
+    .sp-icon-btn {
+      width: 24px; height: 24px; border-radius: 6px;
+      border: 1px solid var(--sp-border); background: var(--sp-card); color: var(--sp-muted);
+      display: grid; place-items: center; flex: 0 0 auto;
+    }
+    .sp-icon-btn svg { width: 12px; height: 12px; display: block; }
+
+    .sp-status-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+      padding: 0.4rem 0.75rem; font-size: 0.67rem; color: var(--sp-muted);
+    }
+    .sp-status-title { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 500; color: var(--sp-fg); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sp-status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--md-brand); flex: 0 0 auto; }
+
+    .sp-cards-stack { padding: 0 0.62rem 0.62rem; display: grid; gap: 0.5rem; }
+    .sp-card {
+      background: var(--sp-card); border: 1px solid var(--sp-border);
+      border-radius: 10px; padding: 0.52rem 0.62rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); min-width: 0;
+    }
+    .sp-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+      margin-block-end: 0.35rem;
+    }
+    .sp-card-title { font-weight: 600; font-size: 0.77rem; color: var(--sp-fg); display: inline-flex; align-items: center; gap: 0.3rem; }
+    .sp-info-ico { display: inline-flex; align-items: center; color: var(--sp-muted); }
+    .sp-info-ico svg { width: 12px; height: 12px; display: block; }
+    .sp-count { font-weight: 500; color: var(--sp-muted); font-size: 0.71rem; }
+    .sp-select-pill {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      font-size: 0.66rem; padding: 0.14rem 0.45rem; border-radius: 6px;
+      border: 1px solid var(--sp-border); color: var(--sp-fg); background: var(--sp-inner);
+    }
+    .sp-select-pill svg { width: 10px; height: 10px; opacity: 0.7; }
+    .sp-muted-note { font-size: 0.68rem; font-style: italic; color: var(--sp-muted); margin: 0; }
+
+    .sp-query-list { display: grid; gap: 0.38rem; }
+    .sp-query-item {
+      background: var(--sp-inner); border: 1px solid var(--sp-border);
+      border-radius: 8px; padding: 0.42rem 0.52rem;
+    }
+    .sp-query-text { font-size: 0.7rem; color: var(--sp-fg); margin-block-end: 0.3rem; line-height: 1.38; }
+    .sp-query-actions {
+      display: flex; justify-content: flex-end; align-items: center; gap: 0.48rem;
+      color: var(--sp-muted);
+    }
+    .sp-query-actions svg,
+    .sp-query-actions img { width: 11px; height: 11px; display: block; flex: 0 0 auto; }
+    .panel-stage.is-dark .sp-act-gpt { filter: invert(1); }
+
+    .sp-sublabel { font-size: 0.61rem; font-weight: 600; letter-spacing: 0.04em; color: var(--sp-muted); margin-block-end: 0.32rem; }
+    .sp-link-group + .sp-link-group { margin-block-start: 0.36rem; }
+    .sp-domain { font-weight: 600; font-size: 0.7rem; color: var(--sp-fg); }
+    .sp-domain span { font-weight: 500; color: var(--sp-muted); margin-inline-start: 0.25rem; }
+    .sp-link-title {
+      font-size: 0.68rem; color: var(--sp-link);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .sp-footer-bar {
+      margin-top: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+      padding: 0.42rem 0.72rem;
+      background: var(--sp-shell); border-block-start: 1px solid var(--sp-border);
+      font-size: 0.63rem; color: var(--sp-muted);
+    }
+    .sp-footer-right { display: inline-flex; align-items: center; gap: 0.45rem; flex: 0 0 auto; }
+    .sp-footer-moon { width: 12px; height: 12px; color: var(--sp-muted); display: block; }
+    .sp-footer-logo { width: 17px; height: 17px; display: block; border-radius: 50%; }
+
+    /* Grouped ledgers (Report specs, Permissions, Issues) */
+    .perm-list, .issues {
+      margin: 0.85rem 0 0; max-width: 50em;
+      background: var(--md-surface-container-lowest);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-shape-lg);
+      box-shadow: var(--md-elev-1); overflow: hidden;
+    }
+    .perm-list > div {
+      display: grid; grid-template-columns: minmax(150px, 190px) minmax(0, 1fr);
+      gap: 0.35rem 1rem; align-items: center;
+      padding: 0.85rem 1.15rem;
+    }
+    .perm-list > div + div, .issues > div + div { border-block-start: 1px solid var(--md-hairline); }
+    .perm-list dt { font-weight: 600; color: var(--md-on-surface); font-size: 0.94rem; }
+    .perm-list dd { margin: 0; color: var(--md-on-surface-variant); font-size: 0.92rem; line-height: 1.54; }
+
+    .issues > div { padding: 1rem 1.2rem; }
+    .issues dt { font-weight: 600; color: var(--md-on-surface); font-size: 0.98rem; margin-block-end: 0.35rem; }
+    .issues dd { margin: 0; color: var(--md-on-surface-variant); font-size: 0.94rem; line-height: 1.58; }
+
+    .never {
+      margin: 0.85rem 0 1.4rem; padding: 0; list-style: none; max-width: 46em;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.65rem 1.25rem;
+    }
+    .never li {
+      display: flex; align-items: center; gap: 0.6rem;
+      color: var(--md-on-surface-variant); font-size: 0.94rem;
+    }
+
+    /* Section side artwork + scroll choreography across all visuals */
+    .art .md-wrap {
+      position: relative;
+      display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.48fr);
+      column-gap: clamp(2rem, 5vw, 4rem); align-items: start;
+    }
+    .art .md-wrap > *:not(.block-art):not(.issues-peek) { grid-column: 1; }
+    .art .block-art {
+      grid-column: 2; grid-row: 1 / span 30; align-self: center;
+      margin: 0; justify-self: center; width: min(100%, 285px);
+    }
+    .art .block-art svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--md-font); }
+
+    #security .block-art { color: #4f4470; }
+    #issues .block-art { color: var(--md-chip-amber); }
+
+    /* Static artwork: the mascot on the CTA edge, the head over the issues border */
+    .cta-heart {
+      position: absolute; z-index: 3; pointer-events: none;
+      inset-inline-end: clamp(1.5rem, 11vw, 150px); top: 0; translate: 0 -99.9%;
+      width: clamp(96px, 12vw, 156px); height: auto;
+    }
+    #issues { position: relative; }
+    .issues-peek {
+      position: absolute; z-index: 3; pointer-events: none;
+      top: calc(-1 * clamp(3rem, 6.2vw, 4.75rem));
+      translate: 0 -99.9%;
+      inset-inline-end: clamp(2rem, 18%, 220px);
+      width: clamp(58px, 8vw, 98px); height: auto;
+    }
+
+    /* Scroll reveal for whole visual frames + inner stepped SVG/card animations */
+    .io-ready .reveal-visual {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 640ms var(--md-ease), transform 680ms var(--md-ease);
+    }
+    .io-ready .reveal-visual.is-in {
+      opacity: 1;
+      transform: none;
+    }
+    .io-ready .reveal-art .art-step,
+    .io-ready .reveal-visual .art-step {
+      opacity: 0;
+      transform: translate3d(var(--dx, 0px), var(--dy, 14px), 0);
+      transition: opacity 540ms var(--md-ease) var(--d, 0ms), transform 600ms var(--md-ease) var(--d, 0ms);
+    }
+    .io-ready .reveal-art .art-draw,
+    .io-ready .reveal-visual .art-draw {
+      stroke-dasharray: 1; stroke-dashoffset: 1;
+      transition: opacity 420ms var(--md-ease) var(--d, 0ms), stroke-dashoffset 680ms var(--md-ease) var(--d, 0ms);
+    }
+    .io-ready .reveal-art.is-in .art-step,
+    .io-ready .reveal-visual.is-in .art-step { opacity: 1; transform: none; }
+    .io-ready .reveal-art.is-in .art-draw,
+    .io-ready .reveal-visual.is-in .art-draw { opacity: 1; stroke-dashoffset: 0; }
+
+    /* Update log */
+    .updates { margin: 1.5rem 0 0; padding: 0; list-style: none; max-width: 52em; display: grid; gap: 0.9rem; }
+    .updates > li {
+      padding: 1.05rem 1.25rem;
+      background: var(--md-surface-container-lowest);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-shape-lg);
+      box-shadow: var(--md-elev-1);
+    }
+    .update-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.7rem; }
+    .update-version {
+      font-family: var(--md-mono); font-size: 0.78rem; font-weight: 600;
+      color: #ffffff; background: var(--fx-orange);
+      padding: 0.12rem 0.55rem; border-radius: 999px;
+    }
+    .updates > li:nth-child(4n+2) .update-version { background: var(--fx-purple); }
+    .updates > li:nth-child(4n+3) .update-version { background: var(--fx-amber); color: #3a2c00; }
+    .updates > li:nth-child(4n)   .update-version { background: var(--md-chip-teal); }
+    .updates time { color: var(--md-on-surface-variant); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    .update-name { font-weight: 600; color: var(--md-on-surface); }
+    .updates ul { margin: 0.4rem 0 0; padding-inline-start: 1.15rem; display: grid; gap: 0.25rem; color: var(--md-on-surface-variant); font-size: 0.93rem; line-height: 1.55; }
+
+    /* Closing CTA */
+    .cta-section { background: var(--md-surface); padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 3.5vw, 2.5rem); }
+    .cta-section .md-wrap { max-width: 1200px; }
+    .cta-panel {
+      position: relative;
+      padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 3vw, 2.5rem);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 113, 57, 0.3);
+      background-color: var(--md-surface-container-low);
+      background-image:
+        radial-gradient(42% 55% at 16% 0%, rgba(255, 177, 60, 0.14), rgba(255, 177, 60, 0) 70%),
+        radial-gradient(46% 60% at 84% 0%, rgba(255, 113, 57, 0.13), rgba(255, 113, 57, 0) 70%),
+        radial-gradient(30% 42% at 50% 100%, rgba(144, 89, 255, 0.1), rgba(144, 89, 255, 0) 70%),
+        radial-gradient(65% 80% at 50% 0%, rgba(89, 42, 203, 0.05), rgba(89, 42, 203, 0) 70%);
+      text-align: center;
+      box-shadow: var(--md-elev-1);
+    }
+    .cta-panel .md-body { margin-inline: auto; }
+    .cta-panel .md-headline { text-align: center; }
+    .cta-panel .cta-row { justify-content: center; margin-block-start: 1.25rem; }
+    .cta-cross-link {
+      margin: 1.25rem 0 0;
+      font-size: 0.88rem; color: var(--md-on-surface-variant); text-align: center;
+    }
+
+    /* Postfooter alignment */
+    .postfooter { max-width: 850px; margin-inline: auto; box-sizing: border-box; }
+
+
+    @media (max-width: 920px) { .hero .md-wrap { grid-template-columns: 1fr; } }
+
+    @media (max-width: 920px) { .hero-fox { display: none; } }
+
+    @media (max-width: 920px) { .art .md-wrap { grid-template-columns: 1fr; } .art .block-art { display: none; } }
+
+    @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+    @media (max-width: 680px) { .cards { grid-template-columns: 1fr; } }
+
+    @media (max-width: 640px) {
+      .cta-heart { width: 84px; }
+      .issues-peek { display: none; }
+    }
+
+    @media (max-width: 620px) { .perm-list > div { grid-template-columns: 1fr; } }
+
+    @media (max-width: 540px) {
+      .panel-stage { --sp-width: 72%; }
+      .panel-stage.is-wide { --sp-width: 88%; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="https://alexanderkyriakou.eu/" title="The starting point">ak</a></li>
+        <li><a href="https://alexanderkyriakou.eu/about" title="Who am I and what this digital space is about">about</a></li>
+        <li><a href="https://alexanderkyriakou.eu/thoughts" title="Pixelated thoughts of mine">thoughts</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="md-wrap">
+      <div class="hero-copy">
+        <nav class="crumb-bar" aria-label="Breadcrumb">
+          <a href="https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool">Overview</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span class="crumb-current">Firefox</span>
+        </nav>
+
+        <span class="hero-badge">
+          <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/logo.svg" alt="" width="24" height="24">
+          <span class="badge-name">Query Fan-Out &amp; Sources Viewer for ChatGPT</span>
+        </span>
+
+        <h1 id="hero-title" class="md-display">ChatGPT query fan-out, citations and sources recorder for Firefox</h1>
+        <p class="md-body">As you chat with ChatGPT, it sometimes quietly runs a handful of searches before it answers. This add-on records them in Firefox's sidebar for every chat and for unlimited prompts. Everything stays local.</p>
+
+        <ul class="chips" aria-label="Key points">
+          <li class="chip-teal">100% Free</li>
+          <li class="chip-indigo">Sidebar</li>
+          <li class="chip-pink">No account</li>
+          <li class="chip-amber">Local storage only</li>
+        </ul>
+
+        <div class="cta-row">
+          <a class="btn btn-firefox btn-xl" href="https://addons.mozilla.org/en-US/firefox/addon/TODO/" target="_blank" rel="noopener external">
+            <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/firefox.svg" alt="" width="24" height="24">
+            Add to Firefox
+          </a>
+        </div>
+
+        <nav class="quick-nav" aria-label="On this page">
+          <span>Jump to:</span>
+          <a href="#setup">Setup</a>
+          <a href="#using">Stream vs. rescan</a>
+          <a href="#panel">The sidebar</a>
+          <a href="#report">Report &amp; exports</a>
+          <a href="#security">Permissions</a>
+          <a href="#issues">Troubleshooting</a>
+          <a href="#updates">Updates</a>
+        </nav>
+      </div>
+
+      <!-- Bespoke Firefox Browser + Docked Sidebar Hero Illustration -->
+      <div class="hero-visual">
+        <img class="hero-fox" src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/fox.webp" alt="" aria-hidden="true" width="1180" height="678">
+        <div class="hero-browser" role="img" aria-label="Illustration of a ChatGPT chat asking about hiking in Zagori in April without a car, with its citations, and the Firefox sidebar beside it listing four fan-out searches for the chat and its four cited sources.">
+        <div class="fx-topbar">
+          <span class="fx-tab">
+            <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/chatgpt.svg" alt="" width="12" height="12">
+            ChatGPT
+          </span>
+          <div class="fx-urlbar">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="7" width="9.2" height="6.6" rx="1.6"/><path d="M5.6 7V5.2a2.4 2.4 0 0 1 4.8 0V7"/></svg>
+            <span>chatgpt.com/c/ha4v...</span>
+          </div>
+          <div class="fx-toolbar-btn" title="Pinned extension icon">
+            <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/logo.svg" alt="" width="16" height="16">
+            <span class="fx-badge">4</span>
+          </div>
+        </div>
+        <div class="hero-browser-body">
+          <svg viewBox="0 0 500 310" fill="none">
+            <defs>
+              <filter id="fx-card-shadow" x="-8%" y="-8%" width="116%" height="120%">
+                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.05"/>
+              </filter>
+            </defs>
+
+            <!-- Left pane: the Firefox sidebar -->
+            <rect x="4" y="6" width="246" height="298" rx="12" fill="#f9f9fb" stroke="#cfcfd8"/>
+            <text x="18" y="29" font-size="11" font-weight="600" fill="#15141a">Query Fan-Out</text>
+            <rect x="196" y="16" width="36" height="18" rx="9" fill="#ffe2d3"/>
+            <text x="205" y="28.5" font-size="9.5" font-weight="600" fill="#a8380a">Live</text>
+            <line x1="18" y1="40" x2="236" y2="40" stroke="#e6e6ee"/>
+
+            <!-- Right pane: the ChatGPT tab -->
+            <rect x="262" y="6" width="234" height="298" rx="12" fill="#ffffff" stroke="#cfcfd8"/>
+            <g filter="url(#fx-card-shadow)">
+              <rect x="276" y="24" width="196" height="54" rx="12" fill="#e7f3fe" stroke="#b9d9fb"/>
+              <text x="290" y="47" font-size="11.5" font-weight="500" fill="#0c274a">Hiking in Zagori in April,</text>
+              <text x="290" y="64" font-size="11.5" font-weight="500" fill="#0c274a">without a car?</text>
+            </g>
+            <!-- Answer skeleton + cited domain pills -->
+            <rect x="276" y="96" width="194" height="7" rx="3.5" fill="#e6e6ee"/>
+            <rect x="276" y="112" width="176" height="7" rx="3.5" fill="#e6e6ee"/>
+            <rect x="276" y="128" width="186" height="7" rx="3.5" fill="#e6e6ee"/>
+            <rect x="276" y="146" width="77" height="18" rx="9" fill="#f4f2f1" stroke="#e3e0e6"/>
+            <text x="285" y="158.5" font-size="9.5" font-weight="600" fill="#464b53">visitgreece.gr</text>
+            <rect x="357" y="146" width="76" height="18" rx="9" fill="#f4f2f1" stroke="#e3e0e6"/>
+            <text x="366" y="158.5" font-size="9.5" font-weight="600" fill="#464b53">komoot.com</text>
+
+            <rect x="276" y="182" width="188" height="7" rx="3.5" fill="#ececf3"/>
+            <rect x="276" y="198" width="154" height="7" rx="3.5" fill="#ececf3"/>
+            <rect x="276" y="214" width="170" height="7" rx="3.5" fill="#ececf3"/>
+
+            <!-- Bottom prompt bar hint -->
+            <rect x="276" y="258" width="206" height="32" rx="10" fill="#ffffff" stroke="#cfcfd8"/>
+            <text x="288" y="278" font-size="10.5" fill="#7b8492">Ask ChatGPT</text>
+
+            <!-- Fan-out wires from the prompt to the sidebar rows, over both panes -->
+            <g class="fan-item i1">
+              <path class="fan-wire" pathLength="1" d="M276 51 C 258 51 250 64 236 64"/>
+              <g class="fan-pill">
+                <rect class="fan-row-bg" x="18" y="48" width="218" height="32" rx="8" filter="url(#fx-card-shadow)"/>
+                <circle class="fan-dot" cx="33" cy="64" r="3.2"/>
+                <text class="fan-label" x="45" y="68" font-size="11.5">zagori hiking trails april</text>
+              </g>
+            </g>
+            <g class="fan-item i2">
+              <path class="fan-wire" pathLength="1" d="M276 51 C 258 51 250 106 236 106"/>
+              <g class="fan-pill">
+                <rect class="fan-row-bg" x="18" y="90" width="218" height="32" rx="8" filter="url(#fx-card-shadow)"/>
+                <circle class="fan-dot" cx="33" cy="106" r="3.2"/>
+                <text class="fan-label" x="45" y="110" font-size="11.5">vikos gorge hike length</text>
+              </g>
+            </g>
+            <g class="fan-item i3">
+              <path class="fan-wire" pathLength="1" d="M276 51 C 258 51 250 148 236 148"/>
+              <g class="fan-pill">
+                <rect class="fan-row-bg" x="18" y="132" width="218" height="32" rx="8" filter="url(#fx-card-shadow)"/>
+                <circle class="fan-dot" cx="33" cy="148" r="3.2"/>
+                <text class="fan-label" x="45" y="152" font-size="11.5">zagori villages by bus</text>
+              </g>
+            </g>
+            <g class="fan-item i4">
+              <path class="fan-wire" pathLength="1" d="M276 51 C 258 51 250 190 236 190"/>
+              <g class="fan-pill">
+                <rect class="fan-row-bg" x="18" y="174" width="218" height="32" rx="8" filter="url(#fx-card-shadow)"/>
+                <circle class="fan-dot" cx="33" cy="190" r="3.2"/>
+                <text class="fan-label" x="45" y="194" font-size="11.5">best vikos viewpoints</text>
+              </g>
+            </g>
+
+            <!-- Cited sources summary inside the sidebar -->
+            <line x1="18" y1="222" x2="236" y2="222" stroke="#e6e6ee"/>
+            <text x="18" y="240" font-size="10" font-weight="600" fill="#5b5b66">CITED SOURCES (4)</text>
+            <rect x="18" y="250" width="78" height="22" rx="6" fill="#ffffff" stroke="#cfcfd8"/>
+            <text x="25" y="264.5" font-size="10" font-weight="600" fill="#15141a">visitgreece.gr</text>
+            <rect x="100" y="250" width="76" height="22" rx="6" fill="#ffffff" stroke="#cfcfd8"/>
+            <text x="109" y="264.5" font-size="10" font-weight="500" fill="#5b5b66">komoot.com</text>
+            <rect x="180" y="250" width="30" height="22" rx="6" fill="#ffffff" stroke="#cfcfd8"/>
+            <text x="189" y="264.5" font-size="10" font-weight="500" fill="#5b5b66">+2</text>
+          </svg>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Setup -->
+  <section class="block" id="setup" aria-labelledby="setup-title">
+    <div class="md-wrap">
+      <div class="split">
+        <div>
+          <h2 id="setup-title" class="md-headline">Setting it up in Firefox</h2>
+          <ol class="steps">
+            <li><strong>Add it from addons.mozilla.org.</strong> You need Firefox 140+.</li>
+            <li><strong>Find its icon in the toolbar.</strong> A fresh install sometimes places new ones in the Extensions menu, pin it if so.</li>
+            <li><strong>The sidebar opens once when installation finishes.</strong> Close it whenever you like, keep it on the left or move it to the right.</li>
+            <li><strong>Open <code>chatgpt.com</code> and sign in.</strong> Click the icon to fetch the chat you already have open, else use manual refresh.</li>
+          </ol>
+        </div>
+
+        <!-- Visual: Firefox toolbar -> Extensions menu -->
+        <div class="ui-frame reveal-visual">
+          <div class="ui-frame-bar">
+            <span class="ui-frame-title">Firefox Toolbar · Extensions menu</span>
+            <span>about:addons</span>
+          </div>
+          <div class="ui-frame-body">
+            <svg viewBox="0 0 420 236" fill="none">
+              <defs>
+                <path id="fx-puzzle" d="M3.5 4.5 H6.5 A1.6 1.6 0 1 1 9.5 4.5 H12.5 V7 A1.6 1.6 0 1 1 12.5 10 V13 H3.5 V10 A1.6 1.6 0 1 0 3.5 7 Z"
+                      fill="none" stroke="#5b3bbd" stroke-width="1.1" stroke-linejoin="round"/>
+              </defs>
+              <!-- Firefox toolbar strip -->
+              <g class="art-step" style="--d: 40ms; --dy: -8px;">
+                <rect x="8" y="8" width="404" height="46" rx="11" fill="#f9f9fb" stroke="#cfcfd8"/>
+                <rect x="20" y="20" width="288" height="22" rx="11" fill="#ffffff" stroke="#cfcfd8"/>
+                <text x="34" y="34.5" font-size="10.5" fill="#464b53">https://chatgpt.com</text>
+
+                <!-- Extensions puzzle icon in the toolbar -->
+                <rect x="326" y="16" width="30" height="30" rx="8" fill="#f2eefc" stroke="#8f74d8" stroke-width="1.5"/>
+                <use href="#fx-puzzle" transform="translate(331 21.1) scale(1.25)"/>
+
+                <!-- Burger menu -->
+                <rect x="370" y="16" width="30" height="30" rx="8" fill="#f1f1f5" stroke="#cfcfd8"/>
+                <g stroke="#5b5b66" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M378 26.5h14"/>
+                  <path d="M378 31h14"/>
+                  <path d="M378 35.5h14"/>
+                </g>
+              </g>
+
+              <!-- Extensions menu -->
+              <g class="art-step" style="--d: 180ms; --dy: 10px;">
+                <rect x="164" y="66" width="244" height="160" rx="12" fill="#ffffff" stroke="#cfcfd8"/>
+                <text x="182" y="90" font-size="11.5" font-weight="600" fill="#15141a">Extensions</text>
+                <line x1="164" y1="102" x2="408" y2="102" stroke="#e6e6ee"/>
+
+                <!-- Extension entry -->
+                <rect x="174" y="112" width="224" height="46" rx="9" fill="#f7f4fe" stroke="#cdc0ef"/>
+                <image href="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/logo.svg" x="184" y="124" width="22" height="22"/>
+                <text x="216" y="131" font-size="11" font-weight="600" fill="#15141a">Query Fan-Out Viewer</text>
+                <text x="216" y="146" font-size="9.5" fill="#5b5b66">Open in the sidebar</text>
+                <g fill="#7b8492">
+                  <circle cx="374" cy="135" r="1.5"/>
+                  <circle cx="380" cy="135" r="1.5"/>
+                  <circle cx="386" cy="135" r="1.5"/>
+                </g>
+
+                <line x1="174" y1="168" x2="398" y2="168" stroke="#e6e6ee"/>
+
+                <!-- Inactive placeholder rows -->
+                <circle cx="195" cy="186" r="8" fill="#e6e6ee"/>
+                <rect x="213" y="182" width="112" height="8" rx="4" fill="#ececf3"/>
+                <circle cx="195" cy="208" r="8" fill="#e6e6ee"/>
+                <rect x="213" y="204" width="88" height="8" rx="4" fill="#ececf3"/>
+              </g>
+
+              <!-- Callout arrow from the toolbar icon to the menu -->
+              <path class="art-step art-draw" pathLength="1" style="--d: 340ms; --dy: 0px;" d="M341 112 V52" stroke="#5b3bbd" stroke-width="1.6"/>
+              <path class="art-step" style="--d: 620ms; --dy: 6px;" d="M336.5 57 L341 50 L345.5 57" stroke="#5b3bbd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. How a session runs (Stream vs Rescan) -->
+  <section class="block tint" id="using" aria-labelledby="using-title">
+    <div class="md-wrap">
+      <div class="split">
+        <!-- Visual: Two-phase capture timeline with motion -->
+        <div class="ui-frame reveal-visual">
+          <div class="ui-frame-bar">
+            <span class="ui-frame-title">Capture Lifecycle · Live vs. Rescan</span>
+            <span>⟳ stored conversation</span>
+          </div>
+          <div class="ui-frame-body">
+            <svg viewBox="0 0 430 235" fill="none">
+              <!-- Phase 1: Live stream -->
+              <g class="art-step" style="--d: 60ms; --dx: -10px; --dy: 0px;">
+                <rect x="10" y="14" width="186" height="145" rx="12" fill="#f9f9fb" stroke="#cfcfd8"/>
+                <rect x="24" y="28" width="69" height="20" rx="10" fill="#fff0d1"/>
+                <text x="34" y="41.5" font-size="9.5" font-weight="600" fill="#8a5a00">1. STREAM</text>
+                <text x="24" y="68" font-size="12" font-weight="600" fill="#15141a">While the answer writes</text>
+                <text x="24" y="88" font-size="10.5" fill="#464b53">• Numbered search fan-outs</text>
+                <text x="24" y="106" font-size="10.5" fill="#464b53">• Prompt text association</text>
+                <text x="24" y="124" font-size="10.5" fill="#464b53">• Live toolbar badge count</text>
+                <text x="24" y="144" font-size="9.5" font-style="italic" fill="#7b8492">Read off the live stream</text>
+              </g>
+
+              <!-- Connector -->
+              <path class="art-step art-draw" pathLength="1" style="--d: 200ms;" d="M196 86 H232" stroke="#a8380a" stroke-width="1.6"/>
+              <path class="art-step" style="--d: 280ms; --dx: -4px; --dy: 0px;" d="M226 81.5 L233 86 L226 90.5" stroke="#a8380a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Phase 2: Rescan -->
+              <g class="art-step" style="--d: 320ms; --dx: 10px; --dy: 0px;">
+                <rect x="234" y="14" width="186" height="145" rx="12" fill="#f2f0fd" stroke="#cdc2f7"/>
+                <rect x="248" y="28" width="78" height="20" rx="10" fill="#e7e2fd"/>
+                <text x="257" y="41.5" font-size="9.5" font-weight="600" fill="#4a2fa8">2. RESCAN ⟳</text>
+                <text x="248" y="68" font-size="12" font-weight="600" fill="#15141a">Once the answer settles</text>
+                <text x="248" y="88" font-size="10.5" fill="#464b53">• Full fetched source list</text>
+                <text x="248" y="106" font-size="10.5" fill="#464b53">• Publication dates / domain</text>
+                <text x="248" y="124" font-size="10.5" fill="#464b53">• Map places &amp; entities</text>
+                <text x="248" y="144" font-size="9.5" font-style="italic" fill="#4a2fa8">Pulled on click or sidebar open</text>
+              </g>
+
+              <!-- Bottom note strip -->
+              <g class="art-step" style="--d: 440ms; --dy: 8px;">
+                <rect x="10" y="175" width="410" height="46" rx="10" fill="#ffffff" stroke="#cfcfd8"/>
+                <circle cx="28" cy="198" r="4" fill="#058b00"/>
+                <text x="42" y="195" font-size="10.5" font-weight="600" fill="#15141a">Opening an older saved chat?</text>
+                <text x="42" y="210" font-size="10" fill="#464b53">It scans on open, and pulls the chat's stored metadata.</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div>
+          <h2 id="using-title" class="md-headline">How a session runs</h2>
+          <p class="md-body">Start a new chat, sidebar open or closed, and send the prompt. The queries land in the panel while the model is still searching, picked up as the page receives them. Closing the panel in the meantime it's okay.</p>
+          <p class="md-body">A chat you already have works too: open the sidebar and it scans on open, reading the conversation back for the queries it kept, plus sourced links, dates, map places and named entities; <strong>⟳</strong> re-reads it on demand. Both sources merge, so no query appears twice, and empty sections stay hidden.</p>
+
+          <div class="callout">
+            <h3 class="md-title">Clean baseline tip</h3>
+            <p class="md-body">If you are auditing AI search visibility, run the test in a fresh Firefox profile or a temporary unpersonalised chat.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Firefox Sidebar Deep Dive (Authentic Sidebar Visual) -->
+  <section class="block" id="panel" aria-labelledby="panel-title">
+    <div class="md-wrap">
+      <h2 id="panel-title" class="md-headline">Built around Firefox's sidebar</h2>
+      <p class="md-body">Firefox gives extensions a real sidebar through <code>sidebar_action</code>, so this one opens the way Bookmarks and History do instead of injecting a floating overlay into ChatGPT's page. It stays put while you scroll or open a cited link in another tab.</p>
+
+      <div class="split split-top" style="margin-block-start: 1.75rem;">
+        <ul class="cards pair">
+          <li>
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M3.64 6.54Q3.49 12 3.68 17.47" stroke-width="1.568"/><path d="M20.32 6.42Q19.99 11.82 20.32 17.21" stroke-width="1.414"/><path d="M3.73 11.84Q12.14 11.5 20.55 12.1" stroke-width="1.512"/><path d="M7.67 9.25Q5.73 10.53 3.95 12.02Q5.54 13.51 7.29 14.8" stroke-width="1.344"/><path d="M16.77 9.38Q18.57 10.5 20.2 11.86Q18.5 13.29 16.92 14.86" stroke-width="1.498"/></svg></span>
+              <h3 class="md-title">Docked &amp; resizable</h3>
+            </div>
+            <p class="md-body">Drag Firefox's splitter wider when a query runs long or a URL needs room, and narrow it when the answer deserves the width.</p>
+          </li>
+          <li>
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M3.94 7.99Q11.93 7.91 19.91 8.03" stroke-width="1.526"/><path d="M15.63 4.14Q17.42 6.19 19.48 7.97Q17.6 9.77 15.91 11.74" stroke-width="1.456"/><path d="M19.68 16.06Q11.89 16.72 4.1 16.16" stroke-width="1.456"/><path d="M8.47 12.01Q6.28 13.9 4.39 16.09Q6.29 17.91 8.39 19.51" stroke-width="1.456"/></svg></span>
+              <h3 class="md-title">Left or right, your call</h3>
+            </div>
+            <p class="md-body">Firefox parks sidebars on the left by default. You can switch the side to the right if you want to, and it stays there for every session after.</p>
+          </li>
+          <li>
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M12.13 3.55Q12.07 8.39 12.1 13.22" stroke-width="1.288"/><path d="M7.2 8.5Q11.96 8.47 16.72 8.6" stroke-width="1.4"/><path d="M7.08 18.47Q11.9 18.43 16.71 18.33" stroke-width="1.232"/></svg></span>
+              <h3 class="md-title">Live badge counter</h3>
+            </div>
+            <p class="md-body">The toolbar button carries the fan-out count for the chat tab you are on, to indulge your curiosity in a glance.</p>
+          </li>
+          <li>
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M11.72 3.63C11.14 3.75 9.27 3.82 8.24 4.32C7.21 4.83 6.28 5.75 5.57 6.66C4.86 7.57 4.29 8.66 3.96 9.77C3.62 10.87 3.43 12.14 3.57 13.29C3.7 14.44 4.14 15.7 4.78 16.67C5.42 17.64 6.42 18.45 7.41 19.1C8.4 19.74 9.55 20.35 10.69 20.53C11.84 20.72 13.14 20.52 14.28 20.21C15.41 19.89 16.61 19.37 17.51 18.63C18.41 17.89 19.19 16.82 19.68 15.76C20.18 14.7 20.34 12.86 20.48 12.28" stroke-width="1.218"/><path d="M21.14 12.68C20.71 12.87 19.47 13.65 18.57 13.85C17.67 14.05 16.67 14.05 15.75 13.89C14.84 13.74 13.87 13.43 13.09 12.93C12.31 12.43 11.57 11.68 11.09 10.9C10.6 10.12 10.36 9.15 10.19 8.23C10.03 7.32 9.9 6.31 10.09 5.42C10.28 4.52 11.11 3.29 11.32 2.86" stroke-width="1.414"/></svg></span>
+              <h3 class="md-title">Synced theme</h3>
+            </div>
+            <p class="md-body">System, Light or Dark in one click, and the choice follows you into the report tab as well.</p>
+          </li>
+          <li>
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M9.51 4.87C9.89 4.76 11.03 4.28 11.8 4.24C12.57 4.2 13.4 4.39 14.14 4.65C14.88 4.91 15.61 5.3 16.26 5.78C16.91 6.25 17.58 6.81 18.05 7.49C18.52 8.17 18.86 9.03 19.05 9.85C19.25 10.67 19.29 11.57 19.23 12.42C19.18 13.26 18.99 14.12 18.71 14.91C18.43 15.71 18.08 16.54 17.57 17.18C17.06 17.83 16.36 18.35 15.67 18.79C14.99 19.23 14.22 19.66 13.44 19.82C12.66 19.98 11.82 19.86 11.01 19.75C10.21 19.64 9.34 19.56 8.63 19.17C7.93 18.79 7.34 18.09 6.8 17.46C6.25 16.82 5.72 16.14 5.37 15.38C5.03 14.61 4.84 13.74 4.73 12.89C4.62 12.04 4.57 11.13 4.69 10.27C4.81 9.41 5.02 8.45 5.45 7.73C5.89 7 6.99 6.23 7.3 5.93" stroke-width="1.288"/><path d="M12.06 2.17Q12.1 4.81 12.09 7.46" stroke-width="1.498"/><path d="M11.88 16.89Q11.69 19.42 11.86 21.94" stroke-width="1.386"/><path d="M2.22 12.18Q4.77 12.05 7.32 12.09" stroke-width="1.568"/><path d="M16.65 11.85Q19.26 12.09 21.87 12.09" stroke-width="1.484"/></svg></span>
+              <h3 class="md-title">Actionable rows &amp; tab jump</h3>
+            </div>
+            <p class="md-body">Copy any query, run it on Google or Bing, or re-run it in a clean ChatGPT tab and compare what comes back; then jump straight from the panel to the source chat.</p>
+          </li>
+        </ul>
+
+        <!-- Authentic Firefox Sidebar Preview -->
+        <div class="ui-frame reveal-visual">
+          <div class="ui-frame-bar">
+            <span class="ui-frame-title">Sidebar Preview</span>
+            <div class="panel-demo-controls" role="group" aria-label="Preview controls">
+              <button type="button" class="seg-btn" data-sp-width="narrow" aria-pressed="true">Narrow</button>
+              <button type="button" class="seg-btn" data-sp-width="wide" aria-pressed="false">Wide</button>
+              <button type="button" class="seg-btn" data-sp-theme="light" aria-pressed="true">Light</button>
+              <button type="button" class="seg-btn" data-sp-theme="dark" aria-pressed="false">Dark</button>
+              <button type="button" class="seg-btn" data-sp-side="left" aria-pressed="true">Left</button>
+              <button type="button" class="seg-btn" data-sp-side="right" aria-pressed="false">Right</button>
+            </div>
+          </div>
+
+          <div class="panel-stage" id="panel-stage">
+            <!-- The Firefox sidebar -->
+            <div class="sp-fx-shell">
+              <!-- Firefox sidebar header -->
+              <div class="sp-win-bar">
+                <div class="sp-win-title">
+                  <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/logo.svg" alt="" width="13" height="13">
+                  <span>Query Fan-Out &amp; Sources Viewer for...</span>
+                </div>
+                <svg class="sp-win-close" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+                  <path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>
+                </svg>
+              </div>
+
+              <!-- Extension header -->
+              <div class="sp-app-head">
+                <div class="sp-app-brand">
+                  <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/logo.svg" alt="" width="16" height="16">
+                  <span>Current chat</span>
+                </div>
+                <div class="sp-icon-btns" aria-hidden="true">
+                  <span class="sp-icon-btn" title="Refresh">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+                  </span>
+                  <span class="sp-icon-btn" title="Open full analysis">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Status strip -->
+              <div class="sp-status-row">
+                <span class="sp-status-title"><span class="sp-status-dot"></span>Zagori hikes</span>
+                <span>updated 11:07:14</span>
+              </div>
+
+              <!-- Stacked UI cards -->
+              <div class="sp-cards-stack">
+                <div class="sp-card art-step" style="--d: 80ms; --dy: 8px;">
+                  <div class="sp-card-head">
+                    <span class="sp-card-title">Prompt</span>
+                    <span class="sp-select-pill">
+                      All (2)
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                  </div>
+                  <p class="sp-muted-note">Data for all prompts in the chat, pick one.</p>
+                </div>
+
+                <div class="sp-card art-step" style="--d: 180ms; --dy: 10px;">
+                  <div class="sp-card-head">
+                    <span class="sp-card-title">Query fan-outs <span class="sp-count">2</span></span>
+                    <span class="sp-icon-btn" style="width:21px;height:21px;" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    </span>
+                  </div>
+                  <div class="sp-query-list">
+                    <div class="sp-query-item">
+                      <div class="sp-query-text">zagori hiking trails april conditions</div>
+                      <div class="sp-query-actions" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.8-.4-2.8s.2-2 .4-2.8L1.6 6.4C.6 8.1 0 10 0 12s.6 3.9 1.6 5.6l3.7-2.8z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/></svg>
+                        <svg viewBox="0 0 24 24"><path fill="#0078D4" d="M5.5 2.5l4.2 1.5v13l6.2-3.6-3-1.4-1.9-4.7 8.5 3v5.4l-9.8 5.7-4.2-2.4V2.5z"/></svg>
+                        <img class="sp-act-gpt" src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/chatgpt.svg" alt="" width="11" height="11">
+                      </div>
+                    </div>
+                    <div class="sp-query-item">
+                      <div class="sp-query-text">zagori villages reachable by bus</div>
+                      <div class="sp-query-actions" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.8-.4-2.8s.2-2 .4-2.8L1.6 6.4C.6 8.1 0 10 0 12s.6 3.9 1.6 5.6l3.7-2.8z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/></svg>
+                        <svg viewBox="0 0 24 24"><path fill="#0078D4" d="M5.5 2.5l4.2 1.5v13l6.2-3.6-3-1.4-1.9-4.7 8.5 3v5.4l-9.8 5.7-4.2-2.4V2.5z"/></svg>
+                        <img class="sp-act-gpt" src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/chatgpt.svg" alt="" width="11" height="11">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sp-card art-step" style="--d: 280ms; --dy: 12px;">
+                  <div class="sp-card-head">
+                    <span class="sp-card-title">Links <span class="sp-info-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M14.13 3.72C14.61 3.94 16.16 4.41 17.01 5.02C17.87 5.63 18.7 6.46 19.25 7.36C19.8 8.27 20.15 9.4 20.31 10.46C20.47 11.52 20.37 12.63 20.22 13.71C20.07 14.8 19.95 16.05 19.41 16.97C18.86 17.88 17.85 18.61 16.95 19.21C16.05 19.8 15.05 20.22 14.01 20.54C12.98 20.86 11.84 21.19 10.75 21.12C9.67 21.04 8.45 20.68 7.52 20.1C6.59 19.51 5.85 18.52 5.19 17.61C4.53 16.71 3.89 15.73 3.54 14.67C3.18 13.61 3.03 12.4 3.07 11.27C3.12 10.13 3.36 8.91 3.81 7.86C4.27 6.8 4.98 5.76 5.8 4.95C6.62 4.15 7.68 3.48 8.75 3.05C9.81 2.63 11.05 2.37 12.19 2.4C13.33 2.43 15.02 3.1 15.58 3.24" stroke-width="1.808"/><path d="M12.08 10.38Q12.22 13.54 12.09 16.69" stroke-width="1.664"/><path d="M12.13 7.61l.01 0" stroke-width="2.48"/></svg></span></span>
+                    <span class="sp-count">2</span>
+                  </div>
+                  <div class="sp-sublabel">CITED SOURCES</div>
+                  <div class="sp-link-group">
+                    <div class="sp-domain">komoot.com</div>
+                    <div class="sp-link-title">Hiking routes in the Zagori region</div>
+                  </div>
+                  <div class="sp-link-group">
+                    <div class="sp-domain">visitgreece.gr</div>
+                    <div class="sp-link-title">Zagori, Epirus</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Footer strip -->
+              <div class="sp-footer-bar">
+                <span>Local only · nothing leaves this browser</span>
+                <span class="sp-footer-right" aria-hidden="true">
+                  <svg class="sp-footer-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                  <img class="sp-footer-logo" src="https://alexanderkyriakou.eu/assets/images/favicon/favicon.svg" alt="ak" width="17" height="17">
+                </span>
+              </div>
+            </div>
+
+            <!-- The page the sidebar sits next to -->
+            <div class="panel-stage-page" aria-hidden="true">
+              <div class="skeleton-pill">Hiking in Zagori in April?</div>
+              <div class="skeleton-line" style="width: 94%;"></div>
+              <div class="skeleton-line" style="width: 82%;"></div>
+              <div class="skeleton-line" style="width: 72%;"></div>
+
+              <div class="skeleton-pill" style="margin-top: 0.55rem;">Any that need no car?</div>
+              <div class="skeleton-line" style="width: 90%;"></div>
+              <div class="skeleton-line" style="width: 78%;"></div>
+              <div class="skeleton-line" style="width: 64%;"></div>
+              <div class="skeleton-line" style="width: 84%; margin-top: 0.25rem;"></div>
+              <div class="skeleton-line" style="width: 66%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Report Page & Exports -->
+  <section class="block tint" id="report" aria-labelledby="report-title">
+    <div class="md-wrap">
+      <h2 id="report-title" class="md-headline">The report page, for deeper analysis</h2>
+
+      <div class="split split-top" style="margin-block-start: 1.5rem;">
+        <div class="ph-frame reveal-visual">
+          <div class="ph-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img class="ph-logo" src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/firefox.svg" alt="" width="28" height="28" aria-hidden="true">
+          <div class="video-stage">
+            <video class="demo-video" style="--ar: 1560 / 1284" playsinline preload="none"
+                   data-src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/chatgpt-query-fan-out-extension-chrome-report-page-demo.webm"
+                   data-poster="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/chatgpt-query-fan-out-extension-chrome-report-page-demo-thumbnail.avif"
+                   aria-label="Screen recording of the report page: a filter field and the Export JSON, CSV and Markdown buttons above a stats strip counting 3 chats, 12 prompts, 12 fan-outs and the top cited domains, then the Heavy Chewer Toys chat opened to its prompt about dog toys that survive a heavy chewer, showing that prompt’s single query fan-out beside a panel of 2 mentioned links above 24 sources with their dates."></video>
+            <button class="demo-play" type="button" aria-label="Play the report page demo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible" class="sketch-icon sketch-icon-play" data-sketch="" aria-hidden="true"><path d="M6.41 4.69Q12.29 8.79 18.7 12.01Q12.63 15.57 6.69 19.33Q6.54 12.01 6.41 4.69Q6.94 5.05 7.51 5.35" stroke-width="1.472"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <dl class="perm-list" style="margin-top: 0;">
+          <div><dt>Live stats strip</dt><dd>Chats, prompts, fan-outs, fan-outs per prompt and the domains cited most. It recalculates as you filter.</dd></div>
+          <div><dt>Cross-chat filter</dt><dd>One box searches prompt text, fan-out queries, URLs, domains, page titles and entity names at the same time.</dd></div>
+          <div><dt>Per-prompt breakdown</dt><dd>Where each query came from (model, stream/API or the visible interface), cited links grouped by domain with the first citation in bold, text-only mentions, fetched sources with their latest dates, map places, entities and the raw JSON.</dd></div>
+          <div><dt>Export &amp; deep links</dt><dd>Filtered or full datasets out to <code>JSON</code>, <code>CSV</code> or <code>Markdown</code>, a single chat or all of them deleted, and a link back for every chat.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Security, Permissions & Storage -->
+  <section class="block art" id="security" aria-labelledby="security-title">
+    <div class="md-wrap">
+      <h2 id="security-title" class="md-headline">Security and permissions, in Firefox's terms</h2>
+
+      <dl class="perm-list">
+        <div><dt><code>storage</code></dt><dd>Keeps recorded chats in this Firefox profile, so the sidebar and the report page still have them after a restart.</dd></div>
+        <div><dt><code>tabs</code></dt><dd>Tells the sidebar which tab holds the chat, opens Google, Bing, a new chat or a cited source, and brings you back to the conversation afterwards.</dd></div>
+        <div><dt><code>scripting</code> + <code>activeTab</code></dt><dd>Runs a one-shot reader inside the active ChatGPT tab when you scan or press <strong>⟳</strong>, so the finished conversation can be read in full.</dd></div>
+        <div><dt><code>sidebar_action</code></dt><dd>Firefox's own API for putting the extension in the sidebar, the same surface Bookmarks and History use.</dd></div>
+        <div><dt>Host access</dt><dd>Explicitly restricted to <code>https://chatgpt.com/*</code> and <code>https://chat.openai.com/*</code>.</dd></div>
+      </dl>
+
+      <div class="callout">
+        <h3 class="md-title">Verify it yourself in Firefox</h3>
+        <p class="md-body">After installing, open <code>about:addons</code> → the add-on → <strong>Permissions</strong> to confirm tab access and those two ChatGPT origins are the only permissions requested. Then inspect the sidebar panel through <code>about:debugging</code> and watch the <strong>Network</strong> tab while you record: zero outbound requests.</p>
+        <p class="md-body">Why <code>browser.storage.local</code> rather than <code>sync</code>? Firefox Sync caps total storage at 100 KB (8 KB per item) and ships it to Mozilla's servers. Local storage keeps everything on your disk, with no artificial ceiling and nothing to synchronise.</p>
+      </div>
+
+      <h3 class="md-title" style="margin-block-start: 1.75rem;">Good to know before uninstalling</h3>
+      <ul class="never">
+        <li>Removing the add-on takes its local storage with it (export first)</li>
+        <li>Anyone with access to this OS or Firefox profile can read the report</li>
+        <li>No account, analytics, telemetry or third-party server calls</li>
+      </ul>
+      <p class="md-body">Full legal details: <a href="https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox/policy" target="_blank">Firefox privacy policy</a>.</p>
+
+      <!-- Bespoke Firefox Sandbox & Manifest Ledger Artwork -->
+      <figure class="block-art reveal-art" role="img" aria-label="Diagram of a Firefox profile window showing the extension’s two host permissions, chatgpt.com/* and chat.openai.com/*, with everything it records kept in browser.storage.local.">
+        <svg viewBox="0 0 268 270" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <g class="art-step" style="--d: 40ms; --dy: 10px;">
+            <rect x="12" y="16" width="184" height="236" rx="16" fill="currentColor" fill-opacity="0.035"/>
+            <path d="M12 46 H196" opacity="0.55"/>
+            <circle cx="28" cy="31" r="3" fill="#ff7139" stroke="none"/>
+            <circle cx="38" cy="31" r="3" fill="#ffb13c" stroke="none"/>
+            <circle cx="48" cy="31" r="3" fill="#9059ff" stroke="none"/>
+            <text x="60" y="34.5" font-size="9.5" font-weight="600" fill="currentColor" stroke="none" opacity="0.9">Firefox Profile</text>
+          </g>
+
+          <g class="art-step" style="--d: 160ms; --dx: -10px; --dy: 0px;">
+            <rect x="26" y="62" width="156" height="26" rx="7" fill="currentColor" fill-opacity="0.06"/>
+            <path d="M36 75 l3 3 6-6" stroke="#058b00" stroke-width="1.6"/>
+            <text x="52" y="78.5" font-size="9.5" font-weight="500" fill="currentColor" stroke="none">chatgpt.com/*</text>
+          </g>
+          <g class="art-step" style="--d: 240ms; --dx: -10px; --dy: 0px;">
+            <rect x="26" y="96" width="156" height="26" rx="7" fill="currentColor" fill-opacity="0.06"/>
+            <path d="M36 109 l3 3 6-6" stroke="#058b00" stroke-width="1.6"/>
+            <text x="52" y="112.5" font-size="9.5" font-weight="500" fill="currentColor" stroke="none">chat.openai.com/*</text>
+          </g>
+
+          <path class="art-step art-draw" pathLength="1" style="--d: 340ms;" d="M104 126 V146" opacity="0.65"/>
+          <g class="art-step" style="--d: 400ms; --dy: 8px;">
+            <rect x="34" y="148" width="140" height="84" rx="12" fill="currentColor" fill-opacity="0.07"/>
+            <ellipse cx="104" cy="172" rx="22" ry="6.5" fill="currentColor" fill-opacity="0.12"/>
+            <path d="M82 172 v14 c0 4 44 4 44 0 v-14"/>
+            <path d="M82 186 v14 c0 4 44 4 44 0 v-14" opacity="0.75"/>
+            <text x="50" y="221" font-size="8.6" font-weight="600" fill="currentColor" stroke="none">browser.storage.local</text>
+          </g>
+
+          <!-- Side line, X gate, and the cloud that never gets used -->
+          <path class="art-step" style="--d: 520ms;" d="M196 134 H211" stroke-dasharray="3 3" opacity="0.75"/>
+          <g class="art-step" style="--d: 600ms; --dx: 8px; --dy: 0px;">
+            <circle cx="221" cy="134" r="9" fill="#ffffff" stroke="#d70022"/>
+            <path d="M217.5 130.5 L224.5 137.5 M224.5 130.5 L217.5 137.5" stroke="#d70022" stroke-width="1.5"/>
+          </g>
+          <g class="art-step" style="--d: 680ms; --dx: 10px; --dy: 0px;">
+            <path d="M239 142 H257 C261.5 142 262 135 257.5 133.5 C257.5 127.5 250.5 124.5 246 127 C242.5 124.5 236.5 127 236.5 132 C233 133 233.5 142 239 142 Z" opacity="0.6"/>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 6. Compatibility & Troubleshooting -->
+  <section class="block tint art" id="issues" aria-labelledby="issues-title">
+    <div class="md-wrap">
+      <img class="issues-peek" src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/kit-uplook-left.webp" alt="" aria-hidden="true" width="427" height="454" loading="lazy">
+      <h2 id="issues-title" class="md-headline">Compatibility &amp; when something looks off</h2>
+
+      <dl class="issues">
+        <div>
+          <dt>The sidebar never appeared</dt>
+          <dd>It opens once when installation finishes, then stays wherever you last left it. Click the add-on's toolbar icon; if that icon is not there, look in the puzzle-shaped Extensions menu and pin it, or open it from <strong>Alt: View → Sidebar</strong>.</dd>
+        </div>
+        <div>
+          <dt>It sits on the left and you read on the right</dt>
+          <dd>Open the sidebar's own menu (or Customize Sidebar) and switch the side to the right, or set <code>sidebar.position_start</code> to <code>false</code> in <code>about:config</code>. The preference covers every sidebar in Firefox.</dd>
+        </div>
+        <div>
+          <dt>Sources or dates are missing after a live chat</dt>
+          <dd>Wait for the answer to finish streaming, then click <strong>⟳</strong> once in the panel header. That rescan is what reads sources, dates, places and entities out of the stored conversation payload.</dd>
+        </div>
+        <div>
+          <dt>Nothing new has been captured after a ChatGPT update</dt>
+          <dd>OpenAI reshapes the ChatGPT front-end often, and the extractors can end up reading a page that no longer looks the same. Check the <a href="#updates">update log</a> for a newer version.</dd>
+        </div>
+        <div>
+          <dt>Panel says “Open a ChatGPT chat to see live data”</dt>
+          <dd>Host access is locked to <code>chatgpt.com</code> and <code>chat.openai.com</code>, so any other tab is out of scope by design. The panel loads the latest chat it has, if there is one.</dd>
+        </div>
+        <div>
+          <dt>Using LibreWolf, Waterfox, Floorp or Zen?</dt>
+          <dd>They are all Gecko builds and the add-on may well run there, but it is built and tested for Firefox 140 or newer only. Treat the other browsers as untested rather than supported.</dd>
+        </div>
+      </dl>
+
+      <div class="callout">
+        <h3 class="md-title">Report a Firefox-specific issue</h3>
+        <p class="md-body"><a href="https://alexanderkyriakou.eu/contact" target="_blank" rel="noopener">Send me a note</a> with your Firefox version (<code>about:support</code>), the add-on version from the panel footer, and what you were doing when it broke.</p>
+        <p class="md-body">A short screen recording of the bug being reproduced turns a vague report into something fixable the same evening.</p>
+      </div>
+
+      <!-- Bespoke 3-Step Firefox Diagnostics SVG -->
+      <figure class="block-art reveal-art" role="img" aria-label="Diagram of three checks: use a signed-in chat rather than a /uc/ guest link, click the rescan button once the answer has finished streaming to pull sources, dates and places, then check the version and reload from about:support or the update log.">
+        <svg viewBox="0 0 260 265" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <g class="art-step" style="--d: 40ms; --dy: -8px;">
+            <rect x="16" y="14" width="228" height="62" rx="12" fill="currentColor" fill-opacity="0.05"/>
+            <circle cx="40" cy="45" r="11" fill="currentColor" fill-opacity="0.12"/>
+            <text x="36.5" y="49" font-size="11" font-weight="600" fill="currentColor" stroke="none">1</text>
+            <text x="64" y="40" font-size="11" font-weight="600" fill="#16191d" stroke="none">Signed-in chat?</text>
+            <text x="64" y="56" font-size="9.5" fill="#464b53" stroke="none">Avoid /uc/ guest links</text>
+          </g>
+
+          <path class="art-step art-draw" pathLength="1" style="--d: 180ms;" d="M130 76 V96" opacity="0.6"/>
+
+          <g class="art-step" style="--d: 260ms; --dy: -6px;">
+            <rect x="16" y="96" width="228" height="62" rx="12" fill="currentColor" fill-opacity="0.05"/>
+            <circle cx="40" cy="127" r="11" fill="currentColor" fill-opacity="0.12"/>
+            <text x="36.5" y="131" font-size="11" font-weight="600" fill="currentColor" stroke="none">2</text>
+            <text x="64" y="122" font-size="11" font-weight="600" fill="#16191d" stroke="none">Stream finished → click ⟳</text>
+            <text x="64" y="138" font-size="9.5" fill="#464b53" stroke="none">Pulls sources, dates &amp; places</text>
+          </g>
+
+          <path class="art-step art-draw" pathLength="1" style="--d: 400ms;" d="M130 158 V178" opacity="0.6"/>
+
+          <g class="art-step" style="--d: 480ms; --dy: -4px;">
+            <rect x="16" y="178" width="228" height="62" rx="12" fill="currentColor" fill-opacity="0.05"/>
+            <circle cx="40" cy="209" r="11" fill="currentColor" fill-opacity="0.12"/>
+            <text x="36.5" y="213" font-size="11" font-weight="600" fill="currentColor" stroke="none">3</text>
+            <text x="64" y="204" font-size="11" font-weight="600" fill="#16191d" stroke="none">Check version / reload</text>
+            <text x="64" y="220" font-size="9.5" fill="#464b53" stroke="none">about:support · update log</text>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 7. Update Log -->
+  <section class="block" id="updates" aria-labelledby="updates-title">
+    <div class="md-wrap">
+      <h2 id="updates-title" class="md-headline">Update log</h2>
+      <ol class="updates">
+        <li>
+          <div class="update-head">
+            <span class="update-version">1.0.0</span>
+            <time datetime="2026-11-30">30 Nov 2026</time>
+            <span class="update-name">Initial Firefox release</span>
+          </div>
+          <ul>
+            <li>Live capture of search fan-outs per prompt, cited vs. mentioned links, the full fetched source list with latest dates, map places and named entities</li>
+            <li>Firefox sidebar built on <code>sidebar_action</code> (Firefox 140+), plus a full-tab report page with filter and stats strip</li>
+            <li>JSON, CSV and Markdown export, Light/Dark/System theme sync, and a live toolbar badge count</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 8. Closing CTA -->
+  <section class="block cta-section" id="get" aria-labelledby="cta-title">
+    <div class="md-wrap">
+      <div class="cta-panel">
+        <img class="cta-heart" src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/kit-heart.webp" alt="" aria-hidden="true" width="734" height="645" loading="lazy">
+        <h2 id="cta-title" class="md-headline">Your next ChatGPT search, with the receipts beside it</h2>
+        <p class="md-body">Query Fan-Out &amp; Sources Viewer for ChatGPT · 100% free, local-only, Firefox 140 or newer</p>
+        <div class="cta-row">
+          <a class="btn btn-firefox btn-xl" href="https://addons.mozilla.org/en-US/firefox/addon/TODO/" target="_blank" rel="noopener external">
+            <img src="/assets/images/thoughts/chatgpt-query-fan-out-browser-tool/firefox/firefox.svg" alt="" width="24" height="24">
+            Add to Firefox
+          </a>
+        </div>
+        <p class="cta-cross-link">
+          <a href="/ak/chatgpt-query-fan-out-browser-tool/chrome">Chrome user?</a>
+        </p>
+      </div>
+    </div>
+  </section>
+  <footer class="postfooter">
+      <span class="postfooter-mark">ak</span>
+      <div class="postfooter-top">
+        <div class="postfooter-topics">
+          <span class="postfooter-topics-label">Follow the 🐰 <span>›</span></span>
+          <nav class="postfooter-tags">
+            <a href="https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool">overview</a>
+            <a href="https://alexanderkyriakou.eu/thoughts/tools">tools</a>
+            <a href="https://alexanderkyriakou.eu/thoughts/seo">seo</a>
+            <a href="https://alexanderkyriakou.eu/thoughts/data">data</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="postfooter-bottom">
+        <div class="postfooter-info">
+          <p>Author is I, <a href="https://alexanderkyriakou.eu/">Alexander Kyriakou</a></p>
+          <p class="postfooter-assistants">
+            <span class="postfooter-proofreader">Code assistants<button type="button" class="postfooter-info-trigger" aria-label="About the code assistants" aria-describedby="assistant-tooltip">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="8" cy="8" r="6.5" /> <path d="M8 7.5v4" /> <circle cx="8" cy="5" r="0.55" fill="currentColor" stroke="none" /> </svg>
+              </button><span class="postfooter-tooltip" id="assistant-tooltip" role="tooltip">This page and the extension were built by Alexander Kyriakou with Mistral Large 4 and Gemini Hydrogen as teammates. The output was reviewed and edited by me.</span></span>, Mistral Large 4 · Gemini Hydrogen
+          </p>
+          <p class="postfooter-dates">
+            <span>
+              <span>Published</span>
+              <time datetime="2026-11-30">Nov 30, 2026</time>
+            </span>
+          </p>
+        </div>
+        <div class="postfooter-share">
+          <button type="button" title="Copy page URL">
+            <span class="postfooter-share-label">Share me</span>
+            <span class="link-copied">Link copied <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible" aria-hidden="true"><path d="M5.9 12.16C5.7 11.96 4.99 11.46 4.69 11C4.39 10.54 4.17 9.94 4.1 9.39C4.04 8.83 4.08 8.17 4.29 7.66C4.49 7.15 4.93 6.69 5.33 6.3C5.73 5.92 6.19 5.57 6.69 5.35C7.19 5.12 7.79 4.92 8.33 4.93C8.87 4.95 9.44 5.21 9.93 5.46C10.42 5.72 10.95 6.03 11.28 6.45C11.61 6.87 11.79 7.46 11.91 7.98C12.04 8.51 12.03 9.34 12.05 9.61"/><path d="M11.7 9.5C11.75 9.22 11.78 8.34 11.98 7.83C12.17 7.33 12.5 6.85 12.86 6.46C13.22 6.06 13.66 5.69 14.13 5.47C14.61 5.25 15.18 5.13 15.71 5.13C16.23 5.12 16.79 5.25 17.27 5.45C17.75 5.65 18.2 5.98 18.59 6.34C18.98 6.71 19.43 7.14 19.61 7.63C19.79 8.12 19.71 8.73 19.68 9.28C19.65 9.83 19.65 10.44 19.42 10.93C19.19 11.41 18.49 11.98 18.3 12.19"/><path d="M5.25 11.68Q8.32 15.78 11.98 19.36Q15.21 15.38 18.68 11.6"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </footer>
+</main>
+
+<footer>
+  <div class="footer">
+    <div class="f-container">
+      <div class="f-groups">
+        <div class="wcities">
+          <p>Walkable cities prioritize people's communities and quality of life over cars. Let's embrace them.</p>
+        </div>
+        <div class="f-group-2">
+          <ul class="f-socials">
+            <li><a href="https://www.linkedin.com/in/alexanderkyriakou/" title="Alexander Kyriakou on Linkedin" target="_blank" rel="me noopener noreferrer"><svg width="80px" height="80px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g><path fill="none" d="M0 0h24v24H0z"/><path d="M12 9.55C12.917 8.613 14.111 8 15.5 8a5.5 5.5 0 0 1 5.5 5.5V21h-2v-7.5a3.5 3.5 0 0 0-7 0V21h-2V8.5h2v1.05zM5 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm-1 2h2V21H4V8.5z"/></g></svg></a></li>
+            <li><a href="https://www.facebook.com/kyriakoualexander/" title="Alexander Kyriakou on Facebook" target="_blank" rel="me noopener noreferrer"><svg width="80px" height="80px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g><path fill="none" d="M0 0h24v24H0z"/><path fill-rule="nonzero" d="M13 9h4.5l-.5 2h-4v9h-2v-9H7V9h4V7.128c0-1.783.186-2.43.534-3.082a3.635 3.635 0 0 1 1.512-1.512C13.698 2.186 14.345 2 16.128 2c.522 0 .98.05 1.372.15V4h-1.372c-1.324 0-1.727.078-2.138.298-.304.162-.53.388-.692.692-.22.411-.298.814-.298 2.138V9z"/></g></svg></a></li>
+            <li><a href="https://alexanderkyriakou.eu/contact" title="Contact Alexander Kyriakou"><svg width="80px" height="80px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g><path fill="none" d="M0 0h24v24H0z"/><path d="M5.455 15L1 18.5V3a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v12H5.455zm-.692-2H16V4H3v10.385L4.763 13zM8 17h10.237L20 18.385V8h1a1 1 0 0 1 1 1v13.5L17.545 19H9a1 1 0 0 1-1-1v-1z"/></g></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-scene">
+      <picture>
+        <source media="(width < 768px)" srcset="https://alexanderkyriakou.eu/assets/images/footer_bg-mobile.png" />
+        <source media="(width >= 768px)" srcset="https://alexanderkyriakou.eu/assets/images/footer_bg.webp" />
+        <img draggable="false" class="footer-bg" src="https://alexanderkyriakou.eu/assets/images/footer_bg.webp" loading="lazy" width="1348" height="266" alt="Illustration of a city outline, transparent">
+      </picture>
+      <img draggable="false" class="footer-bg-three" src="https://alexanderkyriakou.eu/assets/images/calvin-hobbes-transparent.webp" width="366" height="206" loading="lazy" alt="Calvin and Hobbes dancing together, transparent">
+      <a class="footer-bg-four" href="#top">
+        <img src="https://alexanderkyriakou.eu/assets/images/calvin-baloon.webp" width="68" height="119" alt="Going up?" draggable="false" loading="lazy"><span class="bubble"><span class="bubble-text">Going up? Tickle me</span></span>
+      </a>
+    </div>
+    <img draggable="false" class="footer-bg-one" src="https://alexanderkyriakou.eu/assets/images/mf-bicycle.webp" width="500" height="500" loading="lazy" alt="Woman and a man riding a bicycle, animated, transparent">
+    <img draggable="false" class="footer-bg-two" src="https://alexanderkyriakou.eu/assets/images/city-cyclist.gif" width="300" height="330" loading="lazy" alt="Cyclist riding a city bike with book attached, animated, transparent">
+  </div>
+  <div class="copyright">
+    Handcrafted by Alexander Kyriakou <span class="copyright-symbol">©</span> <span id="copy-year"></span><br><a href="https://github.com/alexanderkyriakou/alexanderkyriakou.eu" title="Snoop around on GitHub" target="_blank" rel="noopener">Source code on GitHub</a> · <a href="https://alexanderkyriakou.eu/licensing" title="Licensing and copyright for alexanderkyriakou.eu" target="_blank">Licensing</a>
+  </div>
+</footer>
+
+<script defer src="https://alexanderkyriakou.eu/assets/js/main.js"></script>
+<script defer src="https://alexanderkyriakou.eu/assets/js/balloon-pop.js"></script>
+<script>
+  // Scroll build-up for section artwork and visual frames
+  if (document.documentElement.classList.contains('io-ready')) {
+    var revealTargets = document.querySelectorAll('.reveal-art, .reveal-visual');
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0.05 });
+    revealTargets.forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  // Interactive Firefox sidebar: width, theme, and which side it sits on
+  var panelStage = document.getElementById('panel-stage');
+  if (panelStage) {
+    document.querySelectorAll('[data-sp-width]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var isWide = btn.getAttribute('data-sp-width') === 'wide';
+        panelStage.classList.toggle('is-wide', isWide);
+        document.querySelectorAll('[data-sp-width]').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+      });
+    });
+    document.querySelectorAll('[data-sp-theme]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var isDark = btn.getAttribute('data-sp-theme') === 'dark';
+        panelStage.classList.toggle('is-dark', isDark);
+        document.querySelectorAll('[data-sp-theme]').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+      });
+    });
+    document.querySelectorAll('[data-sp-side]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var isRight = btn.getAttribute('data-sp-side') === 'right';
+        panelStage.classList.toggle('is-right', isRight);
+        document.querySelectorAll('[data-sp-side]').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+      });
+    });
+  }
+
+  // Report page clip: lazyloaded near the viewport, poster with a centred play button
+  // until playback, at which point the native control bar takes over.
+  document.querySelectorAll('.video-stage').forEach(function (stage) {
+    var video = stage.querySelector('.demo-video');
+    if (!video) return;
+
+    var loadClip = function () {
+      video.poster = video.dataset.poster;
+      video.src = video.dataset.src;
+      video.preload = 'metadata';
+      video.load();
+    };
+    var showPlayer = function () {
+      video.controls = true;
+      stage.classList.add('is-playing');
+    };
+
+    if ('IntersectionObserver' in window) {
+      var clipObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          loadClip();
+          clipObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: '400px 0px' });
+      clipObserver.observe(stage);
+    } else {
+      loadClip();
+    }
+
+    var playButton = stage.querySelector('.demo-play');
+    if (playButton) {
+      playButton.addEventListener('click', function () {
+        showPlayer();
+        var started = video.play();
+        if (started && started.catch) started.catch(function () {});
+      });
+    }
+    video.addEventListener('play', showPlayer);
+  });
+</script>
+
+</body>
+</html>
