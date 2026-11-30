@@ -1928,6 +1928,8 @@
 <script defer src="https://alexanderkyriakou.eu/assets/js/balloon-pop.js"></script>
 <script>
   // Scroll build-up for section artwork and visual frames
+  // Opt in: the reveal CSS keys off html.io-ready, so it must be set before observing.
+  if ('IntersectionObserver' in window) document.documentElement.classList.add('io-ready');
   if (document.documentElement.classList.contains('io-ready')) {
     var revealTargets = document.querySelectorAll('.reveal-art, .reveal-visual');
     var revealObserver = new IntersectionObserver(function (entries) {
