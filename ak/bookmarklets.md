@@ -5,7 +5,7 @@ author: "Alexander Kyriakou"
 canonical_url: "https://alexanderkyriakou.eu/ak/bookmarklets"
 markdown_url: "https://alexanderkyriakou.eu/ak/bookmarklets.md"
 date_published: "2026-11-04"
-date_modified: "2026-11-05"
+date_modified: "2026-12-01"
 language: "en"
 ---
 
@@ -296,7 +296,6 @@ The tool prepares an editable prompt. Opening a provider does not automatically 
 
 | Entry | Intended scope and evidence boundary |
 | --- | --- |
-| [ChatGPT search queries](https://alexanderkyriakou.eu/ak/bookmarklets#bookmarklet-chatgpt-queries) | Search metadata exposed by a saved conversation. The paused entry's description includes nested query formats, tool-call JSON, branch selection and local JSON import; these are not advertised as available functions. |
 | [Claude search queries](https://alexanderkyriakou.eu/ak/bookmarklets#bookmarklet-claude-queries) | Exposed web-search tool queries in a conversation. The paused entry describes workspace selection and local conversation JSON; these are not advertised as available functions. |
 | [Gemini exposed search data](https://alexanderkyriakou.eu/ak/bookmarklets#bookmarklet-gemini-queries) | Browser-exposed metadata or a local grounding JSON file. Gemini's web interface does not reliably expose internal searches. Recognised query fields and visible suggestions are different evidence. |
 | [Google AI Mode exposed data](https://alexanderkyriakou.eu/ak/bookmarklets#bookmarklet-ai-mode-queries) | Available query metadata without inventing hidden searches. Actual internal fan-out extraction remains unverified. |

@@ -54,7 +54,7 @@ A live capture therefore shows fan-outs before the answer finishes, while source
 | Configuration | None |
 | Version | 1.0.0 |
 
-1. Add the extension from the Chrome Web Store and pin the toolbar icon. The store listing is linked from the [install section of the page](https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/chrome#get).
+1. Add the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/query-fan-out-sources-cit/ijhcpckpfoodidebpoblddejcgbgjebb) and pin the toolbar icon. The same link sits in the [install section of the page](https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/chrome#get).
 2. Open `chatgpt.com` and sign in. Saved chats are covered; guest `/uc/` sessions use a separate unauthenticated flow and are skipped.
 3. Click the icon. The side panel opens docked to the current tab, scans existing history immediately, and captures live from there on.
 

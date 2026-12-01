@@ -1,5 +1,59 @@
 [
   {
+    "id": "=tt29611136",
+    "title": "Wicker",
+    "type": "movie",
+    "releaseDate": "2026-10-29",
+    "year": 2026,
+    "runtime": 105,
+    "genres": [
+     "Fantasy",
+     "Satire",
+     "Romance",
+     "High-Concept Comedy",
+     "Romantic Comedy"
+    ],
+    "imdbRating": 7.3,
+    "myRating": 10,
+    "url": "https://www.imdb.com/title/tt29611136",
+    "poster": "/s5yYmPJkGBbUSPUr4n7Yxxl3EGj.jpg",
+    "overview": "An ostracized fisherwoman commissions the local basketmaker to weave her a husband, but when her wicker creation proves unexpectedly extraordinary, his presence ignites jealousy and upheaval that threatens their quiet village."
+  },
+  {
+    "id": "tt36867663",
+    "title": "Big Girls Don't Cry",
+    "type": "movie",
+    "releaseDate": "2026-11-24",
+    "year": 2026,
+    "runtime": 100,
+    "genres": [
+     "Drama"
+    ],
+    "imdbRating": 6.4,
+    "myRating": 8,
+    "url": "https://www.imdb.com/title/tt36867663",
+    "poster": "/cuChyQhIhDvEBQqqszcAlBlw61H.jpg",
+    "overview": "Rural New Zealand, 2006. Over one transformative summer, 14 year-old Sid Bookman discovers desire, identity and the internet, as she imitates the people she longs to be loved by."
+  },
+  {
+    "id": "tt35410859",
+    "title": "Fjord",
+    "type": "movie",
+    "releaseDate": "2026-08-20",
+    "year": 2026,
+    "runtime": 146,
+    "genres": [
+     "Drama",
+     "Thriller",
+     "Docudrama"
+    ],
+    "imdbRating": 7.5,
+    "myRating": 9,
+    "url": "https://www.imdb.com/title/tt35410859",
+    "poster": "/3PPPIeSdeivjUn3O9RahGiaJ9b8.jpg",
+    "overview": "An immigrant Romanian family living in Norway is subject to an investigation and faces the scrutiny of the local judicial system."
+  },
+  {
     "id": "tt28876088",
     "title": "Father",
     "type": "movie",

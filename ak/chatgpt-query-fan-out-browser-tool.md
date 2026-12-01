@@ -41,7 +41,7 @@ The extension reads the same response stream the page already loads and writes t
 
 ## How it's used
 
-1. Add the extension to Chrome or Firefox. Free, no account, nothing to configure.
+1. Add the extension to Chrome from the [Chrome Web Store](https://chromewebstore.google.com/detail/query-fan-out-sources-cit/ijhcpckpfoodidebpoblddejcgbgjebb), or to Firefox. Free, no account, nothing to configure.
 2. Chat on `chatgpt.com`. The extension records live while the page streams the answer.
 3. Click the toolbar icon to open the side panel (Chrome) or sidebar (Firefox). The current chat's fan-outs, links and locations are already there. Use the rescan button to deep-scan the whole conversation, or open the full report page.
 4. Browse around without losing context: the panel stays open while you inspect cited links or search results in other tabs, and one click returns you to the chat.
