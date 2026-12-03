@@ -622,7 +622,35 @@
   }
 
   @media (max-width: 768px) {
-    .hp-tools { padding-inline: 15px; }
+      .hp-hero {
+    min-height: calc(82svh - 35px);
+  }
+
+  .hp-hero-mvp {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .hp-photo-group {
+    transform: rotate(3deg);
+  }
+
+  .hp-photo-group::before {
+    transform: translate(10px, 10px);
+  }
+
+  .hp-photo {
+    order: -1;
+    justify-self: center;
+    width: clamp(200px, min(68vw, 34svh), 340px);
+    margin: 0 10px 0 0;
+  }
+
+  .hp-chips {
+    justify-content: center;
+  }
+
+  .hp-tools { padding-inline: 15px; }
   }
 
   @media (max-width: 640px) {
