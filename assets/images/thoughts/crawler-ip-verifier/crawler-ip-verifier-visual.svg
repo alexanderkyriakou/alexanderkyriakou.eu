@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 252" width="442" height="252">
+  <defs>
+    <!-- Reusable full-size rounded isometric cube (base center at 0,0) -->
+    <g id="cube">
+      <!-- Base white body -->
+      <path d="M -4.5,-40.6 Q 0,-42.8 4.5,-40.6
+               L 20.0,-33.2 Q 24.5,-31 24.5,-26
+               L 24.5,-5 Q 24.5,0 20.0,2.2
+               L 4.5,9.6 Q 0,11.8 -4.5,9.6
+               L -20.0,2.2 Q -24.5,0 -24.5,-5
+               L -24.5,-26 Q -24.5,-31 -20.0,-33.2 Z"
+            fill="#FFFFFF"/>
+
+      <!-- Subtle top-bevel shading along upper side faces -->
+      <path d="M -23.5,-29.5 L -3.5,-20.0 Q 0,-18.3 3.5,-20.0 L 23.5,-29.5
+               L 23.5,-24.5 L 3.5,-15.0 Q 0,-13.3 -3.5,-15.0 L -23.5,-24.5 Z"
+            fill="#ECF1F6"/>
+
+      <!-- Subtle bottom ambient shading on side faces -->
+      <path d="M -23.5,-4.5 L -3.5,5.0 Q 0,6.7 3.5,5.0 L 23.5,-4.5
+               L 23.5,-1.0 L 3.5,8.6 Q 0,10.3 -3.5,8.6 L -23.5,-1.0 Z"
+            fill="#F2F6FA"/>
+
+      <!-- Subtle tint on top diamond face -->
+      <path d="M -3.5,-39.5 Q 0,-41.2 3.5,-39.5
+               L 18.5,-32.3 Q 21.5,-30.8 18.5,-29.3
+               L 3.5,-22.1 Q 0,-20.4 -3.5,-22.1
+               L -18.5,-29.3 Q -21.5,-30.8 -18.5,-32.3 Z"
+            fill="#F7F9FC"/>
+
+      <!-- 3x3 isometric dot pattern on top face -->
+      <circle cx="0" cy="-36.3" r="1.1" fill="#4A6275"/>
+      <circle cx="-5.5" cy="-33.65" r="1.05" fill="#4A6275"/>
+      <circle cx="5.5" cy="-33.65" r="1.05" fill="#4A6275"/>
+      <circle cx="-11" cy="-31" r="1.0" fill="#7D91A3"/>
+      <circle cx="0" cy="-31" r="1.15" fill="#4A6275"/>
+      <circle cx="11" cy="-31" r="1.0" fill="#7D91A3"/>
+      <circle cx="-5.5" cy="-28.35" r="1.0" fill="#9EB0C0"/>
+      <circle cx="5.5" cy="-28.35" r="1.0" fill="#9EB0C0"/>
+      <circle cx="0" cy="-25.7" r="1.0" fill="#7D91A3"/>
+
+      <!-- Cube outer stroke -->
+      <path d="M -4.5,-40.6 Q 0,-42.8 4.5,-40.6
+               L 20.0,-33.2 Q 24.5,-31 24.5,-26
+               L 24.5,-5 Q 24.5,0 20.0,2.2
+               L 4.5,9.6 Q 0,11.8 -4.5,9.6
+               L -20.0,2.2 Q -24.5,0 -24.5,-5
+               L -24.5,-26 Q -24.5,-31 -20.0,-33.2 Z"
+            fill="none" stroke="#4B6378" stroke-width="2.6" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Smaller 2/3 scale cube for the first item -->
+    <g id="cube-small">
+      <path d="M -3.2,-27.4 Q 0,-29.0 3.2,-27.4
+               L 13.3,-22.5 Q 16.5,-21.0 16.5,-17.5
+               L 16.5,-3.5 Q 16.5,0 13.3,1.5
+               L 3.2,6.4 Q 0,8.0 -3.2,6.4
+               L -13.3,1.5 Q -16.5,0 -16.5,-3.5
+               L -16.5,-17.5 Q -16.5,-21.0 -13.3,-22.5 Z"
+            fill="#FFFFFF"/>
+
+      <path d="M -15.8,-19.8 L -2.5,-13.4 Q 0,-12.2 2.5,-13.4 L 15.8,-19.8
+               L 15.8,-16.4 L 2.5,-10.0 Q 0,-8.8 -2.5,-10.0 L -15.8,-16.4 Z"
+            fill="#ECF1F6"/>
+
+      <path d="M -15.8,-3.0 L -2.5,3.4 Q 0,4.6 2.5,3.4 L 15.8,-3.0
+               L 15.8,-0.6 L 2.5,5.8 Q 0,7.0 -2.5,5.8 L -15.8,-0.6 Z"
+            fill="#F2F6FA"/>
+
+      <path d="M -2.4,-26.6 Q 0,-27.8 2.4,-26.6
+               L 12.2,-21.8 Q 14.3,-20.8 12.2,-19.8
+               L 2.4,-15.0 Q 0,-13.8 -2.4,-15.0
+               L -12.2,-19.8 Q -14.3,-20.8 -12.2,-21.8 Z"
+            fill="#F7F9FC"/>
+
+      <circle cx="0" cy="-24.6" r="0.85" fill="#4A6275"/>
+      <circle cx="-3.7" cy="-22.8" r="0.8" fill="#4A6275"/>
+      <circle cx="3.7" cy="-22.8" r="0.8" fill="#4A6275"/>
+      <circle cx="-7.4" cy="-21.0" r="0.75" fill="#7D91A3"/>
+      <circle cx="0" cy="-21.0" r="0.9" fill="#4A6275"/>
+      <circle cx="7.4" cy="-21.0" r="0.75" fill="#7D91A3"/>
+      <circle cx="-3.7" cy="-19.2" r="0.75" fill="#9EB0C0"/>
+      <circle cx="3.7" cy="-19.2" r="0.75" fill="#9EB0C0"/>
+      <circle cx="0" cy="-17.4" r="0.75" fill="#7D91A3"/>
+
+      <path d="M -3.2,-27.4 Q 0,-29.0 3.2,-27.4
+               L 13.3,-22.5 Q 16.5,-21.0 16.5,-17.5
+               L 16.5,-3.5 Q 16.5,0 13.3,1.5
+               L 3.2,6.4 Q 0,8.0 -3.2,6.4
+               L -13.3,1.5 Q -16.5,0 -16.5,-3.5
+               L -16.5,-17.5 Q -16.5,-21.0 -13.3,-22.5 Z"
+            fill="none" stroke="#4B6378" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <g transform="translate(-36, -92)">
+    <!-- Conveyor Belt -->
+    <g id="conveyor-belt">
+      <!-- Top surface fill -->
+      <path d="M 56,281.1 L 390,120.8 Q 404,114.1 418,120.8 L 458,140.0 Q 472,146.7 458,153.4 L 124,313.8 Q 110,320.5 96,313.8 L 56,294.5 Q 42,287.8 56,281.1 Z"
+            fill="#FFFFFF"/>
+
+      <!-- Side wall shaded fill -->
+      <path d="M 49,287.8 Q 49,291.2 56,294.5 L 96,313.8 Q 110,320.5 124,313.8 L 458,153.4 Q 465,150.0 465,146.7
+               L 465,160.7 Q 465,164.0 458,167.4 L 124,327.8 Q 110,334.5 96,327.8 L 56,308.5 Q 49,305.1 49,301.8 Z"
+            fill="#EBF0F5"/>
+
+      <!-- Subtle top-front edge highlight/rim -->
+      <path d="M 50.5,290.0 Q 52,292.6 56,294.5 L 96,313.8 Q 110,320.5 124,313.8 L 458,153.4 Q 463,151.0 464,148.5"
+            fill="none" stroke="#D8E1EA" stroke-width="1.8" stroke-linecap="round"/>
+
+      <!-- Belt segment divider lines -->
+      <g stroke="#E3EAF1" stroke-width="2" stroke-linecap="round">
+        <line x1="99" y1="267.2" x2="153" y2="293.2"/>
+        <line x1="160" y1="237.9" x2="214" y2="263.9"/>
+        <line x1="222" y1="208.1" x2="276" y2="234.1"/>
+        <line x1="284" y1="178.4" x2="338" y2="204.4"/>
+        <line x1="346" y1="148.6" x2="400" y2="174.6"/>
+      </g>
+
+      <!-- Belt outer silhouette stroke -->
+      <path d="M 49,287.8 Q 49,284.5 56,281.1 L 390,120.8 Q 404,114.1 418,120.8 L 458,140.0 Q 465,143.4 465,146.7
+               L 465,160.7 Q 465,164.0 458,167.4 L 124,327.8 Q 110,334.5 96,327.8 L 56,308.5 Q 49,305.1 49,301.8 Z"
+            fill="none" stroke="#4B6378" stroke-width="2.6" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Gate Back Pillar (behind Cubes 2 & 3) -->
+    <g id="gate-back-pillar">
+      <path d="M 173.5,155 L 182.5,155 L 182.5,238 Q 182.5,241 178,241 Q 173.5,241 173.5,238 Z"
+            fill="#FFFFFF"/>
+      <path d="M 178.5,155 L 182.5,155 L 182.5,238 Q 182.5,240.5 178.5,241 Z"
+            fill="#DCE4EC"/>
+      <path d="M 173.5,155 L 173.5,238 Q 173.5,241 178,241 Q 182.5,241 182.5,238 L 182.5,155"
+            fill="none" stroke="#253748" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Cubes on Belt (back to front) -->
+    <use href="#cube" x="404" y="146.7"/>
+    <use href="#cube" x="342" y="176.5"/>
+    <use href="#cube" x="280" y="206.2"/>
+    <use href="#cube" x="218" y="236.0"/>
+    <use href="#cube" x="154" y="266.7"/>
+    <use href="#cube-small" x="96" y="294.6"/>
+
+    <!-- Gate Top Bar & Front Pillar (in front of Cube 3 and belt front wall) -->
+    <g id="gate-front">
+      <!-- Front pillar fill -->
+      <path d="M 249.5,191 L 258.5,191 L 258.5,270 Q 258.5,273 254,273 Q 249.5,273 249.5,270 Z"
+            fill="#FFFFFF"/>
+      <path d="M 254.5,191 L 258.5,191 L 258.5,270 Q 258.5,272.5 254.5,273 Z"
+            fill="#DCE4EC"/>
+
+      <!-- Top horizontal bar fill -->
+      <path d="M 173.5,154 Q 173.5,149.5 178.5,150.5
+               L 255.5,187.5 Q 258.5,189 258.5,193
+               Q 258.5,197 254,197 Q 251,197 248.5,195.8
+               L 175.5,160.8 Q 173.5,159.5 173.5,156 Z"
+            fill="#FFFFFF"/>
+
+      <!-- Shaded front-left face of top bar -->
+      <path d="M 173.5,155 L 250.5,192 Q 254,193.5 258.5,192.5
+               L 258.5,195 Q 256,197 252,196.5
+               L 175.5,160.5 Q 173.5,159.2 173.5,156 Z"
+            fill="#DCE4EC"/>
+
+      <!-- Ridge line separating top and front faces of top bar -->
+      <path d="M 174,155 L 251,192 Q 254.5,193.5 258,192"
+            fill="none" stroke="#253748" stroke-width="2.0" stroke-linecap="round"/>
+
+      <!-- Outer stroke of front pillar + top bar -->
+      <path d="M 173.5,159
+               L 173.5,154 Q 173.5,149.5 178.5,150.5
+               L 255.5,187.5 Q 258.5,189 258.5,193
+               L 258.5,270 Q 258.5,273 254,273 Q 249.5,273 249.5,270
+               L 249.5,196.3
+               L 175.5,160.8 Q 173.5,159.8 173.5,157 Z"
+            fill="none" stroke="#253748" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

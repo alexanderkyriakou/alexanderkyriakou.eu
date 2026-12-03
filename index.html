@@ -232,6 +232,410 @@
     ]
   }
   </script>
+
+  <style>
+  .hp-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: min(calc(82svh - 44px), 880px);
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(180deg, #fbfcfe 0%, #f1f5fa 100%);
+  }
+
+  .hp-hero::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: -5%;
+    bottom: -1px;
+    width: 110%;
+    height: clamp(18px, 4vw, 38px);
+    background: linear-gradient(180deg, #f1f5fa 0%, #f1f5fa 25%, #fff 100%);
+    border-top: 1px solid #d8dce3;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    pointer-events: none;
+  }
+
+  .hp-blobs {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hp-blob {
+    position: absolute;
+    display: block;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    will-change: transform;
+  }
+
+  .hp-blob-teal {
+    top: -18%;
+    right: -6%;
+    width: clamp(360px, 50vw, 760px);
+    background: radial-gradient(closest-side, rgba(0, 128, 128, 0.16), rgba(0, 128, 128, 0));
+  }
+
+  .hp-blob-indigo {
+    bottom: -14%;
+    left: -8%;
+    width: clamp(300px, 38vw, 620px);
+    background: radial-gradient(closest-side, rgba(67, 67, 190, 0.26), rgba(67, 67, 190, 0));
+  }
+
+  .hp-blob-earth {
+    top: 8%;
+    left: 36%;
+    width: clamp(240px, 28vw, 460px);
+    background: radial-gradient(closest-side, rgba(218,109,66, 0.2), rgba(218,109,66, 0));
+  }
+
+  .hp-hero-mvp {
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(24px, 5vw, 72px);
+    width: 100%;
+    max-width: 1300px;
+    margin-inline: auto;
+    padding: clamp(32px, 6svh, 72px) clamp(20px, 5vw, 56px) clamp(52px, 9svh, 96px);
+  }
+
+  .hp-hero-eye-text {
+    min-width: 0;
+    container-type: inline-size;
+  }
+
+  .hp-hero h1 {
+    margin: 0 0 0.4em;
+    font-size: clamp(1.6rem, 7.2vw, 3.5rem);
+    font-size: clamp(1.6rem, 10cqw, 5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+
+  .hp-hi {
+    font-size: clamp(1rem, 4vw, 3rem);
+    font-size: clamp(1rem, 7cqw, 3rem);
+  }
+
+  .hp-name {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .hp-hero .hp-desc {
+    max-width: 52ch;
+    margin: 0;
+    font-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem);
+    line-height: 1.5;
+    color: #555;
+    text-wrap: pretty;
+  }
+
+  .hp-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: clamp(20px, 3.4svh, 32px) 0 0;
+    padding: 0;
+    list-style: none;
+    user-select: none;
+  }
+
+  .hp-chips li {
+    padding: 7px 16px;
+    border: 1px solid rgba(133, 141, 168, 0.45); /* fallback */
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.45);
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.3;
+    color: #555;
+    box-shadow:
+      0 1px 2px rgba(30, 40, 70, 0.05),
+      0 4px 10px -4px rgba(30, 40, 70, 0.12);
+  }
+
+  .hp-chips li:nth-child(4n + 1) {
+    border-color: #e39a7c;
+    box-shadow:
+      0 1px 2px rgba(218, 109, 66, 0.08),
+      0 4px 10px -4px rgba(218, 109, 66, 0.28);
+  }
+
+  .hp-chips li:nth-child(4n + 2) {
+    border-color: #4db3b3;
+    box-shadow:
+      0 1px 2px rgba(0, 128, 128, 0.08),
+      0 4px 10px -4px rgba(0, 128, 128, 0.26);
+  }
+
+  .hp-chips li:nth-child(4n + 3) {
+    border-color: #7a7adb;
+    box-shadow:
+      0 1px 2px rgba(67, 67, 190, 0.08),
+      0 4px 10px -4px rgba(67, 67, 190, 0.28);
+  }
+
+  .hp-chips li:nth-child(4n + 4) {
+    border-color: #d98bb0;
+    box-shadow:
+      0 1px 2px rgba(190, 67, 123, 0.08),
+      0 4px 10px -4px rgba(190, 67, 123, 0.28);
+  }
+
+  .hp-photo {
+    justify-self: end;
+    width: clamp(220px, min(28vw, 46svh), 440px);
+    aspect-ratio: 1 / 1;
+    margin: 0 14px 14px 0;
+  }
+
+  .hp-photo-group {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-6deg);
+  }
+
+  .hp-photo-group::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translate(15px, 15px);
+    border: 1px solid #b0b3ba;
+    border-radius: 15px;
+  }
+
+  .hp-photo picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hp-photo-img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow:
+      0 1px 2px rgba(30, 40, 70, 0.08),
+      0 10px 28px -10px rgba(30, 40, 70, 0.22);
+  }
+
+  @supports (corner-shape: squircle) {
+    .hp-photo-img,
+    .hp-photo-group::before {
+      corner-shape: squircle;
+      border-radius: 45px;
+    }
+  }
+
+  @keyframes hp-enter {
+    from { opacity: 0; transform: translate3d(0, 20px, 0); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @keyframes hp-bob {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(0, -4px, 0); }
+  }
+
+  @keyframes hp-blob-a {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(-7%, 9%, 0) scale(1.08); }
+  }
+
+  @keyframes hp-blob-b {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(8%, -7%, 0) scale(1.1); }
+  }
+
+  @keyframes hp-blob-c {
+    from { transform: translate3d(0, 0, 0) scale(1.05); }
+    to   { transform: translate3d(-6%, 6%, 0) scale(0.95); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hp-hero-eye-text {
+      animation: hp-enter 700ms cubic-bezier(0.22, 0.7, 0.25, 1) 100ms both;
+    }
+
+    .hp-photo {
+      animation: hp-enter 750ms cubic-bezier(0.22, 0.7, 0.25, 1) 220ms both;
+    }
+
+    .hp-chips li:nth-child(1) { animation: hp-bob 3.6s ease-in-out 0s infinite alternate; animation-delay: 0s; }
+    .hp-chips li:nth-child(2) { animation: hp-bob 4.1s ease-in-out infinite alternate; animation-delay: -0.6s; }
+    .hp-chips li:nth-child(3) { animation: hp-bob 4.6s ease-in-out infinite alternate; animation-delay: -1.2s; }
+    .hp-chips li:nth-child(4) { animation: hp-bob 5.1s ease-in-out infinite alternate; animation-delay: -1.8s; }
+    .hp-chips li:nth-child(5) { animation: hp-bob 5.6s ease-in-out infinite alternate; animation-delay: -2.4s; }
+    .hp-chips li:nth-child(6) { animation: hp-bob 6.1s ease-in-out infinite alternate; animation-delay: -3s; }
+    .hp-chips li:nth-child(7) { animation: hp-bob 6.6s ease-in-out infinite alternate; animation-delay: -3.6s; }
+    .hp-chips li:nth-child(8) { animation: hp-bob 7.1s ease-in-out infinite alternate; animation-delay: -4.2s; }
+    .hp-chips li:nth-child(9) { animation: hp-bob 7.6s ease-in-out infinite alternate; animation-delay: -4.8s; }
+    .hp-chips li:nth-child(10) { animation: hp-bob 8.1s ease-in-out infinite alternate; animation-delay: -5.4s; }
+
+    .hp-blob-teal  { animation: hp-blob-a 28s ease-in-out infinite alternate; }
+    .hp-blob-indigo { animation: hp-blob-b 36s ease-in-out infinite alternate; }
+    .hp-blob-earth  { animation: hp-blob-c 44s ease-in-out infinite alternate; }
+  }
+  
+  .hp-writing {
+    margin-top: clamp(40px, 6vw, 70px);
+  }
+
+  .hp-band > .hp-band-title {
+    margin: 0 0 clamp(10px, 1.6vw, 20px);
+    font-size: clamp(1.85rem, 1.3rem + 1.55vw, 2.3rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .hp-writing .card-text > h3 {
+    margin: 10px 0;
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .hp-band-more {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .hp-writing > .hp-band-more { margin-top: 0; }
+
+  .hp-band-more a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-inline: 2px;
+    font-size: 1rem;
+    font-style: italic;
+    color: #555;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .hp-band-more a:hover,
+  .hp-band-more a:focus-visible {
+    text-decoration: none;
+    text-decoration-thickness: 1px;
+  }
+
+  .hp-band-more a:focus-visible {
+    outline: 3px solid #1e90ff;
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  .hp-band-more .hp-arrow {
+    flex: none;
+    transition: translate 0.2s ease;
+  }
+
+  .hp-band-more a:hover .hp-arrow,
+  .hp-band-more a:focus-visible .hp-arrow { translate: 3px 0; }
+
+
+  .hp-tools {
+    max-width: 1000px;
+    margin: clamp(54px, 7.5vw, 96px) auto 0;
+  }
+
+  .hp-tools > .hp-band-title { margin-bottom: clamp(14px, 2.4vw, 30px); text-align: center; }
+
+  .hp-tools > .hp-band-more { margin-top: clamp(6px, 1.4vw, 14px); }
+
+  .hp-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(15px, 2.6vw, 30px) clamp(10px, 1.8vw, 30px);
+  }
+
+  .hp-tool {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 10px 10px 15px;
+    border-radius: 15px;
+    color: #000;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+  }
+
+  .hp-tool:hover,
+  .hp-tool:focus-visible {
+    background: #f7f8fa;
+    text-decoration: none;
+  }
+
+  .hp-tool:focus-visible {
+    outline: 3px solid #1e90ff;
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  .hp-tool-figure {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: clamp(104px, 12vw, 168px);
+  }
+
+  .hp-tool-figure .hp-visual {
+    width: 80%;
+    height: 80%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 16px rgba(30, 40, 70, 0.15));
+  }
+
+  .hp-tool-name {
+    margin: 0;
+    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+    font-weight: 500;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 900px) {
+    .hp-tool-figure { height: clamp(96px, 15vw, 136px); }
+  }
+
+  @media (max-width: 768px) {
+    .hp-tools { padding-inline: 15px; }
+  }
+
+  @media (max-width: 640px) {
+    .hp-tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hp-tool-figure { height: clamp(88px, 22vw, 124px); }
+  }
+
+  @media (max-width: 420px) {
+    .hp-tool { gap: 8px; padding: 10px 6px 14px; }
+    .hp-tool-figure { height: clamp(76px, 27vw, 104px); }
+    .hp-tool-name { font-size: 0.98rem; }
+  }
+  </style>
 </head>
   
 <body>
@@ -282,14 +686,16 @@
   </div>
 </div>
 
-<!-- card flow -->
-<div class="container">
+<!-- card flow, only latest 10 will be displayed - remove old ones from time to time-->
+<section class="container hp-writing hp-band">
+  <h2 class="hp-band-title">I've been writing about</h2>
+
   <div class="card">
     <a class="card-click" href="https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool">
       <span class="card-border"></span>
       <div class="card-text">
         <div class="card-timestamp" title="Published on"><time datetime="2026-11-30">November 30, 2026</time></div>
-        <h2>ChatGPT query fan-out extension</h2>
+        <h3>ChatGPT query fan-out extension</h3>
         <p>Extract query fan-outs, citations, mentions and sources from your ChatGPT chats. Free, local to your browser, for Chrome and Firefox.</p>
       </div>
       <figure class="card-image">
@@ -302,7 +708,7 @@
       <span class="card-border"></span>
       <div class="card-text">
         <div class="card-timestamp" title="Published on"><time datetime="2026-11-23">November 23, 2026</time></div>
-        <h2>Test robots.txt changes</h2>
+        <h3>Test robots.txt changes</h3>
         <p>Compare current and proposed rules against real URLs, assets, staging crawls, and live cache headers before crawlers notice.</p>
       </div>
       <figure class="card-image">
@@ -315,7 +721,7 @@
       <span class="card-border"></span>
       <div class="card-text">
         <div class="card-timestamp" title="Published on"><time datetime="2026-11-20">November 20, 2026</time></div>
-        <h2>Robots.txt syntax</h2>
+        <h3>Robots.txt syntax</h3>
         <p>A blank line won't split a group, a query defeats a $, and one sneaky hyphen breaks the spelling.</p>
       </div>
       <figure class="card-image">
@@ -328,7 +734,7 @@
       <span class="card-border"></span>
       <div class="card-text">
         <div class="card-timestamp" title="Published on"><time datetime="2026-11-19">November 19, 2026</time></div>
-        <h2>When robots.txt stops working</h2>
+        <h3>When robots.txt stops working</h3>
         <p>A 404 can be harmless, a 200 can hide a login wall, and yesterday's cache can outlive today's fix.</p>
       </div>
       <figure class="card-image">
@@ -341,7 +747,7 @@
       <span class="card-border"></span>
       <div class="card-text">
         <div class="card-timestamp" title="Published on"><time datetime="2026-11-18">November 18, 2026</time></div>
-        <h2>AI search and the triad of signals</h2>
+        <h3>AI search and the triad of signals</h3>
         <p>How AI search products handle robots.txt, noindex, and canonicals.</p>
       </div>
       <figure class="card-image">
@@ -354,7 +760,7 @@
       <span class="card-border"></span>
       <div class="card-text">
         <div class="card-timestamp" title="Published on"><time datetime="2026-11-17">November 17, 2026</time></div>
-        <h2>Robots.txt, noindex and canonical</h2>
+        <h3>Robots.txt, noindex and canonical</h3>
         <p>A gatekeeper, an absolutist, and a proposer walk into a pub. What do they have to say?</p>
       </div>
       <figure class="card-image">
@@ -367,7 +773,7 @@
       <span class="card-border"></span>
       <div class="card-text">
         <div class="card-timestamp" title="Published on"><time datetime="2026-11-11">November 11, 2026</time></div>
-        <h2>AI crawlers and robots.txt controls</h2>
+        <h3>AI crawlers and robots.txt controls</h3>
         <p>A page can show up in an answer through a search index, a direct user request, or a feed you set up yourself.</p>
       </div>
       <figure class="card-image">
@@ -380,7 +786,7 @@
       <span class="card-border"></span>
       <div class="card-text">
         <div class="card-timestamp" title="Published on"><time datetime="2026-11-10">November 10, 2026</time></div>
-        <h2>Image optimizer & aspect ratio editor</h2>
+        <h3>Image optimizer & aspect ratio editor</h3>
         <p>Check current aspect ratio, crop to your desired one, resize and optimize to WebP or AVIF in one go.</p>
       </div>
       <figure class="card-image">
@@ -393,7 +799,7 @@
       <span class="card-border"></span>
       <div class="card-text">
         <div class="card-timestamp" title="Published on"><time datetime="2026-11-09">November 9, 2026</time></div>
-        <h2>Is that really Googlebot?</h2>
+        <h3>Is that really Googlebot?</h3>
         <p>Learn how to verify Googlebot, Bingbot and AI crawler claims using published IP ranges, CIDR matching and DNS lookups.</p>
       </div>
       <figure class="card-image">
@@ -406,7 +812,7 @@
       <span class="card-border"></span>
       <div class="card-text">
         <div class="card-timestamp" title="Published on"><time datetime="2026-11-04">November 4, 2026</time></div>
-        <h2>Bookmarklets</h2>
+        <h3>Bookmarklets</h3>
         <p>Small browser tools for inspecting pages, working with copy and saving a few clicks along the way.</p>
       </div>
       <figure class="card-image">
@@ -414,98 +820,45 @@
       </figure>
     </a>
   </div>
-  <div class="card">
-    <a class="card-click" href="https://alexanderkyriakou.eu/ak/google-knowledge-graph-explorer">
-      <span class="card-border"></span>
-      <div class="card-text">
-        <div class="card-timestamp" title="Published on"><time datetime="2026-10-30">October 30, 2026</time></div>
-        <h2>Knowledge Graph Explorer</h2>
-        <p>Search Google's Knowledge Graph, inspect entity IDs and compare records across languages.</p>
-      </div>
-      <figure class="card-image">
-        <img src="assets/images/thoughts/google-knowledge-graph-explorer/thumbnail/wall-art-restaurant-athens-2025.avif" loading="lazy" alt="Wall art at the Fuga restaurant featuring vintage portrait of Beethoven wearing a cowboy hat and mustache">
-      </figure>
-    </a>
+
+  <div class="hp-band-more">
+    <a href="https://alexanderkyriakou.eu/thoughts">see my thoughts<svg class="hp-arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
   </div>
-  <div class="card">
-    <a class="card-click" href="https://alexanderkyriakou.eu/ak/ngame">
-      <span class="card-border"></span>
-      <div class="card-text">
-        <div class="card-timestamp" title="Published on"><time datetime="2026-10-27">October 27, 2026</time></div>
-        <h2>N v2.0 <img width="22px" height="17px" src="assets/images/thoughts/ngame/ninja.svg" alt=""> The Way of the Ninja</h2>
-        <p>Run · Jump · Die · Repeat. Play an unofficial browser port of N.</p>
-      </div>
-      <figure class="card-image">
-        <img src="assets/images/thoughts/ngame/thumbnail/warsaw-wall-graffiti-run-to-fill-my-existential-void-2025.avif" loading="lazy" alt="Graffiti on a wooden board depicting a stylized, hollow running figure surrounded by hand-painted black text that reads, 'I RUN TO FILL MY EXISTENTIAL VOID.'. Warsaw, Poland 2025">
-      </figure>
-    </a>
+</section>
+
+<section class="hp-tools hp-band">
+  <h2 class="hp-band-title">Things I've built</h2>
+  <div class="hp-tools-grid">
+      <a class="hp-tool" href="https://alexanderkyriakou.eu/ak/robots-txt-checker">
+        <span class="hp-tool-figure"><img style="width: 90%; height: 90%;" class="hp-visual" src="assets/images/thoughts/robots-txt-checker/small-robot.png" width="360" height="360" alt="" loading="lazy" decoding="async"></span>
+        <h3 class="hp-tool-name">Robots.txt checker</h3>
+      </a>
+      <a class="hp-tool" href="https://alexanderkyriakou.eu/ak/crawler-ip-verifier">
+        <span class="hp-tool-figure"><img class="hp-visual" src="assets/images/thoughts/crawler-ip-verifier/crawler-ip-verifier-visual.svg" width="300" height="300" alt="" loading="lazy" decoding="async"></span>
+        <h3 class="hp-tool-name">Crawler IP verifier</h3>
+      </a>
+      <a class="hp-tool" href="https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool">
+        <span class="hp-tool-figure"><img style="width: 90%; height: 90%;" class="hp-visual" src="assets/images/thoughts/chatgpt-query-fan-out-browser-tool/logo.svg" width="300" height="300" alt="" loading="lazy" decoding="async"></span>
+        <h3 class="hp-tool-name">ChatGPT query fan-out extension</h3>
+      </a>
+      <a class="hp-tool" href="https://alexanderkyriakou.eu/ak/image-optimization-aspect-ratio-editor">
+        <span class="hp-tool-figure"><img class="hp-visual" src="assets/images/thoughts/image-optimization-aspect-ratio-editor/hero-image.svg" width="100" height="100" alt="" loading="lazy" decoding="async"></span>
+        <h3 class="hp-tool-name">Image optimizer and aspect ratio editor</h3>
+      </a>
+      <a class="hp-tool" href="https://alexanderkyriakou.eu/ak/google-knowledge-graph-explorer">
+        <span class="hp-tool-figure"><img class="hp-visual" src="assets/images/thoughts/google-knowledge-graph-explorer/knowledge-graph-visual.svg" width="300" height="300" alt="" loading="lazy" decoding="async"></span>
+        <h3 class="hp-tool-name">Google Knowledge Graph Explorer</h3>
+      </a>
+      <a class="hp-tool" href="https://alexanderkyriakou.eu/ak/movie-suggestion">
+        <span class="hp-tool-figure"><img style="width: 100%; height: 100%;" class="hp-visual" src="assets/images/thoughts/movie-suggestion/watches-tv.webp" width="360" height="360" alt="" loading="lazy" decoding="async"></span>
+        <h3 class="hp-tool-name">Personal movie suggestions</h3>
+      </a>
   </div>
-  <div class="card">
-    <a class="card-click" href="https://alexanderkyriakou.eu/ak/crawler-ip-verifier">
-      <span class="card-border"></span>
-      <div class="card-text">
-        <div class="card-timestamp" title="Published on"><time datetime="2026-10-26">October 26, 2026</time></div>
-        <h2>Crawler IP verifier</h2>
-        <p>Check crawler IPs and user-agent claims against published ranges.</p>
-      </div>
-      <figure class="card-image">
-        <img src="assets/images/thoughts/crawler-ip-verifier/thumbnail/dragonfly-nymphs-samothraki-2020.avif" loading="lazy" alt="One shed dragonfly exuviae (nymph molt) clinging to a wet, textured rock face near water. Samothraki, 2020">
-      </figure>
-    </a>
+
+  <div class="hp-band-more">
+    <a href="https://alexanderkyriakou.eu/thoughts/tools">all the tools<svg class="hp-arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
   </div>
-  <div class="card">
-    <a class="card-click" href="https://alexanderkyriakou.eu/ak/robots-txt-checker">
-      <span class="card-border"></span>
-      <div class="card-text">
-        <div class="card-timestamp" title="Published on"><time datetime="2026-10-20">October 20, 2026</time></div>
-        <h2>Robots.txt checker</h2>
-        <p>Audit, create, and test robots.txt rules for different web crawlers.</p>
-      </div>
-      <figure class="card-image">
-        <img src="assets/images/thoughts/robots-txt-checker/thumbnail/brighton-museum-art-gallery-2023.avif" loading="lazy" alt="TODO Brighton, UK 2023">
-      </figure>
-    </a>
-  </div>
-  <div class="card">
-    <a class="card-click" href="https://alexanderkyriakou.eu/ak/movie-suggestion">
-      <span class="card-border"></span>
-      <div class="card-text">
-        <div class="card-timestamp" title="Published on"><time datetime="2026-10-02">October 2, 2026</time></div>
-        <h2>What should you watch next?</h2>
-        <p>Let me suggest a movie from my collection of 2.300+ watched titles.</p>
-      </div>
-      <figure class="card-image">
-        <img src="assets/images/thoughts/movie-suggestion/thumbnail/open-air-cinema-screen-athens-2025.avif" loading="lazy" alt="Black and white screening of a movie in an open-air cinema in Athens, Greece taken by Alexander Kyriakou in summer of 2025">
-      </figure>
-    </a>
-  </div>
-  <div class="card">
-    <a class="card-click" href="https://alexanderkyriakou.eu/ak/greek-characters-latin">
-      <span class="card-border"></span>
-      <div class="card-text">
-        <div class="card-timestamp" title="Published on"><time datetime="2026-09-28">September 28, 2026</time></div>
-        <h2>Greek to Latin characters converter</h2>
-        <p>Transliterate Greek text to Latin per official conventions.</p>
-      </div>
-      <figure class="card-image">
-        <img src="assets/images/thoughts/greek-characters-latin/thumbnail/athens-acropolis-caryatides-2021.avif" loading="lazy" alt="Wall art in a pub in Warsaw, Poland taken by Alexander Kyriakou in spring of 2025">
-      </figure>
-    </a>
-  </div> 
-  <div class="card">
-    <a class="card-click" href="https://alexanderkyriakou.eu/acknowledgements">
-      <span class="card-border"></span>
-      <div class="card-text">
-        <div class="card-timestamp" title="Published on"><time datetime="2025-10-21">October 21, 2025</time></div>
-        <h2>Acknowledgments</h2>
-        <p>Code blocks, art and various sources that contributed on building this website.</p>
-      </div>
-      <figure class="card-image">
-        <img src="assets/images/wall-art-poland-pub.avif" loading="lazy" alt="Wall art in a pub in Warsaw, Poland taken by Alexander Kyriakou in spring of 2025">
-      </figure>
-    </a>
-  </div>
-</div>
+</section>
 </main>
 
 <!-- work on footer only from /index -->
@@ -548,6 +901,7 @@
 
 <script defer src="assets/js/main.js"></script>
 <script defer src="assets/js/balloon-pop.js"></script>
+<script defer src="assets/js/homepage-cards.js"></script>
 
 </body>
 </html>

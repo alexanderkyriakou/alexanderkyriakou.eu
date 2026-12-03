@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <!-- Chat Bubble -->
+  <path
+    d="M 66 41.5
+       H 234
+       A 40 40 0 0 1 274 81.5
+       V 174.5
+       A 40 40 0 0 1 234 214.5
+       H 128
+       Q 122 214.5 116 219.5
+       L 71.5 256.5
+       V 220
+       Q 71.5 214.5 66 214.5
+       A 40 40 0 0 1 26 174.5
+       V 81.5
+       A 40 40 0 0 1 66 41.5
+       Z"
+    fill="#F9FAFC"
+    stroke="#DBE0E7"
+    stroke-width="19"
+    stroke-linejoin="round"
+  />
+
+  <!-- Improved Horizontal Visuals (matched stroke weight & balanced margins) -->
+  <g>
+    <!-- Extensions -->
+    <g fill="none" stroke="#74B8FF" stroke-width="19" stroke-linecap="round">
+      <path d="M 92 128 C 132 94 176 76 212 76" />
+      <path d="M 92 128 C 132 162 176 180 212 180" />
+      <line x1="92" y1="128" x2="220" y2="128" />
+    </g>
+
+    <!-- Blue Dot -->
+    <circle cx="92" cy="128" r="21" fill="#1A84F3" />
+  </g>
+</svg>

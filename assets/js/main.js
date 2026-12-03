@@ -146,3 +146,16 @@ console.log("Hi there explorer!");
     window.addEventListener('load', prefetchPages, { once: true });
   }
 })();
+
+// Prerender pages under url hover - https://developer.chrome.com/docs/web-platform/prerender-pages 
+if (HTMLScriptElement.supports?.('speculationrules')) {
+  const specScript = document.createElement('script');
+  specScript.type = 'speculationrules';
+  specScript.textContent = JSON.stringify({
+    prerender: [{
+      where: { href_matches: '/*' },
+      eagerness: 'moderate'
+    }]
+  });
+  document.head.appendChild(specScript);
+}
