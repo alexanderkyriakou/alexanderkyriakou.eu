@@ -54,7 +54,7 @@ A live capture therefore shows fan-outs before the answer finishes, while source
 | Configuration | None |
 | Version | 1.0.0 |
 
-1. Add the add-on from addons.mozilla.org. Firefox 140+ is required; the listing is linked from the [install section of the page](https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#get).
+1. Add the add-on from [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/query-fan-out-viewer-chatgpt/). Firefox 140+ is required; the same link sits in the [install section of the page](https://alexanderkyriakou.eu/ak/chatgpt-query-fan-out-browser-tool/firefox#get).
 2. Find its icon in the toolbar. A fresh install sometimes places it in the Extensions menu; pin it if so.
 3. The sidebar opens once when installation finishes. Close it whenever you like, keep it on the left, or move it to the right.
 4. Open `chatgpt.com` and sign in. Click the icon to fetch the chat you already have open, or use the manual refresh.
