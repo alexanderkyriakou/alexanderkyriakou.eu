@@ -9,3 +9,63 @@
 
 /*.json
   X-Robots-Tag: noindex
+
+/ak/online-epub-reader*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+
+/assets/js/online-epub-reader/tts/worker.js
+  Cross-Origin-Embedder-Policy: require-corp
+
+/assets/js/online-epub-reader/*.wasm
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/data/online-epub-reader/covers/*
+  Cache-Control: public, max-age=2592000
+
+/assets/data/online-epub-reader/*.epub
+  Cache-Control: public, max-age=604800
+
+/assets/data/online-epub-reader/samples/*
+  Cache-Control: public, max-age=2592000
+
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=3600
+
+/assets/data/online-epub-reader/dictionary/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/js/online-epub-reader/*.min.js
+  Cache-Control: public, max-age=86400
+
+/assets/js/online-epub-reader/online_epub_reader*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/css/*.css
+  Cache-Control: public, max-age=86400
+
+/assets/fonts/*.woff2
+  Cache-Control: public, max-age=2592000
+
+/assets/images/*
+  Cache-Control: public, max-age=2592000
+
+/assets/images/thoughts/online-epub-reader/icons/matita-sprite.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/assets/images/thoughts/online-epub-reader/icons/dictionary.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/assets/data/online-epub-reader/catalog.json
+  Cache-Control: no-cache
+
+/assets/images/thoughts/online-epub-reader/app-icons/apple-touch-icon.png
+  Cache-Control: public, max-age=2592000
+
+/assets/images/thoughts/online-epub-reader/app-icons/online-epub-reader-logo.svg
+  Cache-Control: public, max-age=2592000

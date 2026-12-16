@@ -1,0 +1,123 @@
+{
+  "balzac-sarrasine": {
+    "page": "https://www.epubbooks.com/book/914-sarrasine",
+    "image": "https://www.epubbooks.com/images/covers/sa/sarrasine-4b1135.jpg",
+    "title": "Sarrasine"
+  },
+  "bronte-wuthering-heights": {
+    "page": "https://www.epubbooks.com/book/108-wuthering-heights",
+    "image": "https://www.epubbooks.com/images/covers/bronte-wuthering-heights.jpg",
+    "title": "Wuthering Heights"
+  },
+  "cummings-a-brand-new-world": {
+    "page": "https://www.epubbooks.com/book/1910-a-brand-new-world",
+    "image": "https://www.epubbooks.com/images/covers/a-/a-brand-new-world-95bf50.jpg",
+    "title": "A Brand New World"
+  },
+  "cummings-fire-people": {
+    "page": "https://www.epubbooks.com/book/1840-the-fire-people",
+    "image": "https://www.epubbooks.com/images/covers/th/the-fire-people-311796.jpg",
+    "title": "The Fire People"
+  },
+  "dickens-a-christmas-carol-illustrations": {
+    "page": "https://www.epubbooks.com/book/1-a-christmas-carol",
+    "image": "https://www.epubbooks.com/images/covers/dickens-a-christmas-carol.jpg",
+    "title": "A Christmas Carol"
+  },
+  "dickens-oliver-twist": {
+    "page": "https://www.epubbooks.com/book/37-oliver-twist",
+    "image": "https://www.epubbooks.com/images/covers/dickens-oliver-twist.jpg",
+    "title": "Oliver Twist"
+  },
+  "dostoyevsky-white-nights-and-other-stories": {
+    "page": "https://www.epubbooks.com/book/927-white-nights-and-other-stories",
+    "image": "https://www.epubbooks.com/images/covers/wh/white-nights-and-other-stories-3ca268.jpg",
+    "title": "White Nights"
+  },
+  "huxley-brave-new-world": {
+    "page": "https://www.epubbooks.com/book/1528-brave-new-world",
+    "image": "https://www.epubbooks.com/images/covers/br/brave-new-world-9a1ead.jpg",
+    "title": "Brave New World"
+  },
+  "huxley-science-liberty-and-peace": {
+    "page": "https://www.epubbooks.com/book/1778-science-liberty-and-peace",
+    "image": "https://www.epubbooks.com/images/covers/sc/science-liberty-and-peace-3910b7.jpg",
+    "title": "Science, Liberty And Peace"
+  },
+  "kafka-metamorphosis": {
+    "page": "https://www.epubbooks.com/book/475-metamorphosis",
+    "image": "https://www.epubbooks.com/images/covers/kafka-metamorphosis.jpg",
+    "title": "The Metamorphosis"
+  },
+  "kafka-trial": {
+    "page": "https://www.epubbooks.com/book/560-trial",
+    "image": "https://www.epubbooks.com/images/covers/kafka-trial.jpg",
+    "title": "The Trial"
+  },
+  "machiavelli-discourses-on-livy": {
+    "page": "https://www.epubbooks.com/book/1094-discourses-on-livy",
+    "image": "https://www.epubbooks.com/images/covers/di/discourses-on-livy-a9d1cd.jpg",
+    "title": "Discourses on Livy"
+  },
+  "nietzsche-beyond-good-and-evil": {
+    "page": "https://www.epubbooks.com/book/444-beyond-good-and-evil",
+    "image": "https://www.epubbooks.com/images/covers/nietzsche-beyond-good-and-evil.jpg",
+    "title": "Beyond Good and Evil"
+  },
+  "orwell-animal-farm": {
+    "page": "https://www.epubbooks.com/book/1074-animal-farm",
+    "image": "https://www.epubbooks.com/images/covers/an/animal-farm-0495a8.jpg",
+    "title": "Animal Farm"
+  },
+  "orwell-politics-and-the-english-language": {
+    "page": "https://www.epubbooks.com/book/1564-politics-and-the-english-language",
+    "image": "https://www.epubbooks.com/images/covers/po/politics-and-the-english-language-b309d4.jpg",
+    "title": "Politics and the English Language"
+  },
+  "plato-republic": {
+    "page": "https://www.epubbooks.com/book/966-the-republic",
+    "image": "https://www.epubbooks.com/images/covers/th/the-republic-2d520c.jpg",
+    "title": "The Republic"
+  },
+  "poe-black-cat": {
+    "page": "https://www.gutenberg.org/ebooks/2148",
+    "image": "the EPUB's own cover image (OEBPS/7930343063289258537_cover.jpg), resized to 260x390",
+    "title": "The Works of Edgar Allan Poe — Volume 2"
+  },
+  "thoreau-walking": {
+    "page": "https://www.epubbooks.com/book/1326-walking",
+    "image": "https://www.epubbooks.com/images/covers/wa/walking-bc5cdf.jpg",
+    "title": "Walking"
+  },
+  "tolstoy-anna-karenina": {
+    "page": "https://www.epubbooks.com/book/175-anna-karenina",
+    "image": "https://www.epubbooks.com/images/covers/tolstoy-anna-karenina.jpg",
+    "title": "Anna Karenina"
+  },
+  "tolstoy-childhood": {
+    "page": "https://www.epubbooks.com/book/142-childhood",
+    "image": "https://www.epubbooks.com/images/covers/tolstoy-childhood.jpg",
+    "title": "Childhood"
+  },
+  "wilde-importance-of-being-earnest": {
+    "page": "https://www.epubbooks.com/book/377-importance-of-being-earnest",
+    "image": "https://www.epubbooks.com/images/covers/wilde-importance-of-being-earnest.jpg",
+    "title": "The Importance of Being Earnest"
+  },
+  "darwin-on-the-origin-of-species": {
+    "page": "https://www.gutenberg.org/ebooks/22764",
+    "image": "cover.jpg embedded in the EPUB (period binding photograph)",
+    "title": "On the Origin of Species"
+  },
+  "gibran-the-prophet": {
+    "page": "https://www.gutenberg.org/ebooks/58585",
+    "image": "cover.jpg embedded in the EPUB (1923 Alfred A. Knopf binding)",
+    "title": "The Prophet"
+  },
+  "emerson-nature": {
+    "page": "https://www.rawpixel.com/image/16229960/image-scenery-plant-tree",
+    "image": "covers/emerson-nature.jpg (260x390, re-encoded)",
+    "credit": "Forest, by Lajos Csordak (Rawpixel, free image), used as cover artwork",
+    "title": "Nature"
+  }
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <defs>
+    <style>
+      .cls-1{fill:#1e90ff}
+      .cls-2{font-family:&apos;STIX Two Text&apos;, sans-serif;font-size:300px;font-weight:500;fill:#ffffff}
+      .cls-3{fill:none;stroke:#ffffff;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <title>Artboard 1</title>
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/">
+      <rdf:Description rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:title>favicon.svg</dc:title>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <g id="Layer_1" data-name="Layer 1">
+    <circle cx="256" cy="256" r="256" class="cls-1"/>
+    <text id="ak" transform="matrix(0.473 0 0 0.473 180.886 261.442)" x="0" y="0" xml:space="preserve" class="cls-2"><tspan x="0" y="0">ak</tspan></text>
+    <g id="New_Text_Document__2_.svg" data-name="New Text Document (2).svg">
+      <path d="M383.443 342.627 C307.229 345.91 230.957 346.028 154.627 342.979" class="cls-3"/>
+      <path d="M168.697 346.321 C166.235 345.969 158.144 342.979 153.747 344.386 C149.351 345.793 146.009 351.069 142.667 354.763 C139.501 358.28 136.512 361.798 134.401 365.843 C132.466 370.064 130.883 374.989 130.883 379.561 C130.883 384.134 132.642 388.883 134.401 393.28 C135.984 397.677 137.567 403.305 141.084 406.295 C144.426 409.285 150.23 409.636 154.979 411.043 C159.551 412.45 166.586 414.385 168.873 414.913" class="cls-3"/>
+      <path d="M157.089 417.375 C231.192 410.574 305.353 409.226 379.573 413.33 C374.766 307.569 374.59 201.867 379.046 96.224 C305.412 93.879 231.719 94.113 157.968 96.927" class="cls-3"/>
+      <path d="M167.818 100.269 C165.355 100.445 157.441 99.214 153.22 100.797 C148.823 102.555 145.305 106.777 141.788 110.118 C138.27 113.636 134.225 116.977 132.29 121.374 C130.18 125.771 130.18 133.862 129.828 136.324" class="cls-3"/>
+      <path d="M131.763 123.485 C128.597 210.837 127.776 298.248 129.301 385.717" class="cls-3"/>
+    </g>
+  </g>
+</svg>

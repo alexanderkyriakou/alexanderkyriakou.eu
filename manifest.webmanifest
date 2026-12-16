@@ -1,0 +1,50 @@
+{
+  "name": "Online EPUB reader",
+  "short_name": "EPUB reader",
+  "description": "Read reflowable EPUB books in the browser. Nothing is uploaded.",
+  "id": "/ak/online-epub-reader",
+  "start_url": "/ak/online-epub-reader",
+  "scope": "/ak/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "/assets/images/thoughts/online-epub-reader/app-icons/online-epub-reader-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/thoughts/online-epub-reader/app-icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/thoughts/online-epub-reader/app-icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/thoughts/online-epub-reader/app-icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "share_target": {
+    "action": "/ak/online-epub-reader",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        {
+          "name": "epub",
+          "accept": ["application/epub+zip", "application/octet-stream", ".epub"]
+        }
+      ]
+    }
+  }
+}
