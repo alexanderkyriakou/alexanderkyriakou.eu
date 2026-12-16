@@ -1347,7 +1347,7 @@
       <h4>Piper · Cori</h4>
       <p>1 voice · 122.9 MB · about 1.2x realtime. The same reader as Alba, trained from scratch on twenty-four hours of LibriVox at Piper’s high quality: it stays just ahead of the voice, so its cushion is small.</p>
 
-      <p>On the machine, a local pack runs in WebAssembly on the processor, on up to four threads at once: no GPU, nothing to install, and around 150 MB of browser cache for the largest of them. Four is the cap, and a machine with fewer cores uses only the ones it has; a browser that will not isolate the page falls back to a single thread and between a third and two thirds of these figures. WebGPU was measured for these graphs and came out slower on this hardware, so it went unused. Those timings come from one desktop running Chrome on Windows with its four threads, and another machine will land somewhere else: a slower laptop sits below these figures and a quicker one above them, and two runs on the same machine can sit a third apart.</p>
+      <p>On the machine, a local pack runs in WebAssembly on the processor, on up to four threads at once: no GPU, nothing to install, and around 134 MB of browser cache for the largest of them. Four is the cap, and a machine with fewer cores uses only the ones it has; a browser that will not isolate the page falls back to a single thread and between a third and two thirds of these figures. WebGPU was measured for these graphs and came out slower on this hardware, so it went unused. Those timings come from one desktop running Chrome on Windows with its four threads, and another machine will land somewhere else: a slower laptop sits below these figures and a quicker one above them, and two runs on the same machine can sit a third apart.</p>
 
       <p>On a phone, the voices already installed are usually the better answer: nothing to download, nothing to wait for, and they were built for that device. A local pack is a large download for a small screen.</p>
 
@@ -1390,7 +1390,7 @@
       <h2 id="how-heading">How it works</h2>
       <p>An EPUB is a zip of XHTML files with an index at the front. The reader follows that index to a package file, which lists the chapters in reading order, then draws one chapter at a time inside a frame stripped of scripts, event handlers and any request to the outside world. A chapter keeps the layout its publisher gave it; the book gets no way to contact a server.</p>
       <p>The parsing is Rust compiled to WebAssembly, and decompression is the browser’s own. No framework, no bundler and no CDN in the path: a handful of static files, cached after the first visit.</p>
-      <p>Everything else stays here too, positions, notes, preferences, the books you added, the voices you downloaded, in this browser’s own storage and cache, which is also why clearing site data starts you over. The technical note follows that trail properly: the chapter sanitiser, the anchors behind a highlight, the search index.<!-- TODO: link the technical note at /ak/online-epub-reader/engine once that page is ready --></p>
+      <p>Everything else stays here too, positions, notes, preferences, the books you added, the voices you downloaded, in this browser’s own storage and cache, which is also why clearing site data starts you over. The <a href="/ak/online-epub-reader/engine">technical note</a> follows that trail properly, from the chapter sanitiser to the anchors behind a highlight, the search index and the three caches.</p>
       <p data-offline-note>With the network off, the page and any book you have already opened still read, because both are kept in this browser’s cache after the first visit. A book you have never opened says so in place of the text.</p>
     </section>
 
@@ -1454,7 +1454,7 @@
       <p>No. No account, no upload, no analytics of what you read. The books you add, your positions, notes, downloaded voices and the dictionary sit in this browser. The only requests are for the page itself and, once each, for a book that hasn’t been opened here yet, a voice pack, or the dictionary.</p>
 
       <h3>Can I read on my phone, or install this?</h3>
-      <p>Yes. The page runs in a phone browser, and the menu there can install it, which adds an icon and lets the phone send a file straight to it. Reading, themes and notes all work there, with a few differences that suit a small screen. A swipe turns the page rather than changing chapter, the two arrows can be set to either, a selection’s actions sit in a bar at the top or the foot of the screen so they stay clear of the words and their handles, and Text width is hidden because the screen is already the widest the column can be. For sound, the voices already on the phone are the better choice: nothing to download, and they are tuned for the device.</p>
+      <p>Yes. The page runs in a phone browser, and the menu there can install it, which adds an icon and lets the phone send a file straight to it. Reading, themes and notes all work there, with a few differences that suit a small screen. A swipe turns the page rather than changing chapter, the two arrows can be set to either, a selection’s actions appear 50 pixels under the words, or over them, when the last line is near the foot of the screen, far enough from the words to leave the handles that widen a selection alone, and far from the edges of the screen that the phone keeps for itself, and Text width is hidden because the screen is already the widest the column can be. For sound, the voices already on the phone are the better choice: nothing to download, and they are tuned for the device.</p>
 
       <h3>A message about a new version appeared while I was reading</h3>
       <p>That is the service worker, which keeps a copy of the page so it reads offline. It won’t swap the page under you mid-chapter: it waits, tells you, and reloads when you press. Your place and your notes are saved either way.</p>
@@ -1466,14 +1466,13 @@
 
          TODO: link the walkthrough at /ak/online-epub-reader/walkthrough
          TODO: link the voices page at /ak/online-epub-reader/voices
-         TODO: link the technical note at /ak/online-epub-reader/engine
 
     <section class="container epub-long" aria-labelledby="long-heading">
       <h2 id="long-heading">The long version</h2>
       <ul class="long-list">
         <li><span class="long-title">Reading here</span>: the walkthrough, the controls, the keys, the gestures, every sheet, and the long version of the questions above.</li>
         <li><span class="long-title">The voices</span>: each pack from the inside, with speed, memory, load time and quality.</li>
-        <li><span class="long-title">Under the hood</span>: the engine, the chapter sanitiser, the anchors behind a highlight, storage and the offline cache.</li>
+        <li><a class="long-title" href="/ak/online-epub-reader/engine">Under the hood</a>: the engine, the chapter sanitiser, the anchors behind a highlight, storage and the offline cache.</li>
         <li><a class="long-title" href="https://alexanderkyriakou.eu/licensing">Licences and provenance</a>: every book, cover, voice and library this page stands on, and the seven titles that are not public domain.</li>
       </ul>
     </section>

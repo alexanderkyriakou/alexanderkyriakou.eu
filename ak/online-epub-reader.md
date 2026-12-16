@@ -15,10 +15,11 @@ An EPUB reader by [Alexander Kyriakou](https://alexanderkyriakou.eu/) that runs 
 
 - [Interactive page, with the reader itself](https://alexanderkyriakou.eu/ak/online-epub-reader)
 - [Markdown alternate](https://alexanderkyriakou.eu/ak/online-epub-reader.md)
+- [How the reader works](https://alexanderkyriakou.eu/ak/online-epub-reader/engine): the engine, the chapter rewriter, the anchors behind a highlight, the search index, the caches and the two phones.
 - [Licensing and provenance](https://alexanderkyriakou.eu/licensing)
 - [Contact the author](https://alexanderkyriakou.eu/contact)
 
-This document describes the page as published on 16 December 2026. It is the technical alternate: the same facts without the drop target, the voice samples or the reader. Where the page states a figure, the figure is repeated here. Where the page points at a longer version that is not written yet, this document says so rather than inventing it.
+This document describes the page as published on 16 December 2026. It is the technical alternate: the same facts without the drop target, the voice samples or the reader. Where the page states a figure, the figure is repeated here. Where the page points at a longer version that is not written yet, this document says so rather than inventing it. The one longer version that is written, the technical note under the hood, is linked from both.
 
 ## What it is
 
@@ -100,7 +101,7 @@ The device's own voice is already installed and ready to be used. A local pack i
 - **Kokoro 82M** — Nearly two seconds of work for every second of speech, so it reads a little slower than the voice speaks and prepares a cushion of reading before the first word: the wait is all at the start, and the pace is even after that.
 - **Piper · Cori** — The same reader as Alba, trained from scratch on twenty-four hours of LibriVox at Piper's high quality: it stays just ahead of the voice, so its cushion is small.
 
-On the machine, a local pack runs in WebAssembly on the processor, on up to four threads at once: no GPU, nothing to install, and around 150 MB of browser cache for the largest of them. Four is the cap, and a machine with fewer cores uses only the ones it has; a browser that will not isolate the page falls back to a single thread and between a third and two thirds of these figures. WebGPU was measured for these graphs and came out slower on this hardware, so it went unused. Those timings come from one desktop running Chrome on Windows with its four threads, and another machine will land somewhere else: a slower laptop sits below these figures and a quicker one above them, and two runs on the same machine can sit a third apart.
+On the machine, a local pack runs in WebAssembly on the processor, on up to four threads at once: no GPU, nothing to install, and around 134 MB of browser cache for the largest of them. Four is the cap, and a machine with fewer cores uses only the ones it has; a browser that will not isolate the page falls back to a single thread and between a third and two thirds of these figures. WebGPU was measured for these graphs and came out slower on this hardware, so it went unused. Those timings come from one desktop running Chrome on Windows with its four threads, and another machine will land somewhere else: a slower laptop sits below these figures and a quicker one above them, and two runs on the same machine can sit a third apart.
 
 On a phone, the voices already installed are usually the better answer: nothing to download, nothing to wait for, and they were built for that device. A local pack is a large download for a small screen.
 
@@ -127,7 +128,7 @@ An EPUB is a zip of XHTML files with an index at the front. The reader follows t
 
 The parsing is Rust compiled to WebAssembly, and decompression is the browser's own. No framework, no bundler and no CDN in the path: a handful of static files, cached after the first visit.
 
-Everything else stays here too — positions, notes, preferences, the books you added, the voices you downloaded — in this browser's own storage and cache, which is also why clearing site data starts you over.
+Everything else stays here too — positions, notes, preferences, the books you added, the voices you downloaded — in this browser's own storage and cache, which is also why clearing site data starts you over. The [technical note](https://alexanderkyriakou.eu/ak/online-epub-reader/engine) follows that trail properly, from the chapter sanitiser to the anchors behind a highlight, the search index and the three caches.
 
 With the network off, the page and any book you have already opened still read, because both are kept in this browser. A book that has never been opened here is the one thing that needs the network, once.
 
@@ -221,7 +222,7 @@ No. No account, no upload, no analytics of what you read. The books you add, you
 
 ### Can I read on my phone, or install this?
 
-Yes. The page runs in a phone browser, and the menu there can install it, which adds an icon and lets the phone send a file straight to it. Reading, themes and notes all work there, with a few differences that suit a small screen. A swipe turns the page rather than changing chapter, the two arrows can be set to either, a selection's actions sit in a bar at the top or the foot of the screen so they stay clear of the words and their handles, and Text width is hidden because the screen is already the widest the column can be. For sound, the voices already on the phone are the better choice: nothing to download, and they are tuned for the device.
+Yes. The page runs in a phone browser, and the menu there can install it, which adds an icon and lets the phone send a file straight to it. Reading, themes and notes all work there, with a few differences that suit a small screen. A swipe turns the page rather than changing chapter, the two arrows can be set to either, a selection's actions appear 50 pixels under the words — or over them, when the last line is near the foot of the screen — far enough from the words to leave the handles that widen a selection alone, and far from the edges of the screen that the phone keeps for itself, and Text width is hidden because the screen is already the widest the column can be. For sound, the voices already on the phone are the better choice: nothing to download, and they are tuned for the device.
 
 ### A message about a new version appeared while I was reading
 
