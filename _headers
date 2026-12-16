@@ -64,6 +64,9 @@
 /assets/data/online-epub-reader/catalog.json
   Cache-Control: no-cache
 
+/favicon.ico
+  Cache-Control: public, max-age=2592000
+  
 /assets/images/thoughts/online-epub-reader/app-icons/apple-touch-icon.png
   Cache-Control: public, max-age=2592000
 
