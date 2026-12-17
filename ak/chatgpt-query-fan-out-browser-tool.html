@@ -737,8 +737,8 @@
     @media (max-width: 620px) { .hero .md-display { font-size: clamp(1.6rem, 6vw, 2rem); } .hero .md-display br { display: none; } }
     .hero .md-body { font-size: clamp(1rem, 1.35vw, 1.07rem); margin-block-end: 1.45rem; }
     .hero .chips { margin-block-end: 2.25rem; }
-    .hero .cta-row { gap: 0.75rem; }
-    .hero .btn { height: 44px; padding-inline: 1.45rem; font-size: 0.95rem; }
+    .hero .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: 25rem; }
+    .hero .btn { height: 44px; padding-inline: 1.45rem; font-size: 0.95rem; flex: 1 1 0; min-width: max-content; max-width: 50vw; }
 
     .hero-badge {
       display: inline-flex; align-items: center; gap: 0.55rem;

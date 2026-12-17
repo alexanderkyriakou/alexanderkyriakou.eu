@@ -16,10 +16,11 @@ An EPUB reader by [Alexander Kyriakou](https://alexanderkyriakou.eu/) that runs 
 - [Interactive page, with the reader itself](https://alexanderkyriakou.eu/ak/online-epub-reader)
 - [Markdown alternate](https://alexanderkyriakou.eu/ak/online-epub-reader.md)
 - [How the reader works](https://alexanderkyriakou.eu/ak/online-epub-reader/engine): the engine, the chapter rewriter, the anchors behind a highlight, the search index, the caches and the two phones.
+- [The voices](https://alexanderkyriakou.eu/ak/online-epub-reader/voices): each pack from the inside, with speed, memory, load time and quality.
 - [Licensing and provenance](https://alexanderkyriakou.eu/licensing)
 - [Contact the author](https://alexanderkyriakou.eu/contact)
 
-This document describes the page as published on 16 December 2026. It is the technical alternate: the same facts without the drop target, the voice samples or the reader. Where the page states a figure, the figure is repeated here. Where the page points at a longer version that is not written yet, this document says so rather than inventing it. The one longer version that is written, the technical note under the hood, is linked from both.
+This document describes the page as published on 16 December 2026. It is the technical alternate: the same facts without the drop target, the voice samples or the reader. Where the page states a figure, the figure is repeated here. Where the page points at a longer version that is not written yet, this document says so rather than inventing it. The two longer versions that are written, the voices page and the technical note under the hood, are linked from both.
 
 ## What it is
 
@@ -106,6 +107,8 @@ On the machine, a local pack runs in WebAssembly on the processor, on up to four
 On a phone, the voices already installed are usually the better answer: nothing to download, nothing to wait for, and they were built for that device. A local pack is a large download for a small screen.
 
 And there is no speed slider, and there won't be one. A pack's speed is a playback rate, not a tempo: ask it for 1.5x and the same voice reads faster *and* rises in pitch, with the artefacts of a recording played too fast, which is not something you would want in your ear for a chapter. The slider went for that reason, and pitch, volume and character went with it: the system already has a volume key, and the voice should sound the way it was trained.
+
+The [voices page](https://alexanderkyriakou.eu/ak/online-epub-reader/voices) takes each pack apart: its speed on four threads and on one, what it occupies once installed, how long it takes to start, and the same passage read by all sixteen, with the 1.5x and 2x recordings that ended the speed slider.
 
 ## When a book opens
 
