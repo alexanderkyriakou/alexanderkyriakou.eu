@@ -35,6 +35,7 @@
     "star": "star",
     "pen": "square-pen",
     "copy": "copy",
+    "upload": "upload",
     "book-sketch": "book",
     "folder-sketch": "folder"
   },
@@ -68,9 +69,10 @@
     "matita-star",
     "matita-pen",
     "matita-copy",
+    "matita-upload",
     "matita-book-sketch",
     "matita-folder-sketch"
   ],
   "drawing": "pencil",
-  "bytes": 16883
+  "bytes": 17307
 }

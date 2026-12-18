@@ -36,6 +36,7 @@
       "description": "How a zip becomes a page, covering the container, the package, the spine, the chapter sanitiser, highlight anchors, the search index, three caches, Android and iOS differences, and how to check that nothing is uploaded.",
       "inLanguage": "en",
       "datePublished": "2026-12-16",
+      "dateModified": "2026-12-18",
       "isPartOf": {
         "@type": "WebPage",
         "@id": "https://alexanderkyriakou.eu/ak/online-epub-reader#webpage",
@@ -64,6 +65,7 @@
       "description": "How a zip becomes a page, covering the container, the package, the spine, the chapter sanitiser, highlight anchors, the search index, three caches, Android and iOS differences, and how to check that nothing is uploaded.",
       "inLanguage": "en",
       "datePublished": "2026-12-16",
+      "dateModified": "2026-12-18",
       "isAccessibleForFree": true,
       "author": {
         "@id": "https://alexanderkyriakou.eu/#person"
@@ -735,11 +737,13 @@
         <a href="#chapter">The chapter rewrite</a>
         <a href="#rust">WebAssembly</a>
         <a href="#highlight">Highlights</a>
+        <a href="#import">Importing notes</a>
         <a href="#search">Search</a>
         <a href="#caches">Caches</a>
         <a href="#local">No uploads</a>
         <a href="#platform">Android and iOS</a>
         <a href="#cost">What it costs</a>
+        <a href="#updates">Updates</a>
       </nav>
     </details>
     <nav class="page-index-desktop" aria-label="Page contents">
@@ -747,11 +751,13 @@
         <a href="#chapter">The chapter rewrite</a>
         <a href="#rust">WebAssembly</a>
         <a href="#highlight">Highlights</a>
+        <a href="#import">Importing notes</a>
         <a href="#search">Search</a>
         <a href="#caches">Caches</a>
         <a href="#local">No uploads</a>
         <a href="#platform">Android and iOS</a>
         <a href="#cost">What it costs</a>
+        <a href="#updates">Updates</a>
     </nav>
   </aside>
 
@@ -796,6 +802,18 @@
 </section>
 
 <section>
+  <h2 id="import">How an imported note finds its book</h2>
+
+  <p>An export is a JSON array, and each record carries the four things that decide where it belongs: the <code>bookId</code> it was made in, the spine index, the kind of mark, and the anchor of the words it was made on. The reader never asks which book is open, because an export taken from a shelf can hold marks from several books at once and the answer is already inside every record. Records are grouped by <code>bookId</code> first, and only then is each group checked against the device.</p>
+
+  <p>A group is kept only when this browser knows the book, either because the catalogue ships it or because the store already holds an imported copy. Everything else is skipped and named in the report rather than dropped quietly, because marks for a title the reader does not have would have nothing to attach to. An anchor only means something against its own edition's text, so importing one into a different book is not a recoverable guess.</p>
+
+  <p>The write is a merge, never a replacement. A record whose identifier already exists is left alone, so a note written here after the export was taken cannot be overwritten by a stale copy of it. That case is split in two for the report: an identical duplicate counts as already present, while one carrying different words counts as a difference and the local copy stands. That is the only way an edit made on another machine can be reported rather than silently discarded. Nothing on this path deletes, so a book with forty marks keeps all forty and gains whatever the file adds.</p>
+
+  <p>The file is read in the tab with <code>File.text()</code> and nothing is sent anywhere. A file that is not JSON, or is JSON but not an export, is rejected whole and named in the report instead of being half applied.</p>
+</section>
+
+<section>
   <h2 id="search">How a book is indexed for search</h2>
 
   <p>Each book builds its own plain text search index, generated once and persisted in IndexedDB with an explicit format version, currently version 2. Bumping that version invalidates and rebuilds older records automatically whenever text extraction or folding rules change, rather than trusting stale character positions. Index construction runs in batches of six chapters per task because indexing a long novel in one synchronous call creates a long task that freezes input on a throttled mobile CPU. Query execution yields as well, scanning roughly 200 KB of text per slice so long book searches answer between animation frames.</p>
@@ -830,7 +848,7 @@
 
   <p>Cache presence alone is not treated as proof of integrity. A voice pack counts as installed only when every required file is present in Cache Storage and matches the SHA-256 digest declared in the registry. Under storage pressure, a browser can evict an 11.2 MB runtime while leaving an 8 MB model file intact, and verifying hashes catches partial eviction before synthesis fails.</p>
 
-  <p>One browser policy sits outside the worker's control. Safari may clear script writable storage, including IndexedDB, Cache Storage and preferences, after roughly seven days without user interaction on the origin. Bundled books come back when reopened, while reading positions, highlights and downloaded voices are lost, which is why notes export to Markdown or JSON.</p>
+  <p>One browser policy sits outside the worker's control. Safari may clear script writable storage, including IndexedDB, Cache Storage and preferences, after roughly seven days without user interaction on the origin. Bundled books come back when reopened, while reading positions, highlights and downloaded voices are lost, which is why notes export to Markdown or JSON and import back the same way.</p>
 </section>
 
 <section>
@@ -929,6 +947,16 @@
   <p>Three architectural decisions I would revisit with more time stand out. First is voice threading, because falling back to a single thread drops speeds to a third to two thirds of the figures on <a href="/ak/online-epub-reader/voices">the voices page</a>, and on phones the better fix is defaulting to a smaller pack automatically rather than tuning thread caps. Second is precaching 1.37 MB of site footer illustrations in the <code>shell</code> cache, because keeping the footer intact below the fold when offline is expensive relative to the 279 KB application itself. Third is WebGPU inference, which I benchmarked on these speech graphs and found slower on this hardware at 13 seconds versus 9 seconds on CPU for the same sentence, so WebGPU was dropped rather than shipped as a slower toggle.</p>
 </section>
 
+<section class="changelog" id="updates">
+  <h2 id="updates-title">Updates</h2>
+  <ul style="padding-left:0;">
+    <li>
+      <time datetime="2026-12-18">December 18, 2026</time>
+      <span>Notes and highlights now import, the first path on this page where the file that arrives is not a book. / Faster book opening times: the engine loads once rather than twice when a press lands during the warm, and the warm starts as soon as the shelf paints.</span>
+    </li>
+  </ul>
+</section>
+
       <footer class="postfooter" style="max-width: 850px; margin-inline: auto">
       <span class="postfooter-mark">ak</span>
       <div class="postfooter-top">
@@ -953,6 +981,10 @@
             <span>
               <span>Published</span>
               <time datetime="2026-12-16">Dec 16, 2026</time>
+            </span>
+            <span>
+              <span>Updated</span>
+              <time datetime="2026-12-18">Dec 18, 2026</time>
             </span>
           </p>
         </div>

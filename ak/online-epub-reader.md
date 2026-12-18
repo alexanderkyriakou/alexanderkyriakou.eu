@@ -5,7 +5,7 @@ author: "Alexander Kyriakou"
 canonical_url: "https://alexanderkyriakou.eu/ak/online-epub-reader"
 markdown_url: "https://alexanderkyriakou.eu/ak/online-epub-reader.md"
 date_published: "2026-12-16"
-date_modified: "2026-12-16"
+date_modified: "2026-12-18"
 language: "en"
 ---
 
@@ -32,7 +32,7 @@ Eight promises, one each, and every one a mechanism that is in the build.
 | Voices, all local | Six packs of neural voices run on your machine, not on a server. |
 | Reads offline | A book you have opened once reads with the network switched off. |
 | Six themes | Light to night, serif or sans, with size, margins and line height. |
-| Notes that export | Highlight, write beside it, then export Markdown or JSON. |
+| Notes that travel | Highlight, write beside it, export Markdown or JSON, and import a JSON export back. |
 | Whole-book search | Every chapter at once, with the sentence the match landed in. |
 | Offline dictionary | Open English WordNet, English only, 6.5 MB, fetched once and then offline. |
 | Free, no sign-up | Open the page and read. No ads, no subscription, no email. |
@@ -118,7 +118,7 @@ Drop a book anywhere on the page and it opens straight away, at its cover, or ca
 - **Two ways to move.** Scroll, or paged: one page to a screen, turned with an arrow, a swipe on a phone, or a nudge of the wheel that carries into the next chapter at the end. On a phone the screen is the page in either flow, so the two arrows and a swipe move a screenful at a time, and Reading style can set those arrows to change chapter instead. Zen mode and full screen take the page's own furniture away and leave the text.
 - **A contents sheet that stays open.** Chapters nested the way the book nested them, the current one marked, and a press on any of them re-renders the chapter without closing the list. A book that prints its own contents gets both tables.
 - **A place kept per book.** Every book keeps its own place: where you were, down to the sentence when read-aloud was running. The shelf measures that progress in the book's characters rather than its chapters, so a long novel doesn't leap from 3 % to 60 % at the first chapter break.
-- **Marks that stay with their book.** A highlight or a note, two colours and no picker: select a sentence, or double-press a word to take the word. Marks belong to the book they were made in and are never shared between books, and the notes sheet searches and filters them and exports the lot as Markdown or JSON with the chapter and title attached. A mark that no longer matches the edition is kept and flagged rather than deleted.
+- **Marks that stay with their book.** A highlight or a note, two colours and no picker: select a sentence, or double-press a word to take the word. Marks belong to the book they were made in and are never shared between books, and the notes sheet searches and filters them and exports the lot as Markdown or JSON with the chapter and title attached. A JSON export goes back in through the same sheet: drop it on the import panel, or choose it, and each record lands in the book it belongs to. That import never overwrites, so a record that differs from the copy already here is reported and the local one stays. A mark that no longer matches the edition is kept and flagged rather than deleted.
 - **Search, and a dictionary.** The whole book at once, grouped by chapter with the sentence each match landed in, ten more at a press. Select any word for the dictionary: Open English WordNet, 6.5 MB, fetched on first use and offline afterwards, with synonyms.
 - **Read aloud that follows.** The device's own voice, or one of the sixteen local ones. The paragraph being spoken is marked in the margin and the page scrolls to keep up, resuming where it stopped, with a running estimate of how much of the chapter is left.
 - **Your own shelf.** Drop an EPUB anywhere on the page, or a whole folder: the folder is remembered until you say otherwise. EPUB 2 and 3, duplicates caught by content, a DRM'd file refused by name, and a filter over the library once it outgrows a screen.
@@ -161,7 +161,7 @@ The reader needs JavaScript to unpack the book. With JavaScript off, the page st
 
 Nothing leaves. No account, no upload, no analytics of what you read. The books you add, your positions, notes, downloaded voices and the dictionary sit in this browser.
 
-The only requests are for the page itself and, once each, for a book that hasn't been opened here yet, a voice pack, or the dictionary. A book or a note you export is assembled in the browser and saved through the ordinary download flow, so an export is a file on your machine and worth the same care as the book.
+The only requests are for the page itself and, once each, for a book that hasn't been opened here yet, a voice pack, or the dictionary. A book or a note you export is assembled in the browser and saved through the ordinary download flow, so an export is a file on your machine and worth the same care as the book. An import is read in the tab with the file API and goes nowhere else.
 
 Clearing site data clears the lot. Safari can decide a site has been abandoned after about a week; the remedy is to export notes rather than to trust the browser as an archive.
 
@@ -217,7 +217,7 @@ No, and it won't come back as a slider. A local pack's speed is a playback rate:
 
 ### Where did my notes go?
 
-Each book keeps its own set of notes and highlights, so nothing written in one book appears in another. They live in this browser's storage, which means clearing site data clears them, and Safari can decide a site has been abandoned after about a week. Export them, Markdown to read or JSON to keep, and treat the browser as a desk rather than an archive. Importing a set back is not there yet; it is on the list. A mark that no longer matches its edition stays in the list, flagged as not found.
+Each book keeps its own set of notes and highlights, so nothing written in one book appears in another. They live in this browser's storage, which means clearing site data clears them, and Safari can decide a site has been abandoned after about a week. Export them, Markdown to read or JSON to keep, and treat the browser as a desk rather than an archive. A JSON export goes back in through the notes sheet, which is how a new browser, or another machine, carries on where this one stopped. A mark that no longer matches its edition stays in the list, flagged as not found.
 
 ### Does anything leave this page?
 
@@ -230,6 +230,12 @@ Yes. The page runs in a phone browser, and the menu there can install it, which 
 ### A message about a new version appeared while I was reading
 
 That is the service worker, which keeps a copy of the page so it reads offline. It won't swap the page under you mid-chapter: it waits, tells you, and reloads when you press. Your place and your notes are saved either way.
+
+## Updates
+
+### December 18, 2026
+
+Notes and highlights now import. Faster book opening times.
 
 ## Credit, licence and the social image
 
