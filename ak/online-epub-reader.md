@@ -1,6 +1,6 @@
 ---
 title: "Online EPUB Reader — Technical Reference"
-description: "Markdown alternate for the browser EPUB reader: the twenty-four books on the shelf, the sixteen local voices and what each costs, what a book gives you once it opens, how the engine works, what it deliberately does not do, and the questions the page answers."
+description: "Markdown alternate for the browser EPUB reader: the twenty-four books on the shelf, the thirty-one local voices and what each costs, what a book gives you once it opens, how the engine works, what it deliberately does not do, and the questions the page answers."
 author: "Alexander Kyriakou"
 canonical_url: "https://alexanderkyriakou.eu/ak/online-epub-reader"
 markdown_url: "https://alexanderkyriakou.eu/ak/online-epub-reader.md"
@@ -29,7 +29,7 @@ Eight promises, one each, and every one a mechanism that is in the build.
 | Promise | What it means |
 | --- | --- |
 | Nothing is uploaded | The book is unpacked in this tab. No server, no account, no upload. |
-| Voices, all local | Six packs of neural voices run on your machine, not on a server. |
+| Voices, all local | Eight packs of neural voices run on your machine, not on a server. |
 | Reads offline | A book you have opened once reads with the network switched off. |
 | Six themes | Light to night, serif or sans, with size, margins and line height. |
 | Notes that travel | Highlight, write beside it, export Markdown or JSON, and import a JSON export back. |
@@ -76,9 +76,9 @@ Sixteen of the books were re-cut before they went on. Gutenberg's converter spli
 
 The shelf is a reading list rather than a survey: books a person should read at least once, and a few worth having nearby.
 
-## The sixteen voices
+## The thirty-one voices
 
-Six packs, sixteen voices, all of them running on your machine. Each pack in the reader offers a sample of its first voice; the page carries every voice there is, reading the same two sentences, so the sounds are compared rather than described. The clips are generated at build time, so playing one downloads nothing.
+Eight packs, thirty-one voices, all of them running on your machine. Each pack in the reader offers a sample of its first voice; the page carries every voice there is, reading the same two sentences, so the sounds are compared rather than described. The clips are generated at build time, so playing one downloads nothing.
 
 > From the earth, as a shore, I look out into that silent sea. I seem to partake its rapid transformations: the active enchantment reaches my dust, and I dilate and conspire with the morning wind.
 >
@@ -87,20 +87,24 @@ Six packs, sixteen voices, all of them running on your machine. Each pack in the
 | Pack | Voices | Download | Speed |
 | --- | --- | --- | --- |
 | tiny-voca | Male, Female | 7.6 MB | 2.3–3.5x realtime |
+| Chotu v0.3 | Bella, Heart, Nicole, Adam, Fenrir, Michael, Emma | 15.0 MB | 13–26x realtime on four threads, 14.6x on one |
 | Kitten pico | Eleanor, Edith, Otis, Frank | 23.6 MB | about 8x realtime |
 | Kitten nano | Eleanor, Martha, Otis, Max | 24.4 MB | about 5.5x realtime |
 | Piper · Alba | Alba (en-GB, female) | 74.3 MB | about 7x realtime |
 | Kokoro 82M | Heart, Michael, Bella, Fenrir | 104.1 MB | about 0.5x realtime |
 | Piper · Cori | Cori (en-GB, female, high) | 122.9 MB | about 1.2x realtime |
+| Pocket TTS | Eponine, Alba, Azelma, Cosette, Fantine, Javert, Jean, Marius | 180.4 MB | 0.9–1.2x realtime on four threads, 0.5x on one |
 
-The device's own voice is already installed and ready to be used. A local pack is a download once per browser, kept in its cache afterwards, and it reads with the network off. They run from 7.6 MB to 122.9 MB, they share an 11.2 MB speech runtime so the second one you choose is smaller than its label, and they differ most in how much work each sentence takes.
+The device's own voice is already installed and ready to be used. A local pack is a download once per browser, kept in its cache afterwards, and it reads with the network off. They run from 7.6 MB to 180 MB, they share an 11.2 MB speech runtime so the second one you choose is smaller than its label, and they differ most in how much work each sentence takes.
 
 - **tiny-voca** — Ready almost at once, and the only pack that needs no WebAssembly at all: the model opens in about half a second and the first sentence follows the press.
-- **Kitten pico** — The fastest of the six: eight seconds of speech for every second of work, which is quicker than anyone reads.
+- **Chotu v0.3** — 7 voices · 15.0 MB · about 20x realtime on four threads, 14.6x on one. The smallest neural voice here and the quickest: it streams eighty milliseconds of audio at a time instead of making a whole sentence first, so it never waits for a cushion.
+- **Kitten pico** — The quickest of the packs after Chotu: eight seconds of speech for every second of work, which is quicker than anyone reads.
 - **Kitten nano** — Pico's sibling, with four voices of its own at twice the size and about two thirds of the speed, still comfortably ahead of the reader.
 - **Piper · Alba** — One en-GB voice, the smaller of the two Piper packs and the one that keeps up.
 - **Kokoro 82M** — Nearly two seconds of work for every second of speech, so it reads a little slower than the voice speaks and prepares a cushion of reading before the first word: the wait is all at the start, and the pace is even after that.
 - **Piper · Cori** — The same reader as Alba, trained from scratch on twenty-four hours of LibriVox at Piper's high quality: it stays just ahead of the voice, so its cushion is small.
+- **Pocket TTS** — 8 voices · 180.4 MB · about 1x realtime on four threads, half of that on one. A voice built as a stream of eighty millisecond frames, which is why the phrasing carries across a clause and why it prepares a cushion before the first word. The largest download here by a wide margin.
 
 On the machine, a local pack runs in WebAssembly on the processor, on up to four threads at once: no GPU, nothing to install, and around 134 MB of browser cache for the largest of them. Four is the cap, and a machine with fewer cores uses only the ones it has; a browser that will not isolate the page falls back to a single thread and between a third and two thirds of these figures. WebGPU was measured for these graphs and came out slower on this hardware, so it went unused. Those timings come from one desktop running Chrome on Windows with its four threads, and another machine will land somewhere else: a slower laptop sits below these figures and a quicker one above them, and two runs on the same machine can sit a third apart.
 
@@ -108,7 +112,7 @@ On a phone, the voices already installed are usually the better answer: nothing 
 
 And there is no speed slider, and there won't be one. A pack's speed is a playback rate, not a tempo: ask it for 1.5x and the same voice reads faster *and* rises in pitch, with the artefacts of a recording played too fast, which is not something you would want in your ear for a chapter. The slider went for that reason, and pitch, volume and character went with it: the system already has a volume key, and the voice should sound the way it was trained.
 
-The [voices page](https://alexanderkyriakou.eu/ak/online-epub-reader/voices) takes each pack apart: its speed on four threads and on one, what it occupies once installed, how long it takes to start, and the same passage read by all sixteen, with the 1.5x and 2x recordings that ended the speed slider.
+The [voices page](https://alexanderkyriakou.eu/ak/online-epub-reader/voices) takes each pack apart: its speed on four threads and on one, what it occupies once installed, how long it takes to start, and the same passage read by all thirty-one, with the 1.5x and 2x recordings that ended the speed slider.
 
 ## When a book opens
 
@@ -120,7 +124,7 @@ Drop a book anywhere on the page and it opens straight away, at its cover, or ca
 - **A place kept per book.** Every book keeps its own place: where you were, down to the sentence when read-aloud was running. The shelf measures that progress in the book's characters rather than its chapters, so a long novel doesn't leap from 3 % to 60 % at the first chapter break.
 - **Marks that stay with their book.** A highlight or a note, two colours and no picker: select a sentence, or double-press a word to take the word. Marks belong to the book they were made in and are never shared between books, and the notes sheet searches and filters them and exports the lot as Markdown or JSON with the chapter and title attached. A JSON export goes back in through the same sheet: drop it on the import panel, or choose it, and each record lands in the book it belongs to. That import never overwrites, so a record that differs from the copy already here is reported and the local one stays. A mark that no longer matches the edition is kept and flagged rather than deleted.
 - **Search, and a dictionary.** The whole book at once, grouped by chapter with the sentence each match landed in, ten more at a press. Select any word for the dictionary: Open English WordNet, 6.5 MB, fetched on first use and offline afterwards, with synonyms.
-- **Read aloud that follows.** The device's own voice, or one of the sixteen local ones. The paragraph being spoken is marked in the margin and the page scrolls to keep up, resuming where it stopped, with a running estimate of how much of the chapter is left.
+- **Read aloud that follows.** The device's own voice, or one of the thirty-one local ones. The paragraph being spoken is marked in the margin and the page scrolls to keep up, resuming where it stopped, with a running estimate of how much of the chapter is left.
 - **Your own shelf.** Drop an EPUB anywhere on the page, or a whole folder: the folder is remembered until you say otherwise. EPUB 2 and 3, duplicates caught by content, a DRM'd file refused by name, and a filter over the library once it outgrows a screen.
 
 The walkthrough, which takes each control apart one at a time, is written but not built yet.
@@ -205,11 +209,11 @@ The browser's own dialog uses that word and no page can reword it. Nothing is se
 
 ### Read aloud is silent, or sounds like a machine
 
-Check the book's language first: read-aloud is English only, on both paths, and it says so when the book is marked otherwise. Then pick a voice. The device's own is instant and differs on every machine; the sixteen local ones need one download and then sound the same everywhere.
+Check the book's language first: read-aloud is English only, on both paths, and it says so when the book is marked otherwise. Then pick a voice. The device's own is instant and differs on every machine; the thirty-one local ones need one download and then sound the same everywhere.
 
 ### Why is read-aloud slow to start?
 
-Kokoro is the slowest of the six at about half the speed of speech, so a minute of reading costs it nearly two minutes of work. It and Cori both prepare about twelve seconds of speech before the first word, which is why the pause is long and the rest flows. Alba, nano, pico and tiny-voca stay ahead of the reader and begin at once; pick one of those.
+Kokoro and Pocket TTS are the slowest of the eight: about half the speed of speech, and about the pace of it. All three of Kokoro, Pocket and Cori prepare a cushion of speech before the first word, which is why the pause is long and the rest flows. Alba, nano, pico, Chotu and tiny-voca stay ahead of the reader and begin at once; pick one of those.
 
 ### Can I make the voice read faster or slower?
 
@@ -235,7 +239,7 @@ That is the service worker, which keeps a copy of the page so it reads offline. 
 
 ### December 18, 2026
 
-Notes and highlights now import. Faster book opening times.
+Notes and highlights now import. Faster book opening times. Two voice models added: Chotu v0.3, seven voices in 15 MB, and Pocket TTS, eight in 180 MB, for thirty-one voices across eight packs.
 
 ## Credit, licence and the social image
 
