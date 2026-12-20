@@ -1,4 +1,4 @@
-const BUILD_ID = "202612182235";
+const BUILD_ID = "202612201053";
 const SHELL_CACHE = `oer-shell-${BUILD_ID}`;
 const BOOK_CACHE = `oer-books-${BUILD_ID}`;
 
@@ -100,7 +100,7 @@ self.addEventListener("install", (event) => {
           const url = queue.shift();
           if (!url) return;
           try {
-            const response = await fetch(url);
+            const response = await fetch(url, { cache: "no-cache" });
 
             if (response.redirected) {
               missing.push(`${url} (redirected to ${new URL(response.url).pathname})`);
