@@ -5,7 +5,7 @@ author: "Alexander Kyriakou"
 canonical_url: "https://alexanderkyriakou.eu/ak/online-epub-reader"
 markdown_url: "https://alexanderkyriakou.eu/ak/online-epub-reader.md"
 date_published: "2026-12-16"
-date_modified: "2026-12-18"
+date_modified: "2026-12-20"
 language: "en"
 ---
 
@@ -17,10 +17,12 @@ An EPUB reader by [Alexander Kyriakou](https://alexanderkyriakou.eu/) that runs 
 - [Markdown alternate](https://alexanderkyriakou.eu/ak/online-epub-reader.md)
 - [How the reader works](https://alexanderkyriakou.eu/ak/online-epub-reader/engine): the engine, the chapter rewriter, the anchors behind a highlight, the search index, the caches and the two phones.
 - [The voices](https://alexanderkyriakou.eu/ak/online-epub-reader/voices): each pack from the inside, with speed, memory, load time and quality.
+- [The chapter fix](https://alexanderkyriakou.eu/ak/online-epub-reader/chapter-fix): cutting an EPUB whose table of contents opens the same page from several entries into one file per chapter, in the browser and without an upload.
+- [Add a cover to an EPUB](https://alexanderkyriakou.eu/ak/online-epub-reader/add-cover): putting one picture of your own into the EPUB as its cover, fitted to the shape the book asks for, in the browser and without an upload.
 - [Licensing and provenance](https://alexanderkyriakou.eu/licensing)
 - [Contact the author](https://alexanderkyriakou.eu/contact)
 
-This document describes the page as published on 16 December 2026. It is the technical alternate: the same facts without the drop target, the voice samples or the reader. Where the page states a figure, the figure is repeated here. Where the page points at a longer version that is not written yet, this document says so rather than inventing it. The two longer versions that are written, the voices page and the technical note under the hood, are linked from both.
+This document describes the page as published on 16 December 2026 and updated on 20 December. It is the technical alternate: the same facts without the drop target, the voice samples or the reader. Where the page states a figure, the figure is repeated here. The five pages beside it, which are how the reader works, the voices, the chapter fix, the cover page and the licensing page, are the list at the top of this document too. The walkthrough is written and not yet published, so neither carries it.
 
 ## What it is
 
@@ -193,7 +195,7 @@ Usually it isn't an EPUB: a MOBI, or a PDF with a new extension, fails at the fi
 
 ### My book has no cover
 
-That usually means the EPUB has none inside it, and nothing here can invent a picture of a book it has never seen. The reader shows the title and the author in the tile instead. A book you import keeps that plain tile until the file itself carries a cover.
+That usually means the EPUB has none inside it, and nothing here can invent a picture of a book it has never seen. The reader shows the title and the author in the tile instead. A book you import keeps that plain tile until the file itself carries a cover. The [cover page](https://alexanderkyriakou.eu/ak/online-epub-reader/add-cover) puts one into the file, in the browser, with nothing uploaded.
 
 ### Font size, colours, themes: how do I set them?
 
@@ -236,6 +238,10 @@ Yes. The page runs in a phone browser, and the menu there can install it, which 
 That is the service worker, which keeps a copy of the page so it reads offline. It won't swap the page under you mid-chapter: it waits, tells you, and reloads when you press. Your place and your notes are saved either way.
 
 ## Updates
+
+### December 20, 2026
+
+Two pages are live. The [chapter fix](https://alexanderkyriakou.eu/ak/online-epub-reader/chapter-fix) gives every chapter its own file. The [cover page](https://alexanderkyriakou.eu/ak/online-epub-reader/add-cover) puts a picture of your own on the cover. Both run in the browser, with nothing uploaded.
 
 ### December 18, 2026
 

@@ -7,7 +7,7 @@
 
 ## Scope
 
-The original **software code** developed for this reader — the Rust crate compiled to WebAssembly (the archive reader, the package and spine reader, the chapter sanitiser), the JavaScript shell that renders a chapter and keeps marks, positions, preferences and the search index, the text-to-speech layer with its pack store, the reader's interface including its dedicated HTML and CSS, the icon artwork drawn for it, and the project's build, sample, catalogue and verification tools — is made available under the **Common Public Attribution License Version 1.0 (CPAL-1.0)**, subject to the completed project-specific attribution information below.
+The original **software code** developed for this reader — the Rust crate compiled to WebAssembly (the archive reader, the package and spine reader, the chapter sanitiser), the JavaScript shell that renders a chapter and keeps marks, positions, preferences and the search index, the text-to-speech layer with its pack store, the reader's interface and the supporting pages beside it, including their dedicated HTML and CSS and the browser-side file tools they run (the chapter re-cutter and the cover setter), the icon artwork drawn for it, and the project's build, sample, catalogue and verification tools — is made available under the **Common Public Attribution License Version 1.0 (CPAL-1.0)**, subject to the completed project-specific attribution information below.
 
 The **original prose, page design and creative styling, the diagrams and the voice samples generated for the page** are separately made available under **Creative Commons Attribution 4.0 International (CC BY 4.0)**, to the extent they are owned by Alexander Kyriakou and are not separately marked otherwise. CSS code used to implement the interface is treated as software under CPAL-1.0; independently copyrightable visual design and expressive elements are covered by CC BY 4.0. Where a reused component contains both software and creative material, both applicable licenses may need to be respected.
 
@@ -15,9 +15,9 @@ These grants apply **only to this reader and its specifically identified assets*
 
 **Not relicensed here:**
 
-- The twenty-four EPUB editions on the shelf and the texts inside them. Seventeen are public domain in the United States; five are epubBooks Classics editions carrying that publisher's copyright notice; the two Kafka files are translations whose own notice says they are copyrighted. The full list, with each book's source, is on the [licensing page](https://alexanderkyriakou.eu/licensing#online-epub-reader). Re-cutting a book into one file per chapter is packaging: it neither adds to nor subtracts from the rights the text arrived with.
+- The twenty-four EPUB editions on the shelf and the texts inside them. Seventeen are public domain in the United States; five are epubBooks Classics editions carrying that publisher's copyright notice; the two Kafka files are translations whose own notice says they are copyrighted. The full list, with each book's source, is on the [licensing page](https://alexanderkyriakou.eu/licensing#online-epub-reader). Re-cutting a book into one file per chapter is packaging: it neither adds to nor subtracts from the rights the text arrived with. The same is true of the cover tool: fitting a picture into a book's cover frame and declaring it in the package rewrites packaging the visitor already had, and grants no claim over that book or over the picture the visitor supplies. A visitor needs their own rights in both, and neither tool asks a server for anything.
 - The cover artwork: twenty covers are epubBooks' own artwork, used alongside their editions; three were extracted from the EPUBs themselves; one is a public-domain painting from Rawpixel's free collection, credited on the licensing page.
-- The voices. The models and their voice data carry their own terms, cited per pack in the reader's own registry and on the licensing page: Apache-2.0 for tiny-voca, Kitten pico, Kitten nano and Kokoro 82M; CC BY 4.0 for Piper · Alba's voice data (Hi-Fi TTS, read by Cori Samuel); public domain for Piper · Cori's voice data (LibriVox, read by Cori Samuel); MIT for Piper itself. The ONNX Runtime is MIT, with its notice at `tts/ONNXRUNTIME-LICENSE.txt`. The device's own voice belongs to the device.
+- The voices. The models and their voice data carry their own terms, cited per pack in the reader's own registry and on the licensing page: Apache-2.0 for tiny-voca, Kitten pico, Kitten nano, Chotu v0.3 and Kokoro 82M; CC BY 4.0 for Pocket TTS's model and voices, whose ONNX export is Apache-2.0; CC BY 4.0 for Piper · Alba's voice data (Hi-Fi TTS, read by Cori Samuel); public domain for Piper · Cori's voice data (LibriVox, read by Cori Samuel); MIT for Piper itself. The ONNX Runtime is MIT, with its notice at `tts/ONNXRUNTIME-LICENSE.txt`. The device's own voice belongs to the device.
 - The dictionary: Open English WordNet 2026 Plus is the Open English WordNet team's, under CC BY 4.0, and is derived from Princeton WordNet under the WordNet license. Both notices ship beside the data.
 - The Commissioner and STIX Two Text typefaces (SIL Open Font License 1.1), bundled with their license texts.
 - The Matita icon set, 0.7.0 (MIT), bundled with its license. The eraser glyph, the dictionary mark and the reader's logo are not Matita: they are drawn for this page.
@@ -37,7 +37,7 @@ The contents of this file are subject to the Common Public Attribution License V
 
 Software distributed under the License is distributed on an "AS IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or implied. See the License for the specific language governing rights and limitations under the License.
 
-The Original Code is the Online EPUB Reader, comprising the Rust crate compiled to WebAssembly, the JavaScript reader shell, the text-to-speech layer and pack store, the reader interface with its HTML and CSS, the icon artwork drawn for it, and the project's build, sample, catalogue and verification tools, originally published at https://alexanderkyriakou.eu/ak/online-epub-reader.
+The Original Code is the Online EPUB Reader, comprising the Rust crate compiled to WebAssembly, the JavaScript reader shell, the text-to-speech layer and pack store, the reader interface and its supporting pages with their HTML, CSS and browser-side file tools, the icon artwork drawn for it, and the project's build, sample, catalogue and verification tools, originally published at https://alexanderkyriakou.eu/ak/online-epub-reader.
 
 The Original Developer is not the Initial Developer and is __________. If left blank, the Original Developer is the Initial Developer.
 
@@ -68,7 +68,7 @@ Give appropriate credit to Alexander Kyriakou, retain applicable supplied notice
 
 Suggested credit: © 2026 Alexander Kyriakou · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Source](https://alexanderkyriakou.eu/ak/online-epub-reader). Add a note if modified.
 
-This covers the page at the project URL, including its text, layout and the sixteen voice samples generated for it, and the markdown alternate beside it. It does not cover the books, the covers, the voice models, the dictionary, the typefaces, the icon set or the photograph listed below.
+This covers the page at the project URL and the pages beside it under the same path: the walkthrough, the note under the hood, the voices page, the chapter fix and the cover setter, including their text, layout and diagrams, the voice samples generated for the page, and the markdown alternate beside it. It does not cover the books, the covers, the voice models, the dictionary, the typefaces, the icon set or the photograph listed below.
 
 ## Third-party material
 
