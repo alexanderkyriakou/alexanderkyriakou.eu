@@ -1,3 +1,4 @@
+
 /*.txt
   X-Robots-Tag: noindex
 
@@ -7,23 +8,23 @@
 /*.json
   X-Robots-Tag: noindex
 
-/ak/online-epub-reader*
+/ak/epub-reader*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
 
-/assets/js/online-epub-reader/tts/worker.js
+/assets/js/epub-reader/tts/worker.js
   Cross-Origin-Embedder-Policy: require-corp
 
-/assets/js/online-epub-reader/*.wasm
+/assets/js/epub-reader/*.wasm
   Cache-Control: public, max-age=31536000, immutable
 
-/assets/data/online-epub-reader/covers/*
+/assets/data/epub-reader/covers/*
   Cache-Control: public, max-age=2592000
 
-/assets/data/online-epub-reader/*.epub
+/assets/data/epub-reader/*.epub
   Cache-Control: public, max-age=604800
 
-/assets/data/online-epub-reader/samples/*
+/assets/data/epub-reader/samples/*
   Cache-Control: public, max-age=2592000
 
 /sw.js
@@ -32,16 +33,17 @@
 /manifest.webmanifest
   Cache-Control: public, max-age=3600
 
-/assets/data/online-epub-reader/dictionary/*
+
+/assets/data/epub-reader/dictionary/*
   Cache-Control: public, max-age=31536000, immutable
 
-/assets/js/online-epub-reader/tts/*.js
+/assets/js/epub-reader/tts/*.js
   Cache-Control: public, max-age=300, must-revalidate
 
-/assets/js/online-epub-reader/*.min.js
+/assets/js/epub-reader/*.min.js
   Cache-Control: public, max-age=86400
 
-/assets/js/online-epub-reader/online_epub_reader*.js
+/assets/js/epub-reader/epub_reader*.js
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/css/*.css
@@ -53,22 +55,22 @@
 /assets/images/*
   Cache-Control: public, max-age=2592000
 
-/assets/images/thoughts/online-epub-reader/icons/matita-sprite.svg
+/assets/images/thoughts/epub-reader/icons/matita-sprite.svg
   ! Cache-Control
   Cache-Control: public, max-age=3600
 
-/assets/images/thoughts/online-epub-reader/icons/dictionary.svg
+/assets/images/thoughts/epub-reader/icons/dictionary.svg
   ! Cache-Control
   Cache-Control: public, max-age=3600
 
-/assets/data/online-epub-reader/catalog.json
+/assets/data/epub-reader/catalog.json
   Cache-Control: no-cache
 
 /favicon.ico
   Cache-Control: public, max-age=2592000
 
-/assets/images/thoughts/online-epub-reader/app-icons/apple-touch-icon.png
+/assets/images/thoughts/epub-reader/app-icons/apple-touch-icon.png
   Cache-Control: public, max-age=2592000
 
-/assets/images/thoughts/online-epub-reader/app-icons/online-epub-reader-logo.svg
+/assets/images/thoughts/epub-reader/app-icons/epub-reader-logo.svg
   Cache-Control: public, max-age=2592000

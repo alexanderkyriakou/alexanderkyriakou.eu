@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EPUB chapter fix, one file per chapter, nothing uploaded</title>
+  <meta name="description" content="Some books put several chapters in one file, so every link in the table of contents opens the same page. Drop yours to see whether it does, and give each chapter its own page, in the browser, with nothing uploaded.">
+  <meta name="author" content="Alexander Kyriakou">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/thoughts.css">
+  <link rel="preload" href="/assets/fonts/stix-two-text-v12-greek_latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/stix-two-text-v12-greek_latin-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/stix-two-text-semi-bold-600.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="me" href="https://www.linkedin.com/in/alexanderkyriakou">
+  <link rel="me" href="https://www.facebook.com/kyriakoualexander/">
+  <link rel="me" href="https://bsky.app/profile/alexanderkyriakou.eu">
+  <link rel="me" href="https://x.com/alkyriakou">
+
+  <link rel="icon" href="https://alexanderkyriakou.eu/assets/images/favicon/favicon.svg">
+  <link rel="icon" href="https://alexanderkyriakou.eu/favicon.ico">
+  <link rel="apple-touch-icon" sizes="512x512" href="https://alexanderkyriakou.eu/assets/images/favicon/apple-touch-icon.png">
+
+  <meta property="og:title" content="EPUB chapter fix, without uploading"/>
+  <meta property="og:description" content="Some books put several chapters in one file, so every link in the table of contents opens the same page. Drop yours to see whether it does, and give each chapter its own page, in the browser, with nothing uploaded."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Alexander Kyriakou"/>
+  <meta property="og:url" content="https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix"/>
+  <meta property="og:image" content="https://alexanderkyriakou.eu/assets/data/epub-reader/covers/bronte-wuthering-heights.jpg"/>
+  <meta property="og:image:alt" content="Cover of Wuthering Heights by Emily Brontë, one of the books bundled with the reader."/>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EPUB chapter fix, without uploading"/>
+  <meta name="twitter:description" content="Some books put several chapters in one file, so every link in the table of contents opens the same page. Drop yours to see, and fix it in the browser."/>
+  <meta name="twitter:image" content="https://alexanderkyriakou.eu/assets/data/epub-reader/covers/bronte-wuthering-heights.jpg"/>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix#webpage",
+      "url": "https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix",
+      "name": "EPUB chapter fix, one file per chapter, nothing uploaded",
+      "description": "Some books put several chapters in one file, so every link in the table of contents opens the same page. Drop yours to see whether it does, and give each chapter its own page, in the browser, with nothing uploaded.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "isPartOf": {
+        "@type": "WebPage",
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader#webpage",
+        "url": "https://alexanderkyriakou.eu/ak/epub-reader",
+        "name": "EPUB reader"
+      },
+      "mainEntity": {
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix#application"
+      },
+      "author": {
+        "@id": "https://alexanderkyriakou.eu/#person"
+      },
+      "breadcrumb": {
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix#breadcrumb"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix#application",
+      "url": "https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix",
+      "name": "EPUB chapter fix",
+      "alternateName": "Chapter fix",
+      "description": "Cuts an EPUB whose chapters share one file into one file per chapter, in the browser. The book is read in the tab, the fixed one is written in it, and nothing is uploaded.",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "EPUB repair",
+      "operatingSystem": "Any browser",
+      "browserRequirements": "Requires DecompressionStream and CompressionStream, which are in every current browser.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "featureList": [
+        "Reports whether several chapters share one file in your book",
+        "Cuts one XHTML file per chapter, in reading order",
+        "Rewrites the links inside the book and its navigation to follow the chapters",
+        "Writes the fixed EPUB as a download, with nothing uploaded"
+      ],
+      "keywords": [
+        "EPUB chapter fix",
+        "EPUB chapters in one file",
+        "EPUB table of contents opens the same page",
+        "split an EPUB into chapters",
+        "EPUB repair",
+        "local-first reading"
+      ],
+      "inLanguage": "en",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "isPartOf": {
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix#webpage"
+      },
+      "author": {
+        "@id": "https://alexanderkyriakou.eu/#person"
+      },
+      "publisher": {
+        "@id": "https://alexanderkyriakou.eu/#person"
+      },
+      "copyrightHolder": {
+        "@id": "https://alexanderkyriakou.eu/#person"
+      },
+      "copyrightYear": 2026,
+      "mainEntityOfPage": {
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix#webpage"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ak",
+          "item": "https://alexanderkyriakou.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "EPUB reader",
+          "item": "https://alexanderkyriakou.eu/ak/epub-reader"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chapter fix",
+          "item": "https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://alexanderkyriakou.eu/#person",
+      "name": "Alexander Kyriakou",
+      "url": "https://alexanderkyriakou.eu/"
+    }
+  ]
+}
+  </script>
+
+  <!-- The page has no stylesheet of its own: main.css and thoughts.css carry the site and the
+       article, and what is below is only what those two do not provide. -->
+  <style>
+    .doc-crumbs {
+      margin: 46px auto 18px;
+      font-size: 0.92rem;
+      color: #6b655a;
+    }
+
+    .crumbs-trail a {
+      color: #6b655a;
+      text-decoration: none;
+    }
+
+    .crumbs-trail span[aria-hidden="true"] {
+      padding: 0 7px;
+      color: #b3ab9c;
+    }
+
+    .crumbs-trail a:first-of-type {
+      font-weight: 600;
+      color: #1f1c18;
+    }
+
+    .crumb-soon {
+      color: #a39b8e;
+    }
+
+    .crumbs-phone {
+      display: none;
+    }
+
+    /* A phone shows the parent and a menu instead of the trail: the same two pieces the other
+       two pages carry, so the three read alike on a narrow screen. */
+    @media (max-width: 768px) {
+      .crumbs-trail {
+        display: none;
+      }
+
+      .crumbs-phone {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px 8px;
+      }
+
+      .crumbs-phone > a {
+        color: #1f1c18;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .crumbs-menu summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        list-style: none;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #1f1c18;
+        background: #faf8f3;
+        border: 1px solid #e7e2d6;
+        border-radius: 15px;
+      }
+
+      .crumbs-menu summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .crumbs-caret {
+        width: 10px;
+        height: 7px;
+        fill: none;
+        stroke: #6b655a;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: rotate 0.25s ease;
+      }
+
+      .crumbs-menu[open] .crumbs-caret {
+        rotate: 180deg;
+      }
+
+      .crumbs-panel {
+        position: absolute;
+        top: calc(100% + 9px);
+        left: 0;
+        right: 0;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        box-sizing: border-box;
+        padding: 7px;
+        background: #fff;
+        border: 1px solid #e7e2d6;
+        border-radius: 15px;
+        box-shadow: 0 8px 22px rgba(31, 28, 24, 0.09);
+      }
+
+      .crumbs-panel .crumb-soon {
+        padding: 9px 11px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+      }
+
+      /* The panel is positioned against the summary and takes its width, which is 120px here
+         because "Chapter fix" is shorter than the rows inside it: "How the reader works" would
+         wrap to three lines. It sizes to its own content instead, anchored left, so the rows read
+         as they do on the other two pages. */
+      .crumbs-panel {
+        right: auto;
+        min-width: max-content;
+      }
+
+      .crumbs-panel a {
+        padding: 9px 11px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        color: #1f1c18;
+        text-decoration: none;
+      }
+
+      .crumbs-menu::details-content {
+        opacity: 0;
+        translate: 0 -6px;
+        transition: opacity 0.2s ease, translate 0.2s ease, content-visibility 0.2s allow-discrete;
+      }
+
+      .crumbs-menu[open]::details-content {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .crumbs-menu::details-content {
+          transition: none;
+        }
+
+        .crumbs-caret {
+          transition: none;
+        }
+      }
+    }
+
+    .doc-note {
+      color: #6b655a;
+      font-size: 0.94rem;
+    }
+
+    /* ---------------------------------------------------------------- the drop zone */
+
+    /* The zone is the width of the diagrams on the other two pages, not the reading column,
+       because it is the first thing the page asks for and it should look like the place a
+       file arrives rather than a field in a form. */
+    .fix-drop {
+      max-width: min(1300px, calc(100% - 30px));
+      margin: 0 auto 34px;
+    }
+
+    /* The label carries the whole zone, so a click anywhere in it opens the picker and the
+       drop listeners have one target. It is the page's one call to action, so it carries more
+       weight than the prose around it, a tinted panel, a heavier dashed frame and a shadow for
+       the paper to sit on. The zone holds two lines of text and nothing else, since the frame
+       and the book sketch already say what a click does. */
+    .drop {
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      padding: 54px 24px 48px;
+      border: 2px dashed #b9ad93;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fffdf7, #f6f1e6);
+      box-shadow: inset 0 1px 0 #fff, 0 18px 40px -30px rgba(31, 28, 24, 0.45);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* A drag that lands on a child would otherwise never reach the zone's own listener. */
+    .drop > * {
+      pointer-events: none;
+    }
+
+    /* On a desk the zone takes twice the height its three pieces need. The frame is the page's
+       invitation, and a tall target is both easier to hit and harder to miss, so the content sits
+       centred in it with air above and below. A phone keeps the tight height, where a tall frame
+       only pushes the first sentence further off the screen. */
+    @media (min-width: 901px) {
+      .drop {
+        box-sizing: border-box;
+        min-height: 444px;
+        align-content: center;
+      }
+    }
+
+    .drop:hover,
+    .drop.is-over,
+    .drop:focus-within {
+      border-color: #36c;
+      background: linear-gradient(180deg, #fbfdff, #eef3ff);
+      box-shadow: inset 0 1px 0 #fff, 0 18px 40px -26px rgba(51, 102, 204, 0.5);
+    }
+
+    .drop-icon {
+      width: 40px;
+      height: 40px;
+      color: #8a8272;
+    }
+
+    .drop:hover .drop-icon,
+    .drop.is-over .drop-icon,
+    .drop:focus-within .drop-icon {
+      color: #36c;
+    }
+
+    .drop-title {
+      font-size: 1.6rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    /* With the pill gone this line is the zone's only second voice, so it stands a little larger
+       than a footnote would. */
+    .drop-note {
+      max-width: 62ch;
+      margin: 0;
+      color: #6b655a;
+      font-size: 1rem;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+
+    /* What the page does, in three lines, under the zone the visitor is already looking at. */
+    .fix-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+      margin: 30px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* Three steps, each a title and the sentence under it. No numbers, since the order is the
+       order they are read in and a counted list adds a mark that says nothing. */
+    .fix-steps li {
+      padding-top: 14px;
+      border-top: 1px solid #e7e2d6;
+    }
+
+    .fix-step-title {
+      display: block;
+      font-size: 1.06rem;
+      line-height: 1.35;
+    }
+
+    .fix-step-text {
+      display: block;
+      margin-top: 4px;
+      color: #6b655a;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+
+    @media (max-width: 900px) {
+      .fix-steps {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      /* In one column the rules divide the steps from each other. Above the first one there is
+         nothing to divide it from, so the line goes. */
+      .fix-steps li:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+
+    /* The input keeps the keyboard: Tab reaches it and Enter or Space opens the picker, with
+       the ring drawn by :focus-within on the zone around it. */
+    .drop-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* The numbered steps are the one list on the page, and they read a step up from the
+       paragraphs around them. */
+    .steps {
+      padding-left: 1.5em;
+      font-size: 1.2rem;
+      line-height: 1.5;
+    }
+
+    .steps li + li {
+      margin-top: 11px;
+    }
+
+    /* The heading sits outside the reading column, so on a phone it takes the same 15px the
+       column, the zone and the diagrams on the other pages take. */
+    @media (max-width: 768px) {
+      .doc-page .article-heading {
+        box-sizing: border-box;
+        padding-inline: 15px;
+      }
+
+      .fix-drop {
+        margin-inline: 15px;
+      }
+    }
+
+    .status {
+      margin: 16px 0 0;
+      font-size: 0.98rem;
+      color: #6b655a;
+    }
+
+    .status[data-state="error"] {
+      color: #a3321f;
+    }
+
+    /* ---------------------------------------------------------------- the report */
+
+    /* The report ends on a line of small print, so it holds 20px under itself before the first
+       section heading. Without it that line sits against the prose that follows. */
+    .report {
+      margin: 26px 0 20px;
+    }
+
+    .report-title {
+      font-size: 1.3rem;
+    }
+
+    .verdict {
+      margin: 0 0 18px;
+      padding: 13px 16px;
+      border-radius: 8px;
+      background: #faf8f3;
+      font-size: 1.06rem;
+      line-height: 1.55;
+    }
+
+    /* The verdict is told apart by its tint rather than by a bar down one side. Quiet enough to
+       read as paper, distinct enough that a refusal does not look like a cut. */
+    .verdict[data-kind="cut"] { background: #faf6ec; }
+    .verdict[data-kind="rename"] { background: #faf6ec; }
+    .verdict[data-kind="refuse"] { background: #fdf3f1; }
+    .verdict[data-kind="clean"] { background: #f1f5ef; }
+
+    /* The site styles no table, so this is the page's own. */
+    .tbl {
+      overflow-x: auto;
+      margin: 0 0 22px;
+      border: 1px solid #e7e2d6;
+      border-radius: 8px;
+    }
+
+    .tbl table {
+      width: 100%;
+      min-width: 40rem;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.95rem;
+    }
+
+    .tbl caption {
+      caption-side: top;
+      text-align: left;
+      padding: 10px 12px;
+      color: #6b655a;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #e7e2d6;
+    }
+
+    .tbl :is(th, td) {
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #f0ece2;
+    }
+
+    .tbl tbody tr:last-child :is(th, td) { border-bottom: 0; }
+
+    .tbl thead th {
+      background: #faf8f3;
+      font-weight: 500;
+      color: #4a453c;
+      border-bottom: 1px solid #d9d3c5;
+    }
+
+    .tbl tbody th {
+      font-weight: 400;
+      overflow-wrap: anywhere;
+    }
+
+    .tbl .num {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* What changes: one row per file that is cut, and the pages it becomes. */
+    .plan-table {
+      container-type: inline-size;
+      --label-2: "Becomes";
+    }
+
+    .plan-table table {
+      min-width: 0;
+      table-layout: fixed;
+    }
+
+    .plan-table tbody th {
+      width: 45%;
+      overflow-wrap: anywhere;
+    }
+
+    .page-line + .page-line { margin-top: 3px; }
+
+    .page-label {
+      margin-left: 8px;
+      color: #6b655a;
+      font-size: 0.9em;
+    }
+
+    /* The book in numbers, before the table that spells the change out. */
+    .facts {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 4px 22px;
+      margin: 0 0 20px;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .facts dt {
+      color: #6b655a;
+    }
+
+    .facts dd {
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stays {
+      margin: 0 0 18px;
+      color: #6b655a;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    /* On a phone the label sits above its number: two columns squeeze the values into three
+       lines apiece. A media query, because the nearest container here is the site column. */
+    @media (max-width: 620px) {
+      .facts {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1px 0;
+      }
+
+      .facts dt:not(:first-of-type) {
+        margin-top: 9px;
+      }
+    }
+
+    @container (width < 620px) {
+      .plan-table :is(table, thead, tbody, tr, th, td) { display: block; }
+
+      /* A table-caption inside a block table shrinks to its longest word, so it is taken out
+         of that job entirely. */
+      .plan-table caption {
+        display: block;
+        inline-size: auto;
+      }
+
+      .plan-table thead { display: none; }
+
+      .plan-table tr {
+        padding: 10px 12px 12px;
+        border-bottom: 1px solid #e7e2d6;
+      }
+
+      .plan-table tbody th {
+        padding: 0 0 6px;
+        overflow-wrap: anywhere;
+      }
+
+      .plan-table td {
+        border: 0;
+        padding: 2px 0;
+      }
+
+      .plan-table td::before {
+        content: var(--label-2) ": ";
+        color: #6b655a;
+      }
+
+    }
+
+    /* One button and nothing else, set to the right: it is the step after the plan and the line
+       above it, so it sits where a reader's eye finishes rather than under the first word. */
+    .action {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .action button {
+      padding: 10px 16px;
+      border: 1px solid #d9d3c5;
+      border-radius: 6px;
+      background: #fff;
+      color: #2f2b24;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .action button:hover:not([disabled]) { border-color: #b3ab9c; }
+
+    .action button[disabled] {
+      cursor: not-allowed;
+      color: #8a8378;
+      background: #f6f3ea;
+      border-style: dashed;
+    }
+
+    /* The one button that does the work wears the reader's own accent: the Day theme's blue,
+       which is the colour its panels fill a control with once it is chosen, and the white ink
+       that accent carries. Larger than the small print, alone, and the only filled thing in the
+       report. */
+    .action .fix-button {
+      --fix-accent: #1b3fa8;
+      padding: 13px 24px;
+      border-color: var(--fix-accent);
+      border-radius: 8px;
+      background: var(--fix-accent);
+      color: #fff;
+      font-size: 1.04rem;
+      font-weight: 500;
+      box-shadow: 0 12px 24px -18px rgba(27, 63, 168, 0.85);
+    }
+
+    .action .fix-button:hover:not([disabled]) {
+      border-color: color-mix(in srgb, var(--fix-accent) 86%, #000);
+      background: color-mix(in srgb, var(--fix-accent) 86%, #000);
+    }
+
+    .action .fix-button:focus-visible {
+      outline: 2px solid var(--fix-accent);
+      outline-offset: 3px;
+    }
+
+    /* The outcome, once a file has been written. */
+    .done {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid #e7e2d6;
+    }
+
+    /* The whole answer sits in one field, in the green the reader uses for a book it has finished:
+       the name of the file, what it was made of, and where it went. A name can be long, so it breaks
+       anywhere rather than pushing the panel wide. */
+    .done-file {
+      padding: 14px 16px 16px;
+      border-radius: 8px;
+      background: #eef4ec;
+    }
+
+    .done-file-label {
+      display: block;
+      margin-bottom: 3px;
+      color: #3f6b45;
+      font-size: 0.86rem;
+    }
+
+    .done-file-name {
+      margin: 0;
+      font-size: 1.14rem;
+      font-weight: 500;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .done-file-line {
+      margin: 12px 0 0;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Inside the field the small print takes the green's own ink, so the card reads as one piece
+       of paper rather than three stacked lines. */
+    .done-file .doc-note {
+      margin: 8px 0 0;
+      color: #4c5f48;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    /* The prompt a reader can paste into a model instead of dropping the book on this page. */
+    .prompt {
+      margin: 18px 0 0;
+      border: 1px solid #e7e2d6;
+      border-radius: 8px;
+      background: #faf8f3;
+    }
+
+    .prompt-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-bottom: 1px solid #e7e2d6;
+    }
+
+    .prompt-label {
+      color: #6b655a;
+      font-size: 0.92rem;
+    }
+
+    /* A copy button with no words: the icon says it, the label speaks it to a screen reader, and
+       a tick replaces the icon for a moment once the text is on the clipboard. */
+    .prompt-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 1px solid #d9d3c5;
+      border-radius: 8px;
+      background: #fff;
+      color: #3f3930;
+      cursor: pointer;
+    }
+
+    .prompt-copy svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .prompt-copy:hover {
+      border-color: #b3ab9c;
+      color: #1f1c18;
+    }
+
+    .prompt-copy.is-copied {
+      border-color: #4c7a4c;
+      color: #4c7a4c;
+    }
+
+    .prompt pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #2f2b24;
+    }
+
+    .prompt pre code {
+      padding: 0;
+      background: none;
+      font-size: inherit;
+    }
+  </style>
+</head>
+<body id="top">
+
+<header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="https://alexanderkyriakou.eu/" title="The starting point">ak</a></li>
+        <li><a href="https://alexanderkyriakou.eu/about" title="Who am I and what this digital space is about">about</a></li>
+        <li><a href="https://alexanderkyriakou.eu/thoughts" title="Pixelated thoughts of mine">thoughts</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<main>
+  <article class="article-page doc-page">
+  <div class="container doc-crumbs">
+    <nav class="crumbs-trail" aria-label="Breadcrumb">
+      <a href="/ak/epub-reader">EPUB reader</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Chapter fix</span>
+      <span aria-hidden="true">›</span>
+      <a href="/ak/epub-reader/engine">How the reader works</a>
+      <span aria-hidden="true">›</span>
+      <a href="/ak/epub-reader/voices">The voices</a>
+      <span aria-hidden="true">›</span>
+      <a href="/ak/epub-reader/add-cover">Add a cover</a>
+      <span aria-hidden="true">›</span>
+      <span class="crumb-soon">Reading here</span>
+      <!-- TODO: the greyed crumb is a page that is written and not published yet. It becomes an
+           anchor on the day it goes live:
+             <a href="/ak/epub-reader/walkthrough">Reading here</a>
+      -->
+    </nav>
+
+    <div class="crumbs-phone">
+      <a href="/ak/epub-reader">EPUB reader</a>
+      <details class="crumbs-menu">
+        <summary>
+          <span>Chapter fix</span>
+          <svg class="crumbs-caret" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 2l5 5 5-5"/></svg>
+        </summary>
+        <div class="crumbs-panel">
+          <a href="/ak/epub-reader/engine">How the reader works</a>
+          <a href="/ak/epub-reader/voices">The voices</a>
+          <a href="/ak/epub-reader/add-cover">Add a cover</a>
+          <span class="crumb-soon">Reading here</span>
+          <!-- TODO: the greyed entry is a page that is written and not published yet. It becomes
+               an anchor on the day it goes live:
+                 <a href="/ak/epub-reader/walkthrough">Reading here</a>
+          -->
+        </div>
+      </details>
+    </div>
+  </div>
+
+<div class="article-heading">
+  <h1 class="article-title">EPUB chapter fix, without uploading</h1>
+  <p class="article-subheading">Why a broken table of contents sends every chapter to the same page, what giving each one its own page would change, and what it leaves alone.</p>
+</div>
+
+  <section class="fix-drop">
+    <label class="drop" id="drop" for="file">
+      <svg class="drop-icon" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-book-sketch"></use></svg>
+      <span class="drop-title">Load your EPUB to fix</span>
+      <span class="drop-note">File up to 100 MB.</span>
+      <input class="drop-input" type="file" id="file" accept=".epub,application/epub+zip" aria-label="Choose an EPUB">
+    </label>
+
+    <ol class="fix-steps">
+      <li>
+        <span class="fix-step-title">Drop the book</span>
+        <span class="fix-step-text">The page reads its package and says whether several chapters share one file.</span>
+      </li>
+      <li>
+        <span class="fix-step-title">Read the plan</span>
+        <span class="fix-step-text">What would change, one page at a time, and what would be left exactly as it was.</span>
+      </li>
+      <li>
+        <span class="fix-step-title">Fix and download</span>
+        <span class="fix-step-text">The new EPUB is written in this tab and saved to your device. Nothing is uploaded.</span>
+      </li>
+    </ol>
+  </section>
+
+  <div class="container">
+    <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+    <section class="report" id="report" aria-labelledby="report-title" hidden></section>
+
+    <section>
+      <h2 id="fault">Why the table of contents opens the same page</h2>
+
+      <p>The reader opens a chapter by the file it lives in. A link in the table of contents that points inside a file opens that file at its top, because the part after the <code>#</code> is ignored. For a book with one file per chapter that is exactly right. A book the Project Gutenberg converter made is the other case. The converter packs a novel into files of convenient size and points the table of contents at places inside them, so the title page, the contents and chapters I to IV all open the same file, at the same first page. Anna Karenina arrived here with 251 links across 12 files, which meant 240 of them opened a page a neighbour had already opened.</p>
+
+      <p>The second fault looks the same from the outside and is fixed differently. The Prophet's 28 chapters were already one file each; what was wrong was its table of contents, which named the title page, the publisher and then the whole book in a single link. Its files needed no cutting at all, only a table of contents rebuilt over the pages that were already there.</p>
+
+      <p>Sixteen of the books beside the reader had the first fault and were recut by hand and then by script. This page is that script with a file input in front of it. <a href="/ak/epub-reader/engine">How the reader works</a> explains why it navigates the way it does.</p>
+    </section>
+
+    <section>
+      <h2 id="rules">How it decides where one chapter ends</h2>
+
+      <p>Nothing is inferred from the book's typography. Every decision comes from what the book already says about itself, and the order never changes.</p>
+
+      <ol class="steps">
+        <li>Read the table of contents the book carries, which is the nav marked <code>epub:type="toc"</code>, or the NCX when there is no nav. Never the page list, since Darwin carries 506 page targets naming every page of the print edition, and treating those as chapters once produced a book of 510 pages.</li>
+        <li>For each file in reading order, collect the places its links point to.</li>
+        <li>Cut at the outermost element each anchor sits in, never inside one, so every part is whole markup of its own.</li>
+        <li>Where a part still holds several entries and more than 2,000 characters, go one level deeper and cut again at that container's children. This is what separates "Stave One" from the title page, which share one <code>&lt;div&gt;</code> in A Christmas Carol.</li>
+        <li>Reopen at the top of a page whatever was open at the boundary, so a chapter that sat inside <code>&lt;div class="chapter"&gt;</code> still parses on its own.</li>
+        <li>Rewrite every link the book makes between its own files, the <code>href</code> in the chapters and the nav as well as the <code>&lt;content src&gt;</code> in the NCX, through the same map, so the table of contents follows the chapters to their new files.</li>
+      </ol>
+
+      <p>Then the package is rebuilt with one manifest item and one spine item per page, in reading order, and the cover, stylesheets, fonts and images carried over untouched.</p>
+    </section>
+
+    <section>
+      <h2 id="untouched">What it leaves alone</h2>
+
+      <p>The reading text, byte for byte. The sixteen books that were recut here have text identical to what they arrived with; only the packaging around it changed. That is the promise, and it is checkable. Compare a paragraph before and after, and it is the same paragraph.</p>
+
+      <p>A file that holds one whole chapter is left exactly as it was, name included. New pages are named <code>section-001.xhtml</code> upwards, in reading order. Metadata is kept verbatim apart from <code>dcterms:modified</code>, which has to move or a library will not notice the book changed.</p>
+    </section>
+
+    <section>
+      <h2 id="refuses">When it turns a book down</h2>
+
+      <p>A book with DRM (Digital Rights Management) cannot be read, so it cannot be rebuilt. The encryption entry is checked first and the page stops there.</p>
+
+      <p>A book laid out as fixed pages has no chapters to cut apart, since its pages are pinned to a screen and reflowing text is a different job. A scan with no text layer is the same answer for a different reason.</p>
+
+      <p>Anchors that fall in the middle of a sentence cannot be cut on. The Prophet's do, since <em>On Love</em> opens at the end of the file before it, so the honest output there is a rebuilt table of contents over the files that already exist, not a new set of files. The report says which of the two it would do before anything is written.</p>
+    </section>
+
+    <section>
+      <h2 id="local">Nothing is uploaded, and how that works</h2>
+
+      <p>There is no server side to this, and nothing to opt out of. The file is read with the browser's own File API, the archive is unpacked with <code>DecompressionStream("deflate-raw")</code>, and the new EPUB would be written with <code>CompressionStream</code> and handed to you as a download from a Blob URL. All four of those are browser features; none of them is a network call. Chrome has had the pair since version 80, Firefox since 113, Safari since 16.4.</p>
+
+      <p>Writing an EPUB has one rule that a zipper built for general archives gets wrong. The <code>mimetype</code> entry has to be the first thing in the file, stored rather than deflated, with no extra field in its header and its contents exactly <code>application/epub+zip</code>. That is the whole of the format's fussiness, and it is a rule about ordering rather than about trust.</p>
+
+      <p>To check the claim rather than take it, open the developer tools, clear the Network tab, and drop a book. Everything you see should be this page's own files. Then switch the network off and do it again, which is the test a tool that uploads cannot pass. The honest caveat is the one this site makes everywhere. The page itself arrives from a CDN. The book never leaves the machine it is on.</p>
+    </section>
+
+    <section>
+      <h2 id="today">What the download is</h2>
+
+      <p>Two things happen here, and the first one runs on any book you drop. The page reads the package and looks at the table of contents the book already carries. It counts how many links land in each file, and prints one of four verdicts. That is what decides whether cutting is safe.</p>
+
+      <p>The second is the rewrite. <em>Fix and download</em> assembles the new EPUB in this tab, one file per chapter, with the package rebuilt around them and every link inside the book rewritten to follow the chapters. Each new page is compared with the text it came from, and a single character of difference would show an error instead of a damaged book.</p>
+
+      <p>It cannot invent a table of contents for a book that has none, and it will not overrule one that names the wrong pages. Both would mean reading the book's own headings, which is not built yet. A book in that state is told so, and gets no button.</p>
+    </section>
+
+    <section>
+      <h2 id="elsewhere">The same job, asked of a model</h2>
+
+      <p>A book's reading text is small. Even a long novel is a few hundred thousand characters, which fits in a single conversation, so most current large language models can take every file of the book at once and cut them apart. The job is one request rather than one file at a time.</p>
+
+      <p>The limit is the plan rather than the model. A whole book is a great deal of input, well past what the free tier of most of them allows, so the ones that will take it want paying for. For one book that may be worth it. For a shelf it is slower and dearer than dropping each one here, and the text check this page runs before it writes is then yours to do.</p>
+
+      <p>What none of them can do is run inside this tab. The book leaves the machine, and whatever comes back has to be read and run by you.</p>
+
+      <p>If you want to try it, this is the prompt.</p>
+
+      <div class="prompt">
+        <div class="prompt-head">
+          <span class="prompt-label">The prompt, ready to paste</span>
+          <button type="button" class="prompt-copy" aria-label="Copy the prompt" title="Copy the prompt">
+            <svg aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-copy"></use></svg>
+          </button>
+        </div>
+        <pre><code id="prompt-text">Here are the files of an EPUB. Its table of contents sends several entries to the same file, so they all open the same first page. Split the book so every chapter opens a file of its own.
+
+Read the table of contents the book carries, the nav or the NCX, and never the page list. For each file in reading order, collect the places its links point to and cut at the outermost element each anchor sits in, never inside one. Where a part still holds several entries, go one level deeper and cut at that container's children. Reopen at the top of a new page whatever was left open at the boundary, so every part is whole markup of its own.
+
+Rebuild the package with one manifest item and one spine item per page, in reading order. Rewrite every link inside the book to the new file names, the nav and the NCX as well as the hrefs in the chapters. Carry the cover, the stylesheets, the fonts and the images over untouched, and change nothing in the metadata except dcterms:modified. Write the mimetype entry first, stored rather than deflated, with no extra field in its header.
+
+Before you hand the files back, compare the text of every new page with the text of the file it came from and tell me if a single character differs. If you cannot do that, say so and say what you would need instead.</code></pre>
+      </div>
+
+      <script>
+        // One icon, two states: the copy glyph becomes a tick when the text is on the clipboard,
+        // and turns back after a moment. The label carries the change for a screen reader, since
+        // the icon itself is decorative. A refused clipboard leaves the prompt selected instead.
+        (() => {
+          const button = document.querySelector(".prompt-copy");
+          const source = document.getElementById("prompt-text");
+          if (!button || !source) return;
+          const use = button.querySelector("use");
+          const sprite = "/assets/images/thoughts/epub-reader/icons/matita-sprite.svg";
+          const label = button.getAttribute("aria-label");
+          let timer = 0;
+          button.addEventListener("click", async () => {
+            let copied = true;
+            try {
+              await navigator.clipboard.writeText(source.textContent.trim());
+            } catch {
+              copied = false;
+            }
+            if (copied) {
+              use?.setAttribute("href", `${sprite}#matita-check`);
+              button.classList.add("is-copied");
+              button.setAttribute("aria-label", "Copied");
+            } else {
+              const range = document.createRange();
+              range.selectNodeContents(source);
+              const selection = window.getSelection();
+              selection.removeAllRanges();
+              selection.addRange(range);
+              button.setAttribute("aria-label", "Selected, copy it now");
+            }
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              use?.setAttribute("href", `${sprite}#matita-copy`);
+              button.classList.remove("is-copied");
+              button.setAttribute("aria-label", label);
+            }, 1800);
+          });
+        })();
+      </script>
+    </section>
+
+    <footer class="postfooter" style="max-width: 850px; margin-inline: auto">
+      <span class="postfooter-mark">ak</span>
+      <div class="postfooter-top">
+        <div class="postfooter-topics">
+          <span class="postfooter-topics-label">Follow the 🐰 <span>›</span></span>
+          <nav class="postfooter-tags">
+            <a href="https://alexanderkyriakou.eu/thoughts/tools">tools</a>
+            <a href="https://alexanderkyriakou.eu/thoughts/books">books</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="postfooter-bottom">
+        <div class="postfooter-info">
+          <p>Author is I, <a href="https://alexanderkyriakou.eu/">Alexander Kyriakou</a></p>
+          <p class="postfooter-assistants">
+            <span class="postfooter-proofreader">Assistant<button type="button" class="postfooter-info-trigger" aria-label="About the assistant" aria-describedby="assistant-tooltip">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="8" cy="8" r="6.5" /> <path d="M8 7.5v4" /> <circle cx="8" cy="5" r="0.55" fill="currentColor" stroke="none" /> </svg>
+              </button><span class="postfooter-tooltip" id="assistant-tooltip" role="tooltip">The page, the fix and the copy were built together from a written brief, then through constant human QA on every user facing aspect.</span></span>, DeepSeek V4.1 Flash
+          </p>
+          <p class="postfooter-dates">
+            <span>
+              <span>Published</span>
+              <time datetime="2026-12-20">Dec 20, 2026</time>
+            </span>
+          </p>
+        </div>
+        <div class="postfooter-share">
+          <button type="button" title="Copy page URL">
+            <span class="postfooter-share-label">Share me</span>
+            <span class="link-copied">Link copied <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible" class="sketch-icon sketch-icon-heart" data-sketch="" aria-hidden="true"><path d="M5.9 12.16C5.7 11.96 4.99 11.46 4.69 11C4.39 10.54 4.17 9.94 4.1 9.39C4.04 8.83 4.08 8.17 4.29 7.66C4.49 7.15 4.93 6.69 5.33 6.3C5.73 5.92 6.19 5.57 6.69 5.35C7.19 5.12 7.79 4.92 8.33 4.93C8.87 4.95 9.44 5.21 9.93 5.46C10.42 5.72 10.95 6.03 11.28 6.45C11.61 6.87 11.79 7.46 11.91 7.98C12.04 8.51 12.03 9.34 12.05 9.61" stroke-width="1.68"/><path d="M11.7 9.5C11.75 9.22 11.78 8.34 11.98 7.83C12.17 7.33 12.5 6.85 12.86 6.46C13.22 6.06 13.66 5.69 14.13 5.47C14.61 5.25 15.18 5.13 15.71 5.13C16.23 5.12 16.79 5.25 17.27 5.45C17.75 5.65 18.2 5.98 18.59 6.34C18.98 6.71 19.43 7.14 19.61 7.63C19.79 8.12 19.71 8.73 19.68 9.28C19.65 9.83 19.65 10.44 19.42 10.93C19.19 11.41 18.49 11.98 18.3 12.19" stroke-width="1.536"/><path d="M5.25 11.68Q8.32 15.78 11.98 19.36Q15.21 15.38 18.68 11.6" stroke-width="1.424"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+  </article>
+</main>
+
+<footer>
+  <div class="footer">
+      <div class="f-container">
+          <div class="f-groups">
+                  <div class="wcities">
+                    <p>Walkable cities prioritize people's communities and quality of life over cars. Let's embrace them.</p>
+                  </div>
+                  <div class="f-group-2">
+                      <ul class="f-socials">
+                        <li><a href="https://www.linkedin.com/in/alexanderkyriakou/" title="Alexander Kyriakou on Linkedin" target="_blank" rel="me noopener noreferrer"><svg width="80px" height="80px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path d="M12 9.55C12.917 8.613 14.111 8 15.5 8a5.5 5.5 0 0 1 5.5 5.5V21h-2v-7.5a3.5 3.5 0 0 0-7 0V21h-2V8.5h2v1.05zM5 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm-1 2h2V21H4V8.5z"/> </g> </svg></a></li>
+                        <li><a href="https://www.facebook.com/kyriakoualexander/" title="Alexander Kyriakou on Facebook" target="_blank" rel="me noopener noreferrer"><svg width="80px" height="80px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path fill-rule="nonzero" d="M13 9h4.5l-.5 2h-4v9h-2v-9H7V9h4V7.128c0-1.783.186-2.43.534-3.082a3.635 3.635 0 0 1 1.512-1.512C13.698 2.186 14.345 2 16.128 2c.522 0 .98.05 1.372.15V4h-1.372c-1.324 0-1.727.078-2.138.298-.304.162-.53.388-.692.692-.22.411-.298.814-.298 2.138V9z"/> </g> </svg></a></li>
+                        <li><a href="https://alexanderkyriakou.eu/contact" title="Contact Alexander Kyriakou"><svg width="80px" height="80px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path d="M5.455 15L1 18.5V3a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v12H5.455zm-.692-2H16V4H3v10.385L4.763 13zM8 17h10.237L20 18.385V8h1a1 1 0 0 1 1 1v13.5L17.545 19H9a1 1 0 0 1-1-1v-1z"/> </g> </svg></a></li>
+                      </ul>
+                  </div>
+          </div>
+      </div>
+      <div class="footer-scene">
+        <picture>
+          <source media="(width < 768px)" srcset="/assets/images/footer_bg-mobile.png" />
+          <source media="(width >= 768px)" srcset="/assets/images/footer_bg.webp" />
+          <img draggable="false" class="footer-bg" src="/assets/images/footer_bg.webp" loading="lazy" width="1348" height="266" alt="Illustration of a city outline, transparent">
+        </picture>
+        <img draggable="false" class="footer-bg-three" src="/assets/images/calvin-hobbes-transparent.webp" width="366" height="206" loading="lazy" alt="Calvin and Hobbes dancing together, transparent">
+
+        <a class="footer-bg-four" href="#top">
+        <img src="/assets/images/calvin-baloon.webp" width="68" height="119" alt="Going up?" draggable="false" loading="lazy"><span class="bubble"><span class="bubble-text">Going up? Tickle me</span></span></a>
+      </div>
+
+        <img draggable="false" class="footer-bg-one" src="/assets/images/mf-bicycle.webp" width="500" height="500" loading="lazy" alt="Woman and a man riding a bicycle, animated, transparent">
+        <img draggable="false" class="footer-bg-two" src="/assets/images/city-cyclist.gif" width="300" height="330" loading="lazy" alt="Cyclist riding a city bike with book attached, animated, transparent">
+      </div>
+
+      <div class="copyright">
+         Handcrafted by Alexander Kyriakou <span class="copyright-symbol">©</span> <span id="copy-year"></span><br/><a href="https://github.com/alexanderkyriakou/alexanderkyriakou.eu" title="Snoop around on GitHub" target="_blank" rel="noopener">Source code on GitHub</a> · <a href="https://alexanderkyriakou.eu/licensing" title="Licensing and copyright for alexanderkyriakou.eu" target="_blank">Licensing</a>
+      </div>
+</footer>
+
+<script type="module" src="/assets/js/epub-reader/fix/chapter-fix.js"></script>
+<script defer src="/assets/js/main.js"></script>
+<script defer src="https://alexanderkyriakou.eu/assets/js/balloon-pop.js"></script>
+</body>
+</html>

@@ -1,29 +1,29 @@
-const BUILD_ID = "202612201433";
+const BUILD_ID = "202612211254";
 const SHELL_CACHE = `oer-shell-${BUILD_ID}`;
 const BOOK_CACHE = `oer-books-${BUILD_ID}`;
 
 const ORDER_KEY = "/__oer-cache-order";
 
-const DOCUMENT = "/ak/online-epub-reader";
+const DOCUMENT = "/ak/epub-reader";
 
-const READER_PATHS = ["/ak/online-epub-reader", "/ak/online-epub-reader.html"];
+const READER_PATHS = ["/ak/epub-reader", "/ak/epub-reader.html"];
 
 const SHARE_CACHE = `oer-share-${BUILD_ID}`;
 const SHARE_KEY = "/__oer-shared-epub";
-const SHARE_LANDING = "/ak/online-epub-reader?shared=1";
+const SHARE_LANDING = "/ak/epub-reader?shared=1";
 
 const versioned = (path) => `${path}?v=${BUILD_ID}`;
 
-const ORT_PREFIX = "/assets/js/online-epub-reader/tts/ort/";
+const ORT_PREFIX = "/assets/js/epub-reader/tts/ort/";
 const ORT_SOURCE = "https://models.alexanderkyriakou.eu/tts/ort/";
 
-const READER_WORKER = "/assets/js/online-epub-reader/tts/worker.js";
+const READER_WORKER = "/assets/js/epub-reader/tts/worker.js";
 
 const SHELL = [
   DOCUMENT,
   "/assets/css/main.css",
   "/assets/css/thoughts.css",
-  "/assets/css/online-epub-reader.css",
+  "/assets/css/epub-reader.css",
 
   "/assets/fonts/commissioner-regular-400.woff2",
   "/assets/fonts/commissioner-medium-500.woff2",
@@ -33,27 +33,27 @@ const SHELL = [
   "/assets/fonts/stix-two-text-v12-greek_latin-500.woff2",
   "/assets/fonts/stix-two-text-v12-greek_latin-500italic.woff2",
 
-  "/assets/js/online-epub-reader/app.min.js",
-  "/assets/js/online-epub-reader/platform.min.js",
-  "/assets/js/online-epub-reader/annotations.min.js",
-  "/assets/js/online-epub-reader/tts.min.js",
+  "/assets/js/epub-reader/app.min.js",
+  "/assets/js/epub-reader/platform.min.js",
+  "/assets/js/epub-reader/annotations.min.js",
+  "/assets/js/epub-reader/tts.min.js",
 
-  "/assets/js/online-epub-reader/dictionary.min.js",
+  "/assets/js/epub-reader/dictionary.min.js",
 
   READER_WORKER,
 
-  "/assets/images/thoughts/online-epub-reader/icons/matita-sprite.svg",
+  "/assets/images/thoughts/epub-reader/icons/matita-sprite.svg",
 
-  "/assets/images/thoughts/online-epub-reader/icons/dictionary.svg",
-  versioned("/assets/js/online-epub-reader/online_epub_reader.js"),
-  versioned("/assets/js/online-epub-reader/online_epub_reader_bg.wasm"),
+  "/assets/images/thoughts/epub-reader/icons/dictionary.svg",
+  versioned("/assets/js/epub-reader/epub_reader.js"),
+  versioned("/assets/js/epub-reader/epub_reader_bg.wasm"),
   "/manifest.webmanifest",
-  "/assets/images/thoughts/online-epub-reader/app-icons/icon-192.png",
-  "/assets/images/thoughts/online-epub-reader/app-icons/icon-512.png",
-  "/assets/images/thoughts/online-epub-reader/app-icons/icon-512-maskable.png",
-  "/assets/images/thoughts/online-epub-reader/app-icons/apple-touch-icon.png",
+  "/assets/images/thoughts/epub-reader/app-icons/icon-192.png",
+  "/assets/images/thoughts/epub-reader/app-icons/icon-512.png",
+  "/assets/images/thoughts/epub-reader/app-icons/icon-512-maskable.png",
+  "/assets/images/thoughts/epub-reader/app-icons/apple-touch-icon.png",
 
-  "/assets/images/thoughts/online-epub-reader/app-icons/online-epub-reader-logo.svg",
+  "/assets/images/thoughts/epub-reader/app-icons/epub-reader-logo.svg",
 
   "/assets/images/footer_bg.webp",
   "/assets/images/footer_bg-mobile.png",
@@ -65,7 +65,7 @@ const SHELL = [
 
 const RUNTIME_PREFIXES = [
 
-  "/assets/js/online-epub-reader/",
+  "/assets/js/epub-reader/",
 ];
 
 const SITE_PREFIXES = ["/assets/fonts/", "/assets/images/"];
@@ -74,10 +74,10 @@ const SITE_EXACT = ["/assets/js/main.js", "/assets/js/balloon-pop.js", "/favicon
 const EXACT_ONLY = [".gguf"];
 
 const BOOK_PREFIXES = [
-  "/assets/data/online-epub-reader/",
+  "/assets/data/epub-reader/",
 ];
 
-const CATALOGUE = "/assets/data/online-epub-reader/catalog.json";
+const CATALOGUE = "/assets/data/epub-reader/catalog.json";
 
 function isPackRequest(request) {
   const url = new URL(request.url);
@@ -198,7 +198,7 @@ async function shareReply(request) {
 
   }
   if (!file) {
-    return Response.redirect(new URL("/ak/online-epub-reader?shared=none", self.location.origin), 303);
+    return Response.redirect(new URL("/ak/epub-reader?shared=none", self.location.origin), 303);
   }
   try {
     const cache = await caches.open(SHARE_CACHE);
@@ -213,7 +213,7 @@ async function shareReply(request) {
       }),
     );
   } catch {
-    return Response.redirect(new URL("/ak/online-epub-reader?shared=none", self.location.origin), 303);
+    return Response.redirect(new URL("/ak/epub-reader?shared=none", self.location.origin), 303);
   }
   return Response.redirect(new URL(SHARE_LANDING, self.location.origin), 303);
 }
