@@ -201,8 +201,34 @@ async function write() {
   }
 }
 
+async function handOff(result, button) {
+  if (!window.OER_handoff) {
+    setStatus("The handoff script did not load. Reload the page and try again.", "error");
+    return;
+  }
+  button.disabled = true;
+  const label = button.textContent;
+  button.textContent = "Opening…";
+  setStatus(`Handing ${result.name} to the reader…`, "busy");
+  const win = window.open("about:blank", "_blank");
+  try {
+    await window.OER_handoff.open(result.bytes, result.name, win);
+    setStatus(`Opening ${result.name} in the reader. The tab can take a few seconds; large books take longer to import.`, "done");
+  } catch (error) {
+    if (win) win.close();
+    setStatus(error instanceof Error ? error.message : String(error), "error");
+  } finally {
+    setTimeout(() => {
+      button.disabled = false;
+      button.textContent = label;
+    }, 4000);
+  }
+}
+
 function renderDone(result) {
   const { summary } = result;
+  const canHandOff =
+    typeof window.OER_handoff?.canHandOff === "function" && window.OER_handoff.canHandOff();
 
   const line = document.createElement("p");
   line.className = "done-file-line";
@@ -211,28 +237,31 @@ function renderDone(result) {
     : "The book's own cover file was replaced, and nothing else in it was touched.";
   line.textContent = `${what} The book is ${size_(summary.bytesAfter)} against ${size_(summary.bytesBefore)} before.`;
 
-  const note = document.createElement("p");
-  note.className = "doc-note";
-  note.append(
-    text("The download is on its way. Open it in "),
-    link("/ak/epub-reader", "the reader"),
-    text(
-      " and the shelf will draw the new picture. A new cover is a new book as far as the shelf is concerned, so remove the copy you had if you kept it.",
-    ),
-  );
+  let actions = null;
+  if (canHandOff) {
+    actions = document.createElement("div");
+    actions.className = "action";
+    const openButton = document.createElement("button");
+    openButton.type = "button";
+    openButton.className = "fix-button";
+    openButton.textContent = "Open in the reader";
+    openButton.addEventListener("click", () => handOff(result, openButton));
+    actions.append(openButton);
+  }
 
   const file = document.createElement("div");
   file.className = "done-file";
 
   const label = document.createElement("span");
   label.className = "done-file-label";
-  label.textContent = "Written";
+  label.textContent = "Downloaded";
 
   const name = document.createElement("h3");
   name.className = "done-file-name";
   name.textContent = result.name;
 
-  file.append(label, name, line, note);
+  file.append(label, name, line);
+  if (actions) file.append(actions);
 
   done.replaceChildren(file);
   done.hidden = false;
@@ -285,11 +314,4 @@ function files(count) {
 
 function text(value) {
   return document.createTextNode(value);
-}
-
-function link(href, label) {
-  const anchor = document.createElement("a");
-  anchor.href = href;
-  anchor.textContent = label;
-  return anchor;
 }

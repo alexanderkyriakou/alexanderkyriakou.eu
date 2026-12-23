@@ -1,11 +1,11 @@
 ---
 title: "EPUB Reader — Technical Reference"
-description: "Markdown alternate for the browser EPUB reader: the twenty-four books on the shelf, the thirty-one local voices and what each costs, what a book gives you once it opens, how the engine works, what it deliberately does not do, and the questions the page answers."
+description: "Markdown alternate for the browser EPUB reader: the twenty-four books on the shelf, the forty-one local voices and what each costs, what a book gives you once it opens, how the engine works, what it deliberately does not do, and the questions the page answers."
 author: "Alexander Kyriakou"
 canonical_url: "https://alexanderkyriakou.eu/ak/epub-reader"
 markdown_url: "https://alexanderkyriakou.eu/ak/epub-reader.md"
 date_published: "2026-12-16"
-date_modified: "2026-12-21"
+date_modified: "2026-12-23"
 language: "en"
 ---
 
@@ -19,10 +19,12 @@ I wanted a reader that goes where I go. Any screen with a browser, nothing to in
 - [The voices](https://alexanderkyriakou.eu/ak/epub-reader/voices): each pack from the inside, with speed, memory, load time and quality.
 - [The chapter fix](https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix): cutting an EPUB whose table of contents opens the same page from several entries into one file per chapter, in the browser and without an upload.
 - [Add a cover to an EPUB](https://alexanderkyriakou.eu/ak/epub-reader/add-cover): putting one picture of your own into the EPUB as its cover, fitted to the shape the book asks for, in the browser and without an upload.
+- [Convert MOBI to EPUB](https://alexanderkyriakou.eu/ak/epub-reader/mobi-to-epub): turning a MOBI into an EPUB in the tab, one file or a batch, the text decompressed and the images extracted, and nothing uploaded.
+- [The walkthrough](https://alexanderkyriakou.eu/ak/epub-reader/walkthrough): each control taken apart one at a time, keyboard and gestures included.
 - [Licensing and provenance](https://alexanderkyriakou.eu/licensing)
 - [Contact the author](https://alexanderkyriakou.eu/contact)
 
-This document describes the page as published on 16 December 2026 and updated on 21 December. It is the technical alternate: the same facts without the drop target, the voice samples or the reader. Where the page states a figure, the figure is repeated here. The five pages beside it, which are how the reader works, the voices, the chapter fix, the cover page and the licensing page, are the list at the top of this document too. The walkthrough is written and not yet published, so neither carries it.
+This document describes the page as published on 16 December 2026 and updated on 23 December. It is the technical alternate: the same facts without the drop target, the voice samples or the reader. Where the page states a figure, the figure is repeated here. The pages beside it, which are how the reader works, the voices, the chapter fix, the cover page, the MOBI converter, the walkthrough and the licensing page, are the list at the top of this document too.
 
 ## What it is
 
@@ -31,7 +33,7 @@ Eight promises, one each, and every one a mechanism that is in the build.
 | Promise | What it means |
 | --- | --- |
 | Nothing is uploaded | The book opens in this tab. Nothing goes to a server. |
-| Voices, all local | Thirty-one voices running on your machine, not on a server. |
+| Voices, all local | Forty-one voices running on your machine, not on a server. |
 | Reads offline | Open a book once and it reads with the network off. |
 | Six themes | Light to night, serif or sans. Size, margins, line height, alignment. |
 | Notes that travel | Highlight, write beside it, export as Markdown or JSON, and bring them back. |
@@ -78,9 +80,9 @@ Sixteen of the books were re-cut before they went on. Gutenberg's converter spli
 
 The shelf is a reading list rather than a survey. Books a person should read at least once, and a few worth having nearby.
 
-## The thirty-one voices
+## The forty-one voices
 
-Eight packs, thirty-one voices, all running on your machine. Each pack in the reader gives you a sample of its first voice. The page carries every voice there is, all reading the same two sentences from Emerson, so the sounds are compared rather than described. The clips were recorded when the page was built.
+Nine packs, forty-one voices, all running on your machine. Each pack in the reader gives you a sample of its first voice. The page carries every voice there is, all reading the same two sentences from Emerson, so the sounds are compared rather than described. The clips were recorded when the page was built.
 
 > From the earth, as a shore, I look out into that silent sea. I seem to partake its rapid transformations: the active enchantment reaches my dust, and I dilate and conspire with the morning wind.
 >
@@ -92,6 +94,7 @@ Eight packs, thirty-one voices, all running on your machine. Each pack in the re
 | Chotu v0.3 | Bella, Heart, Nicole, Adam, Fenrir, Michael, Emma | 15.0 MB | 13–26x realtime on four threads, 14.6x on one |
 | Kitten pico | Eleanor, Edith, Otis, Frank | 23.6 MB | about 8x realtime |
 | Kitten nano | Eleanor, Martha, Otis, Max | 24.4 MB | about 5.5x realtime |
+| mesm | Heart, Wren, Everly, Hadley, Bryony, Maeve, Miles, Trevor, Edwin, Hugh | 64.2 MB | 32–60x realtime on four threads, 16–32x on one |
 | Piper · Alba | Alba (en-GB, female) | 74.3 MB | about 7x realtime |
 | Kokoro 82M | Heart, Michael, Bella, Fenrir | 104.1 MB | about 0.5x realtime |
 | Piper · Cori | Cori (en-GB, female, high) | 122.9 MB | about 1.2x realtime |
@@ -103,6 +106,7 @@ The device's own voice is already installed and ready to go. A local pack downlo
 - **Chotu v0.3** — 7 voices · 15.0 MB · about 20x realtime on four threads, 14.6x on one. The smallest neural voice here and the quickest. It streams eighty milliseconds of audio at a time instead of building a whole sentence first, so it never waits for a cushion.
 - **Kitten pico** — The quickest of the packs after Chotu: eight seconds of speech for every second of work, which is quicker than anyone reads.
 - **Kitten nano** — Pico's sibling, with four voices of its own at twice the size and about two thirds of the speed, still comfortably ahead of the reader.
+- **mesm** — 10 voices · 64.2 MB · 32–60x realtime on four threads, 16–32x on one. Ten tiny graphs from mesmertech, each loaded only when picked: Heart is Kokoro-82M's af_heart distilled to a fraction of the size, and the other nine are Phonon-31m-en voices, four British and six American. The fastest pack here, and the download is all ten graphs at once, so the wait is the price of never waiting again.
 - **Piper · Alba** — One en-GB voice, the smaller of the two Piper packs and the one that keeps up.
 - **Kokoro 82M** — Nearly two seconds of work for every second of speech, so it reads a little slower than the voice speaks. It prepares a cushion of reading before the first word. The wait is all at the start and the pace is even after that.
 - **Piper · Cori** — The same reader as Alba, trained from scratch on twenty-four hours of LibriVox at Piper's high quality. It stays just ahead of the voice, so its cushion is small.
@@ -114,7 +118,7 @@ On a phone, the voices already installed are usually the better answer. Nothing 
 
 And there is no speed slider, and there won't be one. A pack's speed is a playback rate, not a tempo. Ask it for 1.5x and the same voice reads faster *and* rises in pitch, with the artefacts of a recording played too fast. Not something you would want in your ear for a chapter. The slider went for that reason, and pitch, volume and character went with it. The system already has a volume key, and the voice should sound the way it was trained.
 
-The [voices page](https://alexanderkyriakou.eu/ak/epub-reader/voices) takes each pack apart. Its speed on four threads and on one, what it occupies once installed, how long it takes to start, and the same passage read by all thirty-one, with the 1.5x and 2x recordings that ended the speed slider.
+The [voices page](https://alexanderkyriakou.eu/ak/epub-reader/voices) takes each pack apart. Its speed on four threads and on one, what it occupies once installed, how long it takes to start, and the same passage read by all forty-one, with the 1.5x and 2x recordings that ended the speed slider.
 
 ## When a book opens
 
@@ -126,10 +130,10 @@ Drop a book anywhere on the page and it opens straight away, at its cover, or ca
 - **A place kept per book.** Every book keeps its own place. Where you were, down to the sentence when read aloud was running. The shelf measures that progress in the book's characters rather than its chapters, so a long novel doesn't leap from 3 % to 60 % at the first chapter break.
 - **Marks that stay with their book.** A highlight or a note, two colours and no picker. Select a sentence, or press a word twice to take the word. Marks belong to the book they were made in and are never shared between books. The notes sheet searches and filters them and exports the lot as Markdown or JSON with the chapter and title attached. A JSON export goes back in through the same sheet. Drop it on the import panel, or choose it, and each record lands in the book it belongs to. That import never overwrites, so a record that differs from the copy already here is reported and the local one stays. A mark that no longer matches the edition is kept and flagged rather than deleted.
 - **Search, and a dictionary.** The whole book at once, grouped by chapter with the sentence each match landed in, ten more at a press. Select any word for the dictionary. Open English WordNet, 6.5 MB, fetched on first use and offline afterwards, with synonyms.
-- **Read aloud that follows.** The device's own voice, or one of the thirty-one local ones. The paragraph being spoken is marked in the margin and the page scrolls to keep up, resuming where it stopped, with a running estimate of how much of the chapter is left.
+- **Read aloud that follows.** The device's own voice, or one of the forty-one local ones. The paragraph being spoken is marked in the margin and the page scrolls to keep up, resuming where it stopped, with a running estimate of how much of the chapter is left.
 - **Your own shelf.** Drop one or more EPUBs anywhere on the page, or a whole folder. Duplicates are caught by content, a DRM'd file is refused by name. Past six books a filter appears beside the heading for the ones you added. The default order is date added, newest first. Five orders to pick from. The order you pick is remembered between visits. The search words are not.
 
-The walkthrough, which takes each control apart one at a time, is written but not built yet.
+The [walkthrough](https://alexanderkyriakou.eu/ak/epub-reader/walkthrough) takes each control apart one at a time, keyboard and gestures included.
 
 ## How it works
 
@@ -219,11 +223,11 @@ The browser's own dialog uses that word and no page can reword it. Nothing is se
 
 ### Read aloud is silent, or sounds like a machine
 
-Check the book's language first. Read aloud is English only, on both paths, and it says so when the book is marked otherwise. Then pick a voice. The device's own is instant and differs on every machine. The thirty-one local ones need one download and then sound the same everywhere.
+Check the book's language first. Read aloud is English only, on both paths, and it says so when the book is marked otherwise. Then pick a voice. The device's own is instant and differs on every machine. The forty-one local ones need one download and then sound the same everywhere.
 
 ### Why is read aloud slow to start?
 
-Kokoro and Pocket TTS are the slowest of the eight. About half the speed of speech, and about the pace of it. Kokoro, Pocket and Cori prepare a cushion of speech before the first word, which is why the pause is long and the rest flows. Alba, nano, pico, Chotu and tiny-voca stay ahead of the reader and begin at once. Pick one of those.
+Kokoro and Pocket TTS are the slowest of the nine. About half the speed of speech, and about the pace of it. Kokoro, Pocket and Cori prepare a cushion of speech before the first word, which is why the pause is long and the rest flows. mesm, Chotu, Alba, nano, pico and tiny-voca stay ahead of the reader and begin at once. Pick one of those.
 
 ### Can I make the voice read faster or slower?
 
@@ -247,6 +251,10 @@ That is the service worker, which keeps a copy of the page so it reads offline. 
 
 ## Updates
 
+### December 23, 2026
+
+The [walkthrough](https://alexanderkyriakou.eu/ak/epub-reader/walkthrough) is published, taking each control apart one at a time. A [MOBI to EPUB converter](https://alexanderkyriakou.eu/ak/epub-reader/mobi-to-epub) joins the chapter fix and the cover page, rebuilding a MOBI into an EPUB in the tab. The mesm pack added ten voices, for forty-one across nine packs. And the chapter fix, cover and MOBI pages can now hand the finished book straight to the reader, so a converted book opens without downloading it first.
+
 ### December 21, 2026
 
 Reading style takes less room. Size, line height, text width and margins sit one to a row, and scrolling over a row steps its value. A new Alignment control, the book's own, left or justified. A filter over the books you added once there are more than six. Search on title and author, and five orders, date added newest first until you pick another. The name changed. EPUB reader now, not Online EPUB reader, because it was never an online service. Books open on your device, nothing is uploaded, and the page reads offline. The address changed to match, /ak/epub-reader.
@@ -265,6 +273,6 @@ Page text, the reader, the covers as they were supplied and the generated voice 
 
 The reader's engine is Rust compiled to WebAssembly, with a small JavaScript shell, and it ships no third-party framework. The dictionary is Open English WordNet, the voices are local packs with their own licences, and each is credited on the licensing page.
 
-Social preview image (`og:image` and `twitter:image`, and the page's primary image in its structured data): sunset over the mountains of Andros, with a crescent moon and the evening star, by Alexander Kyriakou, published under the terms on the [licensing page](https://alexanderkyriakou.eu/licensing). It is not displayed on the page itself, which uses the reader and its covers throughout.
+Social preview image (`og:image` and `twitter:image`, and the page's primary image in its structured data): an open book with Greek text held against a blue sky, by Alexander Kyriakou, published under the terms on the [licensing page](https://alexanderkyriakou.eu/licensing). It is not displayed on the page itself, which uses the reader and its covers throughout.
 
 EPUB is a format maintained by the W3C; Project Gutenberg and epubBooks are the sources of the texts. Product names belong to their respective owners.

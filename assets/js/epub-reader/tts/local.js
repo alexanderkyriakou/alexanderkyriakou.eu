@@ -146,7 +146,14 @@ class LocalEngine {
         noiseW: clampUnit(options.character.noiseW, this.character.noiseW),
       };
     }
-    if (options.voice) this.voice = options.voice;
+    if (options.voice && options.voice !== this.voice) {
+
+      this.audio.clear();
+      this.order = [];
+      this.making.clear();
+      this.token += 1;
+      this.voice = options.voice;
+    }
 
   }
 
@@ -297,7 +304,8 @@ class LocalEngine {
 
   makeBlock(sentences) {
     const list = (sentences ?? []).map((entry) => String(entry ?? "").trim());
-    const key = `block:${JSON.stringify(list)}`;
+
+    const key = `block:${this.voice}:${JSON.stringify(list)}`;
     const made = this.audio.get(key);
     if (made) return Promise.resolve(made);
     const running = this.making.get(key);
@@ -430,7 +438,8 @@ class LocalEngine {
 
     this.token += 1;
     const token = this.token;
-    const key = `block:${JSON.stringify(sentences)}`;
+
+    const key = `block:${this.voice}:${JSON.stringify(sentences)}`;
     const here = this.audio.get(key);
     if (here) {
       this.stats.hits += 1;

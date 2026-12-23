@@ -1,0 +1,119 @@
+{
+  "id": "chotu-v0-3",
+  "label": "Chotu v0.3",
+  "version": "6683ac19",
+  "engine": "chotu",
+  "files": [
+    {
+      "path": "chotu_tts_v0_3_int8_all.onnx",
+      "bytes": 991390,
+      "sha256": "6683ac199bbf523ef74e01fb4ec79880e7cb7ec1f8dadcd0650b940988db8ac4"
+    },
+    {
+      "path": "vocab.json",
+      "bytes": 1144,
+      "sha256": "5a648d3e7d4e2a961671c5e01b1a183341fd73859d160ad5b4d6efb9e4624835"
+    },
+    {
+      "path": "voices/af_heart.bin",
+      "bytes": 896,
+      "sha256": "6452ae6529f835d0331f427150f55c84f8e3f643959ae864bafb1134aeac33fb"
+    },
+    {
+      "path": "voices/af_bella.bin",
+      "bytes": 896,
+      "sha256": "d9345e7ccf291d86bfcebed7d1dd451123e6acb72c7a6129fe6462517624009a"
+    },
+    {
+      "path": "voices/af_nicole.bin",
+      "bytes": 896,
+      "sha256": "f9ffe877a441a8d59dc2f4064085c426384f659281c2a2db7bfc6d9170b8e4f9"
+    },
+    {
+      "path": "voices/am_adam.bin",
+      "bytes": 896,
+      "sha256": "f0c61ed8b50da5e1c90000ddf8b7919c3beca3c572cdfa0245617a7fa28d4183"
+    },
+    {
+      "path": "voices/am_fenrir.bin",
+      "bytes": 896,
+      "sha256": "f6716398b1b00b1e66c16b42eee0f04ba1eb721db8cd8c4f8e338266b654708d"
+    },
+    {
+      "path": "voices/am_michael.bin",
+      "bytes": 896,
+      "sha256": "c1a4ede452168785d34c320407cdc4ab71b7f958b8626a01e094dc90b07965b6"
+    },
+    {
+      "path": "voices/bf_emma.bin",
+      "bytes": 896,
+      "sha256": "c3b192c8b6682f9e0919d0f239f2d56e35eb3f5ad9070df96dd3e5e7da5b7780"
+    },
+    {
+      "path": "voices/bm_lewis.bin",
+      "bytes": 896,
+      "sha256": "4c0286be891b2c6841965e2fe2911f2d66820ae391225236085147cab1e4ea14"
+    },
+    {
+      "path": "https://models.alexanderkyriakou.eu/tts/packs/kitten-pico/1968e082/cmu_misaki_us.json?v=1968e082",
+      "bytes": 3418388,
+      "sha256": "ae564e1a76df3501058a5ec99d135d016759c9475042fb6c3811374daee1ef04"
+    },
+    {
+      "path": "/assets/js/epub-reader/tts/ort/1.22.0/ort.wasm.min.mjs",
+      "bytes": 48259,
+      "sha256": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265"
+    },
+    {
+      "path": "/assets/js/epub-reader/tts/ort/1.22.0/ort-wasm-simd-threaded.wasm",
+      "bytes": 11210254,
+      "sha256": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4"
+    },
+    {
+      "path": "/assets/js/epub-reader/tts/ort/1.22.0/ort-wasm-simd-threaded.mjs",
+      "bytes": 20856,
+      "sha256": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8"
+    }
+  ],
+  "voices": [
+    {
+      "id": "af_heart",
+      "label": "Heart (US, female)"
+    },
+    {
+      "id": "af_bella",
+      "label": "Bella (US, female)"
+    },
+    {
+      "id": "af_nicole",
+      "label": "Nicole (US, female)"
+    },
+    {
+      "id": "am_adam",
+      "label": "Adam (US, male)"
+    },
+    {
+      "id": "am_fenrir",
+      "label": "Fenrir (US, male)"
+    },
+    {
+      "id": "am_michael",
+      "label": "Michael (US, male)"
+    },
+    {
+      "id": "bf_emma",
+      "label": "Emma (UK, female)"
+    },
+    {
+      "id": "bm_lewis",
+      "label": "Lewis (UK, male)"
+    }
+  ],
+  "sampleRate": 24000,
+  "runtime": "onnxruntime-web 1.22.0, WebAssembly, CPU, one thread",
+  "speed": "9× to 16× realtime across sampled runs, one thread",
+  "licence": {
+    "name": "Apache-2.0",
+    "url": "https://huggingface.co/KingNish/Chotu-TTS-v0.3"
+  }
+}

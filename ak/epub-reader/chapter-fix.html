@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EPUB chapter fix, one file per chapter, nothing uploaded</title>
-  <meta name="description" content="Some books put several chapters in one file, so every link in the table of contents opens the same page. Drop yours to see whether it does, and give each chapter its own page, in the browser, with nothing uploaded.">
+  <title>EPUB Chapter Fix, One File per Chapter, Nothing Uploaded</title>
+  <meta name="description" content="Some books put several chapters in one file, so every contents link opens the same page. Give each chapter its own page, in the browser, nothing uploaded.">
   <meta name="author" content="Alexander Kyriakou">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix">
@@ -24,18 +24,19 @@
   <link rel="icon" href="https://alexanderkyriakou.eu/favicon.ico">
   <link rel="apple-touch-icon" sizes="512x512" href="https://alexanderkyriakou.eu/assets/images/favicon/apple-touch-icon.png">
 
-  <meta property="og:title" content="EPUB chapter fix, without uploading"/>
-  <meta property="og:description" content="Some books put several chapters in one file, so every link in the table of contents opens the same page. Drop yours to see whether it does, and give each chapter its own page, in the browser, with nothing uploaded."/>
+  <meta property="og:title" content="EPUB Chapter Fix, One File per Chapter, Nothing Uploaded"/>
+  <meta property="og:description" content="Some books put several chapters in one file, so every contents link opens the same page. Give each chapter its own page, in the browser, nothing uploaded."/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="Alexander Kyriakou"/>
   <meta property="og:url" content="https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix"/>
-  <meta property="og:image" content="https://alexanderkyriakou.eu/assets/data/epub-reader/covers/bronte-wuthering-heights.jpg"/>
-  <meta property="og:image:alt" content="Cover of Wuthering Heights by Emily Brontë, one of the books bundled with the reader."/>
+  <meta property="og:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/epub-reader/chapter-fix/og/book-pages-sky-2024-chapter-fix.jpg"/>
+  <meta property="og:image:alt" content="An open book with Greek text against a blue sky — Fix an EPUB's chapters (EPUB Reader)"/>
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="EPUB chapter fix, without uploading"/>
-  <meta name="twitter:description" content="Some books put several chapters in one file, so every link in the table of contents opens the same page. Drop yours to see, and fix it in the browser."/>
-  <meta name="twitter:image" content="https://alexanderkyriakou.eu/assets/data/epub-reader/covers/bronte-wuthering-heights.jpg"/>
+  <meta name="twitter:title" content="EPUB Chapter Fix, One File per Chapter, Nothing Uploaded"/>
+  <meta name="twitter:description" content="Some books put several chapters in one file, so every contents link opens the same page. Give each chapter its own page, in the browser, nothing uploaded."/>
+  <meta name="twitter:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/epub-reader/chapter-fix/og/book-pages-sky-2024-chapter-fix.jpg"/>
+  <meta name="twitter:image:alt" content="An open book with Greek text against a blue sky — Fix an EPUB's chapters (EPUB Reader)"/>
 
   <script type="application/ld+json">
 {
@@ -45,11 +46,11 @@
       "@type": "WebPage",
       "@id": "https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix#webpage",
       "url": "https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix",
-      "name": "EPUB chapter fix, one file per chapter, nothing uploaded",
-      "description": "Some books put several chapters in one file, so every link in the table of contents opens the same page. Drop yours to see whether it does, and give each chapter its own page, in the browser, with nothing uploaded.",
+      "name": "EPUB Chapter Fix, One File per Chapter, Nothing Uploaded",
+      "description": "Some books put several chapters in one file, so every contents link opens the same page. Give each chapter its own page, in the browser, nothing uploaded.",
       "inLanguage": "en",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-23",
       "isPartOf": {
         "@type": "WebPage",
         "@id": "https://alexanderkyriakou.eu/ak/epub-reader#webpage",
@@ -99,7 +100,7 @@
       ],
       "inLanguage": "en",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-23",
       "isPartOf": {
         "@id": "https://alexanderkyriakou.eu/ak/epub-reader/chapter-fix#webpage"
       },
@@ -151,8 +152,6 @@
 }
   </script>
 
-  <!-- The page has no stylesheet of its own: main.css and thoughts.css carry the site and the
-       article, and what is below is only what those two do not provide. -->
   <style>
     .doc-crumbs {
       margin: 46px auto 18px;
@@ -175,16 +174,10 @@
       color: #1f1c18;
     }
 
-    .crumb-soon {
-      color: #a39b8e;
-    }
-
     .crumbs-phone {
       display: none;
     }
 
-    /* A phone shows the parent and a menu instead of the trail: the same two pieces the other
-       two pages carry, so the three read alike on a narrow screen. */
     @media (max-width: 768px) {
       .crumbs-trail {
         display: none;
@@ -255,16 +248,7 @@
         box-shadow: 0 8px 22px rgba(31, 28, 24, 0.09);
       }
 
-      .crumbs-panel .crumb-soon {
-        padding: 9px 11px;
-        border-radius: 10px;
-        font-size: 0.95rem;
-      }
 
-      /* The panel is positioned against the summary and takes its width, which is 120px here
-         because "Chapter fix" is shorter than the rows inside it: "How the reader works" would
-         wrap to three lines. It sizes to its own content instead, anchored left, so the rows read
-         as they do on the other two pages. */
       .crumbs-panel {
         right: auto;
         min-width: max-content;
@@ -305,21 +289,12 @@
       font-size: 0.94rem;
     }
 
-    /* ---------------------------------------------------------------- the drop zone */
-
-    /* The zone is the width of the diagrams on the other two pages, not the reading column,
-       because it is the first thing the page asks for and it should look like the place a
-       file arrives rather than a field in a form. */
     .fix-drop {
       max-width: min(1300px, calc(100% - 30px));
       margin: 0 auto 34px;
     }
 
-    /* The label carries the whole zone, so a click anywhere in it opens the picker and the
-       drop listeners have one target. It is the page's one call to action, so it carries more
-       weight than the prose around it, a tinted panel, a heavier dashed frame and a shadow for
-       the paper to sit on. The zone holds two lines of text and nothing else, since the frame
-       and the book sketch already say what a click does. */
+
     .drop {
       display: grid;
       justify-items: center;
@@ -334,15 +309,11 @@
       transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* A drag that lands on a child would otherwise never reach the zone's own listener. */
     .drop > * {
       pointer-events: none;
     }
 
-    /* On a desk the zone takes twice the height its three pieces need. The frame is the page's
-       invitation, and a tall target is both easier to hit and harder to miss, so the content sits
-       centred in it with air above and below. A phone keeps the tight height, where a tall frame
-       only pushes the first sentence further off the screen. */
+
     @media (min-width: 901px) {
       .drop {
         box-sizing: border-box;
@@ -377,8 +348,7 @@
       line-height: 1.3;
     }
 
-    /* With the pill gone this line is the zone's only second voice, so it stands a little larger
-       than a footnote would. */
+
     .drop-note {
       max-width: 62ch;
       margin: 0;
@@ -388,7 +358,7 @@
       text-wrap: pretty;
     }
 
-    /* What the page does, in three lines, under the zone the visitor is already looking at. */
+
     .fix-steps {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -398,8 +368,7 @@
       list-style: none;
     }
 
-    /* Three steps, each a title and the sentence under it. No numbers, since the order is the
-       order they are read in and a counted list adds a mark that says nothing. */
+
     .fix-steps li {
       padding-top: 14px;
       border-top: 1px solid #e7e2d6;
@@ -426,16 +395,14 @@
         gap: 18px;
       }
 
-      /* In one column the rules divide the steps from each other. Above the first one there is
-         nothing to divide it from, so the line goes. */
+
       .fix-steps li:first-child {
         border-top: 0;
         padding-top: 0;
       }
     }
 
-    /* The input keeps the keyboard: Tab reaches it and Enter or Space opens the picker, with
-       the ring drawn by :focus-within on the zone around it. */
+
     .drop-input {
       position: absolute;
       width: 1px;
@@ -448,8 +415,7 @@
       border: 0;
     }
 
-    /* The numbered steps are the one list on the page, and they read a step up from the
-       paragraphs around them. */
+
     .steps {
       padding-left: 1.5em;
       font-size: 1.2rem;
@@ -460,8 +426,7 @@
       margin-top: 11px;
     }
 
-    /* The heading sits outside the reading column, so on a phone it takes the same 15px the
-       column, the zone and the diagrams on the other pages take. */
+
     @media (max-width: 768px) {
       .doc-page .article-heading {
         box-sizing: border-box;
@@ -483,10 +448,7 @@
       color: #a3321f;
     }
 
-    /* ---------------------------------------------------------------- the report */
 
-    /* The report ends on a line of small print, so it holds 20px under itself before the first
-       section heading. Without it that line sits against the prose that follows. */
     .report {
       margin: 26px 0 20px;
     }
@@ -504,14 +466,11 @@
       line-height: 1.55;
     }
 
-    /* The verdict is told apart by its tint rather than by a bar down one side. Quiet enough to
-       read as paper, distinct enough that a refusal does not look like a cut. */
     .verdict[data-kind="cut"] { background: #faf6ec; }
     .verdict[data-kind="rename"] { background: #faf6ec; }
     .verdict[data-kind="refuse"] { background: #fdf3f1; }
     .verdict[data-kind="clean"] { background: #f1f5ef; }
 
-    /* The site styles no table, so this is the page's own. */
     .tbl {
       overflow-x: auto;
       margin: 0 0 22px;
@@ -562,7 +521,7 @@
       white-space: nowrap;
     }
 
-    /* What changes: one row per file that is cut, and the pages it becomes. */
+
     .plan-table {
       container-type: inline-size;
       --label-2: "Becomes";
@@ -586,7 +545,7 @@
       font-size: 0.9em;
     }
 
-    /* The book in numbers, before the table that spells the change out. */
+
     .facts {
       display: grid;
       grid-template-columns: max-content minmax(0, 1fr);
@@ -612,8 +571,7 @@
       line-height: 1.5;
     }
 
-    /* On a phone the label sits above its number: two columns squeeze the values into three
-       lines apiece. A media query, because the nearest container here is the site column. */
+
     @media (max-width: 620px) {
       .facts {
         grid-template-columns: minmax(0, 1fr);
@@ -628,8 +586,6 @@
     @container (width < 620px) {
       .plan-table :is(table, thead, tbody, tr, th, td) { display: block; }
 
-      /* A table-caption inside a block table shrinks to its longest word, so it is taken out
-         of that job entirely. */
       .plan-table caption {
         display: block;
         inline-size: auto;
@@ -659,8 +615,7 @@
 
     }
 
-    /* One button and nothing else, set to the right: it is the step after the plan and the line
-       above it, so it sits where a reader's eye finishes rather than under the first word. */
+
     .action {
       display: flex;
       justify-content: flex-end;
@@ -686,10 +641,7 @@
       border-style: dashed;
     }
 
-    /* The one button that does the work wears the reader's own accent: the Day theme's blue,
-       which is the colour its panels fill a control with once it is chosen, and the white ink
-       that accent carries. Larger than the small print, alone, and the only filled thing in the
-       report. */
+
     .action .fix-button {
       --fix-accent: #1b3fa8;
       padding: 13px 24px;
@@ -712,16 +664,33 @@
       outline-offset: 3px;
     }
 
-    /* The outcome, once a file has been written. */
+
+    .done-file .action {
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    .done-file .action .fix-button {
+      --fix-accent: #3f6b45;
+      padding: 10px 18px;
+      background: transparent;
+      color: var(--fix-accent);
+      box-shadow: none;
+      font-size: 0.98rem;
+    }
+
+    .done-file .action .fix-button:hover:not([disabled]) {
+      border-color: var(--fix-accent);
+      background: color-mix(in srgb, var(--fix-accent) 8%, transparent);
+    }
+
+
     .done {
       margin-top: 28px;
       padding-top: 22px;
       border-top: 1px solid #e7e2d6;
     }
 
-    /* The whole answer sits in one field, in the green the reader uses for a book it has finished:
-       the name of the file, what it was made of, and where it went. A name can be long, so it breaks
-       anywhere rather than pushing the panel wide. */
     .done-file {
       padding: 14px 16px 16px;
       border-radius: 8px;
@@ -749,8 +718,7 @@
       line-height: 1.5;
     }
 
-    /* Inside the field the small print takes the green's own ink, so the card reads as one piece
-       of paper rather than three stacked lines. */
+
     .done-file .doc-note {
       margin: 8px 0 0;
       color: #4c5f48;
@@ -758,7 +726,7 @@
       line-height: 1.5;
     }
 
-    /* The prompt a reader can paste into a model instead of dropping the book on this page. */
+
     .prompt {
       margin: 18px 0 0;
       border: 1px solid #e7e2d6;
@@ -781,8 +749,7 @@
       font-size: 0.92rem;
     }
 
-    /* A copy button with no words: the icon says it, the label speaks it to a screen reader, and
-       a tick replaces the icon for a moment once the text is on the clipboard. */
+
     .prompt-copy {
       display: inline-flex;
       align-items: center;
@@ -848,18 +815,16 @@
       <a href="/ak/epub-reader">EPUB reader</a>
       <span aria-hidden="true">›</span>
       <span aria-current="page">Chapter fix</span>
-      <span aria-hidden="true">›</span>
-      <a href="/ak/epub-reader/engine">How the reader works</a>
-      <span aria-hidden="true">›</span>
+      <span aria-hidden="true">·</span>
+      <a href="/ak/epub-reader/engine">How it works</a>
+      <span aria-hidden="true">·</span>
       <a href="/ak/epub-reader/voices">The voices</a>
-      <span aria-hidden="true">›</span>
+      <span aria-hidden="true">·</span>
       <a href="/ak/epub-reader/add-cover">Add a cover</a>
-      <span aria-hidden="true">›</span>
-      <span class="crumb-soon">Reading here</span>
-      <!-- TODO: the greyed crumb is a page that is written and not published yet. It becomes an
-           anchor on the day it goes live:
-             <a href="/ak/epub-reader/walkthrough">Reading here</a>
-      -->
+      <span aria-hidden="true">·</span>
+      <a href="/ak/epub-reader/mobi-to-epub">MOBI to EPUB</a>
+      <span aria-hidden="true">·</span>
+      <a href="/ak/epub-reader/walkthrough">Dissected</a>
     </nav>
 
     <div class="crumbs-phone">
@@ -870,14 +835,11 @@
           <svg class="crumbs-caret" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 2l5 5 5-5"/></svg>
         </summary>
         <div class="crumbs-panel">
-          <a href="/ak/epub-reader/engine">How the reader works</a>
+          <a href="/ak/epub-reader/engine">How it works</a>
           <a href="/ak/epub-reader/voices">The voices</a>
           <a href="/ak/epub-reader/add-cover">Add a cover</a>
-          <span class="crumb-soon">Reading here</span>
-          <!-- TODO: the greyed entry is a page that is written and not published yet. It becomes
-               an anchor on the day it goes live:
-                 <a href="/ak/epub-reader/walkthrough">Reading here</a>
-          -->
+          <a href="/ak/epub-reader/mobi-to-epub">MOBI to EPUB</a>
+          <a href="/ak/epub-reader/walkthrough">Dissected</a>
         </div>
       </details>
     </div>
@@ -923,7 +885,7 @@
 
       <p>The second fault looks the same from the outside and is fixed differently. The Prophet's 28 chapters were already one file each; what was wrong was its table of contents, which named the title page, the publisher and then the whole book in a single link. Its files needed no cutting at all, only a table of contents rebuilt over the pages that were already there.</p>
 
-      <p>Sixteen of the books beside the reader had the first fault and were recut by hand and then by script. This page is that script with a file input in front of it. <a href="/ak/epub-reader/engine">How the reader works</a> explains why it navigates the way it does.</p>
+      <p>Sixteen of the books beside the reader had the first fault and were recut by hand and then by script. This page is that script with a file input in front of it. <a href="/ak/epub-reader/engine">How it works</a> explains why it navigates the way it does.</p>
     </section>
 
     <section>
@@ -977,6 +939,8 @@
       <p>Two things happen here, and the first one runs on any book you drop. The page reads the package and looks at the table of contents the book already carries. It counts how many links land in each file, and prints one of four verdicts. That is what decides whether cutting is safe.</p>
 
       <p>The second is the rewrite. <em>Fix and download</em> assembles the new EPUB in this tab, one file per chapter, with the package rebuilt around them and every link inside the book rewritten to follow the chapters. Each new page is compared with the text it came from, and a single character of difference would show an error instead of a damaged book.</p>
+
+      <p>Served over http(s), the written card also offers an <strong>Open in the reader</strong> button. It hands the fixed book to the reader in a new tab with no import step, and every entry in the table of contents should open its own page there. The book then stays in the reader's library on this device. The download remains available either way.</p>
 
       <p>It cannot invent a table of contents for a book that has none, and it will not overrule one that names the wrong pages. Both would mean reading the book's own headings, which is not built yet. A book in that state is told so, and gets no button.</p>
     </section>
@@ -1050,6 +1014,16 @@ Before you hand the files back, compare the text of every new page with the text
       </script>
     </section>
 
+    <section class="changelog" id="updates">
+      <h2 id="updates-title">Updates</h2>
+      <ul style="padding-left:0;">
+        <li>
+          <time datetime="2026-12-23">December 23, 2026</time>
+          <span>The fixed EPUB can now be opened in the reader directly. After a fix, an Open in the reader button hands the book to the reader in a new tab, already on the shelf, with no import step. The download stays available either way.</span>
+        </li>
+      </ul>
+    </section>
+
     <footer class="postfooter" style="max-width: 850px; margin-inline: auto">
       <span class="postfooter-mark">ak</span>
       <div class="postfooter-top">
@@ -1074,6 +1048,10 @@ Before you hand the files back, compare the text of every new page with the text
             <span>
               <span>Published</span>
               <time datetime="2026-12-20">Dec 20, 2026</time>
+            </span>
+            <span>
+              <span>Updated</span>
+              <time datetime="2026-12-23">Dec 23, 2026</time>
             </span>
           </p>
         </div>
@@ -1126,8 +1104,21 @@ Before you hand the files back, compare the text of every new page with the text
       </div>
 </footer>
 
+<script src="/assets/js/epub-reader/fix/open-in-reader.js"></script>
 <script type="module" src="/assets/js/epub-reader/fix/chapter-fix.js"></script>
 <script defer src="/assets/js/main.js"></script>
 <script defer src="https://alexanderkyriakou.eu/assets/js/balloon-pop.js"></script>
+<script>
+/* The phone breadcrumb menu closes when a tap lands outside it. The details element toggles on its own summary; this only handles the dismissal. */
+(() => {
+  const menu = document.querySelector(".crumbs-menu");
+  if (!menu) return;
+  document.addEventListener("pointerdown", (event) => {
+    if (menu.open && !menu.contains(event.target)) {
+      menu.open = false;
+    }
+  });
+})();
+</script>
 </body>
 </html>

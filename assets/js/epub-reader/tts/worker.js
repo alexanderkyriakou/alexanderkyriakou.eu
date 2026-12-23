@@ -6,6 +6,7 @@ import { loadKokoro } from "./kokoro.js";
 import { loadPiper } from "./piper.js";
 import { loadChotu } from "./chotu.js";
 import { loadPocket } from "./pocket.js";
+import { loadMesm } from "./mesm.js";
 
 let model = null;
 
@@ -69,7 +70,9 @@ async function loadOnnxVoice({ id, files, pack, engine }) {
             ? await loadChotu({ files: byPath, pack })
             : engine === "pocket"
               ? await loadPocket({ files: byPath, pack })
-              : await loadKitten({ files: byPath, pack });
+              : engine === "mesm"
+                ? await loadMesm({ files: byPath, pack })
+                : await loadKitten({ files: byPath, pack });
     model = {
       engine,
       onnx: voice,
@@ -97,7 +100,8 @@ function load(data) {
     data.engine === "kokoro" ||
     data.engine === "piper" ||
     data.engine === "chotu" ||
-    data.engine === "pocket"
+    data.engine === "pocket" ||
+    data.engine === "mesm"
   ) {
     loadOnnxVoice(data);
     return;

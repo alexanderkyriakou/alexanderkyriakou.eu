@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>How the browser EPUB reader works</title>
+  <title>How the Browser EPUB Reader Works</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How a zip becomes a page, covering the container, the package, the spine, the chapter sanitiser, highlight anchors, the search index, three caches, Android and iOS differences, and how to check that nothing is uploaded.">
+  <meta name="description" content="How a zip becomes a page: the container, package and spine, the chapter sanitiser, the search index, three caches, and how to check nothing is uploaded.">
   <meta name="author" content="Alexander Kyriakou">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://alexanderkyriakou.eu/ak/epub-reader/engine">
@@ -24,6 +24,20 @@
   <link rel="icon" href="https://alexanderkyriakou.eu/favicon.ico">
   <link rel="apple-touch-icon" sizes="512x512" href="https://alexanderkyriakou.eu/assets/images/favicon/apple-touch-icon.png">
 
+  <meta property="og:title" content="How the Browser EPUB Reader Works"/>
+  <meta property="og:description" content="How a zip becomes a page: the container, package and spine, the chapter sanitiser, the search index, three caches, and how to check nothing is uploaded."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Alexander Kyriakou"/>
+  <meta property="og:url" content="https://alexanderkyriakou.eu/ak/epub-reader/engine"/>
+  <meta property="og:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/epub-reader/engine/og/book-pages-sky-2024-engine.jpg"/>
+  <meta property="og:image:alt" content="An open book with Greek text against a blue sky — How the reader works (EPUB Reader)"/>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How the Browser EPUB Reader Works"/>
+  <meta name="twitter:description" content="How a zip becomes a page: the container, package and spine, the chapter sanitiser, the search index, three caches, and how to check nothing is uploaded."/>
+  <meta name="twitter:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/epub-reader/engine/og/book-pages-sky-2024-engine.jpg"/>
+  <meta name="twitter:image:alt" content="An open book with Greek text against a blue sky — How the reader works (EPUB Reader)"/>
+
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,8 +46,8 @@
       "@type": "WebPage",
       "@id": "https://alexanderkyriakou.eu/ak/epub-reader/engine#webpage",
       "url": "https://alexanderkyriakou.eu/ak/epub-reader/engine",
-      "name": "How the browser EPUB reader works",
-      "description": "How a zip becomes a page, covering the container, the package, the spine, the chapter sanitiser, highlight anchors, the search index, three caches, Android and iOS differences, and how to check that nothing is uploaded.",
+      "name": "How the Browser EPUB Reader Works",
+      "description": "How a zip becomes a page: the container, package and spine, the chapter sanitiser, the search index, three caches, and how to check nothing is uploaded.",
       "inLanguage": "en",
       "datePublished": "2026-12-16",
       "dateModified": "2026-12-21",
@@ -181,10 +195,6 @@
     .crumbs-trail a:first-of-type {
       font-weight: 600;
       color: #1f1c18;
-    }
-
-    .crumb-soon {
-      color: #a39b8e;
     }
 
     .crumbs-phone {
@@ -485,10 +495,9 @@
         box-shadow: 0 8px 22px rgba(31, 28, 24, 0.09);
       }
 
-      .crumbs-panel .crumb-soon {
-        padding: 9px 11px;
-        border-radius: 10px;
-        font-size: 0.95rem;
+      .crumbs-panel {
+        right: auto;
+        min-width: max-content;
       }
 
       .crumbs-panel a {
@@ -540,7 +549,7 @@
     <nav class="crumbs-trail" aria-label="Breadcrumb">
       <a href="/ak/epub-reader">EPUB reader</a>
       <span aria-hidden="true">›</span>
-      <span aria-current="page">How the reader works</span>
+      <span aria-current="page">How it works</span>
       <span aria-hidden="true">·</span>
       <a href="/ak/epub-reader/voices">The voices</a>
       <span aria-hidden="true">·</span>
@@ -548,29 +557,24 @@
       <span aria-hidden="true">·</span>
       <a href="/ak/epub-reader/add-cover">Add a cover</a>
       <span aria-hidden="true">·</span>
-      <span class="crumb-soon">Reading here</span>
-      <!-- TODO: the one greyed crumb is a page that is written and not published yet. It becomes
-           an anchor on the day it goes live:
-             <a href="/ak/epub-reader/walkthrough">Reading here</a>
-      -->
+      <a href="/ak/epub-reader/mobi-to-epub">MOBI to EPUB</a>
+      <span aria-hidden="true">·</span>
+      <a href="/ak/epub-reader/walkthrough">Dissected</a>
     </nav>
 
     <div class="crumbs-phone">
       <a href="/ak/epub-reader">EPUB reader</a>
       <details class="crumbs-menu">
         <summary>
-          <span>How the reader works</span>
+          <span>How it works</span>
           <svg class="crumbs-caret" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 2l5 5 5-5"/></svg>
         </summary>
         <div class="crumbs-panel">
           <a href="/ak/epub-reader/voices">The voices</a>
           <a href="/ak/epub-reader/chapter-fix">Chapter fix</a>
           <a href="/ak/epub-reader/add-cover">Add a cover</a>
-          <span class="crumb-soon">Reading here</span>
-          <!-- TODO: the one greyed entry is a page that is written and not published yet. It
-               becomes an anchor on the day it goes live:
-                 <a href="/ak/epub-reader/walkthrough">Reading here</a>
-          -->
+          <a href="/ak/epub-reader/mobi-to-epub">MOBI to EPUB</a>
+          <a href="/ak/epub-reader/walkthrough">Dissected</a>
         </div>
       </details>
     </div>
@@ -1044,5 +1048,17 @@
 
 <script defer src="/assets/js/main.js"></script>
 <script defer src="https://alexanderkyriakou.eu/assets/js/balloon-pop.js"></script>
+<script>
+/* The phone breadcrumb menu closes when a tap lands outside it. The details element toggles on its own summary; this only handles the dismissal. */
+(() => {
+  const menu = document.querySelector(".crumbs-menu");
+  if (!menu) return;
+  document.addEventListener("pointerdown", (event) => {
+    if (menu.open && !menu.contains(event.target)) {
+      menu.open = false;
+    }
+  });
+})();
+</script>
 </body>
 </html>

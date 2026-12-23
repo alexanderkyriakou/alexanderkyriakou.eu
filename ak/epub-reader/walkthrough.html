@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Use the Browser EPUB Reader: A Walkthrough</title>
+  <meta name="description" content="Everything the reader can do, and how to do it. Every sheet, every key, every gesture, and what a phone changes.">
+  <meta name="author" content="Alexander Kyriakou">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://alexanderkyriakou.eu/ak/epub-reader/walkthrough">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/thoughts.css">
+  <link rel="preload" href="/assets/fonts/stix-two-text-v12-greek_latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/stix-two-text-v12-greek_latin-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/stix-two-text-semi-bold-600.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="me" href="https://www.linkedin.com/in/alexanderkyriakou">
+  <link rel="me" href="https://www.facebook.com/kyriakoualexander/">
+  <link rel="me" href="https://bsky.app/profile/alexanderkyriakou.eu">
+  <link rel="me" href="https://x.com/alkyriakou">
+
+  <link rel="icon" href="https://alexanderkyriakou.eu/assets/images/favicon/favicon.svg">
+  <link rel="icon" href="https://alexanderkyriakou.eu/favicon.ico">
+  <link rel="apple-touch-icon" sizes="512x512" href="https://alexanderkyriakou.eu/assets/images/favicon/apple-touch-icon.png">
+
+  <meta property="og:title" content="How to Use the Browser EPUB Reader: A Walkthrough"/>
+  <meta property="og:description" content="Everything the reader can do, and how to do it. Every sheet, every key, every gesture, and what a phone changes."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Alexander Kyriakou"/>
+  <meta property="og:url" content="https://alexanderkyriakou.eu/ak/epub-reader/walkthrough"/>
+  <meta property="og:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/epub-reader/walkthrough/og/book-pages-sky-2024-walkthrough.jpg"/>
+  <meta property="og:image:alt" content="An open book with Greek text against a blue sky — The reader, dissected (EPUB Reader)"/>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Use the Browser EPUB Reader: A Walkthrough"/>
+  <meta name="twitter:description" content="Everything the reader can do, and how to do it. Every sheet, every key, every gesture, and what a phone changes."/>
+  <meta name="twitter:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/epub-reader/walkthrough/og/book-pages-sky-2024-walkthrough.jpg"/>
+  <meta name="twitter:image:alt" content="An open book with Greek text against a blue sky — The reader, dissected (EPUB Reader)"/>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://alexanderkyriakou.eu/ak/epub-reader/walkthrough#webpage",
+      "url": "https://alexanderkyriakou.eu/ak/epub-reader/walkthrough",
+      "name": "How to Use the Browser EPUB Reader: A Walkthrough",
+      "description": "Everything the reader can do, and how to do it. Every sheet, every key, every gesture, and what a phone changes.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-23",
+      "isPartOf": {
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader#webpage"
+      },
+      "mainEntity": {
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader/walkthrough#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader/walkthrough#image-og"
+      },
+      "author": {
+        "@id": "https://alexanderkyriakou.eu/#person"
+      },
+      "breadcrumb": {
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader/walkthrough#breadcrumb"
+      },
+      "isAccessibleForFree": true,
+      "copyrightHolder": {
+        "@id": "https://alexanderkyriakou.eu/#person"
+      },
+      "copyrightYear": 2026,
+      "license": "https://alexanderkyriakou.eu/licensing",
+      "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
+      "creditText": "Original page content © 2026 Alexander Kyriakou.",
+      "significantLink": [
+        "https://alexanderkyriakou.eu/licensing",
+        "https://alexanderkyriakou.eu/contact"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://alexanderkyriakou.eu/ak/epub-reader/walkthrough#article",
+      "url": "https://alexanderkyriakou.eu/ak/epub-reader/walkthrough",
+      "headline": "The EPUB reader, dissected",
+      "alternativeHeadline": "Everything the reader can do, and how to do it. Every sheet, every key, every gesture, and what a phone changes.",
+      "description": "Everything the reader can do, and how to do it. Every sheet, every key, every gesture, and what a phone changes.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-23",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://alexanderkyriakou.eu/#person"
+      },
+      "publisher": {
+        "@id": "https://alexanderkyriakou.eu/#person"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader/walkthrough#webpage"
+      },
+      "isPartOf": {
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader/walkthrough#webpage"
+      },
+      "articleSection": "Tools",
+      "keywords": [
+        "EPUB",
+        "EPUB reader",
+        "walkthrough",
+        "keyboard shortcuts",
+        "gestures",
+        "highlight anchors",
+        "local-first reading"
+      ],
+      "mentions": {
+        "@type": "WebApplication",
+        "name": "EPUB reader",
+        "url": "https://alexanderkyriakou.eu/ak/epub-reader"
+      },
+      "image": {
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader/walkthrough#image-og"
+      },
+      "copyrightHolder": {
+        "@id": "https://alexanderkyriakou.eu/#person"
+      },
+      "copyrightYear": 2026,
+      "license": "https://alexanderkyriakou.eu/licensing",
+      "acquireLicensePage": "https://alexanderkyriakou.eu/licensing"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://alexanderkyriakou.eu/ak/epub-reader/walkthrough#image-og",
+      "contentUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/epub-reader/walkthrough/og/book-pages-sky-2024-walkthrough.jpg",
+      "url": "https://alexanderkyriakou.eu/assets/images/thoughts/epub-reader/walkthrough/og/book-pages-sky-2024-walkthrough.jpg",
+      "name": "An open book with Greek text against a blue sky — The reader, dissected (EPUB Reader)",
+      "caption": "An open book with Greek text against a blue sky — The reader, dissected (EPUB Reader)",
+      "creator": {
+        "@id": "https://alexanderkyriakou.eu/#person"
+      },
+      "copyrightHolder": {
+        "@id": "https://alexanderkyriakou.eu/#person"
+      },
+      "copyrightYear": 2026,
+      "license": "https://alexanderkyriakou.eu/licensing",
+      "acquireLicensePage": "https://alexanderkyriakou.eu/licensing"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://alexanderkyriakou.eu/ak/epub-reader/walkthrough#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ak",
+          "item": "https://alexanderkyriakou.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "EPUB reader",
+          "item": "https://alexanderkyriakou.eu/ak/epub-reader"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The EPUB reader, dissected",
+          "item": "https://alexanderkyriakou.eu/ak/epub-reader/walkthrough"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+  <style>
+    .doc-crumbs {
+      margin: 46px auto 18px;
+      font-size: 0.92rem;
+      color: #6b655a;
+    }
+
+    .crumbs-trail a {
+      color: #6b655a;
+      text-decoration: none;
+    }
+
+    .crumbs-trail span[aria-hidden="true"] {
+      padding: 0 7px;
+      color: #b3ab9c;
+    }
+
+    .crumbs-trail a:first-of-type {
+      font-weight: 600;
+      color: #1f1c18;
+    }
+
+    .crumbs-phone {
+      display: none;
+    }
+
+    .doc-page section + section {
+      margin-top: 34px;
+    }
+
+    .doc-note {
+      color: #6b655a;
+      font-size: 0.94rem;
+    }
+
+    kbd {
+      display: inline-block;
+      min-width: 1.6em;
+      padding: 1px 5px;
+      border: 1px solid #d9d3c5;
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      background: #fdfcf9;
+      font-family: inherit;
+      font-size: 0.86em;
+      text-align: center;
+    }
+
+    .doc-keys {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 8px 18px;
+      margin: 0 0 18px;
+    }
+
+    .doc-keys dt {
+      color: #6b655a;
+      white-space: nowrap;
+    }
+
+    .doc-keys dd { margin: 0; }
+
+    .tbl {
+      overflow-x: auto;
+      margin: 0 0 22px;
+      border: 1px solid #e7e2d6;
+      border-radius: 15px;
+    }
+
+    .tbl table {
+      width: 100%;
+      min-width: 34rem;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.95rem;
+    }
+
+    .tbl caption {
+      caption-side: top;
+      text-align: left;
+      padding: 10px 12px;
+      color: #6b655a;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #e7e2d6;
+    }
+
+    .tbl :is(th, td) {
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #f0ece2;
+    }
+
+    .tbl tbody tr:last-child :is(th, td) {
+      border-bottom: 0;
+    }
+
+    .tbl caption {
+      font-size: 1.2rem;
+    }
+
+    .tbl thead th {
+      background: #faf8f3;
+      font-weight: 500;
+      color: #4a453c;
+      border-bottom: 1px solid #d9d3c5;
+    }
+
+    .tbl tbody th {
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .doc-hero {
+      max-width: 1300px;
+      margin: 0 auto 34px;
+    }
+
+    .doc-hero figcaption {
+      max-width: 850px;
+      margin: 14px auto 0;
+      color: #6b655a;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+
+    .scene-stage {
+      position: relative;
+      width: 100%;
+      height: 525px;
+      overflow: hidden;
+      border-radius: 15px;
+      background: #1a1812;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s ease;
+      pointer-events: none;
+      container-type: size;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .scene.is-active {
+      opacity: 1;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes floatDrift {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(-2.4cqh) translateX(1.2cqw); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.78; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.045); }
+    }
+
+    @keyframes swayPendulum {
+      0%, 100% { transform: rotate(-2.2deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+
+    @keyframes flickerFlame {
+      0%, 100% { opacity: 0.92; transform: scaleY(1) scaleX(1); }
+      25% { opacity: 0.78; transform: scaleY(0.94) scaleX(1.04); }
+      55% { opacity: 1; transform: scaleY(1.06) scaleX(0.96); }
+      80% { opacity: 0.84; transform: scaleY(0.97) scaleX(1.02); }
+    }
+
+    @keyframes mistSlide {
+      0%, 100% { transform: translateX(-4%); opacity: 0.35; }
+      50% { transform: translateX(4%); opacity: 0.56; }
+    }
+
+    @keyframes catBlink {
+      0%, 44%, 49%, 100% { transform: scaleY(1); }
+      46.5% { transform: scaleY(0.08); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    /* ===== Scene 1: Cathedral of Pines (Nature, Emerson) ===== */
+    .scene-pines {
+      background: radial-gradient(ellipse at 52% 4%, #fff8d6 0%, #c8e6c6 24%, #4f856f 56%, #18362f 85%, #0c1d19 100%);
+    }
+
+    .scene-pines .ray {
+      position: absolute;
+      top: -10%;
+      background: linear-gradient(180deg, rgba(255, 250, 212, 0.44) 0%, rgba(226, 242, 194, 0.14) 55%, transparent 100%);
+      filter: blur(0.6cqw);
+      transform-origin: top center;
+      pointer-events: none;
+      animation: pulseGlow 9s ease-in-out infinite;
+    }
+    .scene-pines .ray.r1 { left: 26%; width: 11cqw; height: 118cqh; transform: rotate(16deg); z-index: 4; }
+    .scene-pines .ray.r2 { left: 46%; width: 16cqw; height: 120cqh; transform: rotate(8deg); z-index: 5; animation-delay: -3s; }
+    .scene-pines .ray.r3 { left: 64%; width: 10cqw; height: 115cqh; transform: rotate(-10deg); z-index: 4; animation-delay: -5.5s; }
+
+    .scene-pines .pine {
+      position: absolute;
+      bottom: 0;
+    }
+    .scene-pines .pine .trunk {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 106cqh;
+      border-radius: 1cqw 1cqw 0 0;
+    }
+    .scene-pines .pine .boughs {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: -2cqh;
+      width: 100%;
+      height: 58cqh;
+      clip-path: polygon(
+        50% 0%, 28% 24%, 40% 24%, 14% 52%, 30% 52%, 4% 82%, 36% 80%, 0% 100%,
+        100% 100%, 64% 80%, 96% 82%, 70% 52%, 86% 52%, 60% 24%, 72% 24%
+      );
+    }
+
+    .scene-pines .pine.far { width: 13cqw; height: 96cqh; z-index: 2; opacity: 0.52; }
+    .scene-pines .pine.far .trunk { width: 1.3cqw; background: #2d594b; }
+    .scene-pines .pine.far .boughs { background: #3b6f5c; }
+    .scene-pines .pine.f1 { left: 18%; }
+    .scene-pines .pine.f2 { left: 37%; height: 102cqh; }
+    .scene-pines .pine.f3 { left: 59%; height: 94cqh; }
+    .scene-pines .pine.f4 { left: 74%; }
+
+    .scene-pines .pine.mid { width: 17cqw; height: 104cqh; z-index: 3; }
+    .scene-pines .pine.mid .trunk { width: 2.3cqw; background: linear-gradient(90deg, #163029, #244a3d 75%, #6da37e 100%); }
+    .scene-pines .pine.mid .boughs { background: linear-gradient(180deg, #275343 0%, #18382d 100%); }
+    .scene-pines .pine.m1 { left: 8%; }
+    .scene-pines .pine.m2 { left: 26%; height: 110cqh; }
+    .scene-pines .pine.m3 { left: 66%; height: 108cqh; }
+    .scene-pines .pine.m4 { left: 83%; }
+
+    .scene-pines .pine.near { width: 24cqw; height: 114cqh; z-index: 7; }
+    .scene-pines .pine.near .trunk { width: 4.8cqw; background: linear-gradient(90deg, #091411 0%, #11241e 80%, #2b4f3d 100%); }
+    .scene-pines .pine.near .boughs { background: #0d1f1a; height: 42cqh; }
+    .scene-pines .pine.n1 { left: -6%; }
+    .scene-pines .pine.n2 { right: -6%; }
+    .scene-pines .pine.n2 .trunk { background: linear-gradient(270deg, #091411 0%, #11241e 80%, #2b4f3d 100%); }
+
+    .scene-pines .fog-band {
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: 8%;
+      height: 30cqh;
+      background: linear-gradient(180deg, transparent, rgba(214, 238, 214, 0.34) 55%, rgba(18, 42, 34, 0.55));
+      filter: blur(1.2cqw);
+      z-index: 6;
+      animation: mistSlide 16s ease-in-out infinite;
+    }
+
+    .scene-pines .moss-floor {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -8cqh;
+      height: 22cqh;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(180deg, #1b3828 0%, #0b1812 100%);
+      z-index: 8;
+    }
+
+    .scene-pines .pollen i {
+      position: absolute;
+      width: 0.38cqw;
+      height: 0.38cqw;
+      border-radius: 50%;
+      background: #fff8cf;
+      box-shadow: 0 0 0.9cqw #fff2ad;
+      z-index: 9;
+      animation: floatDrift 8s ease-in-out infinite;
+    }
+    .scene-pines .pollen i:nth-child(1) { left: 32%; top: 44%; }
+    .scene-pines .pollen i:nth-child(2) { left: 48%; top: 62%; animation-delay: -2.2s; }
+    .scene-pines .pollen i:nth-child(3) { left: 56%; top: 36%; width: 0.28cqw; height: 0.28cqw; animation-delay: -4.6s; }
+    .scene-pines .pollen i:nth-child(4) { left: 66%; top: 58%; animation-delay: -6s; }
+    .scene-pines .pollen i:nth-child(5) { left: 42%; top: 72%; width: 0.25cqw; height: 0.25cqw; animation-delay: -3s; }
+
+    /* ===== Scene 2: The Wall (Animal Farm, Orwell) ===== */
+    .scene-wall {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #2a1111 0 7.2cqw,
+          #160708 7.2cqw 7.65cqw,
+          #351515 7.65cqw 14.4cqw,
+          #1a0909 14.4cqw 14.9cqw
+        );
+    }
+
+    .scene-wall::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 52% 46%, transparent 18%, rgba(7, 3, 4, 0.72) 72%, rgba(4, 2, 2, 0.94) 100%);
+      z-index: 2;
+    }
+
+    .scene-wall .wall-board {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%) rotate(-0.6deg);
+      width: 58cqw;
+      min-height: 54cqh;
+      padding: 4.4cqh 4.8cqw;
+      background:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0 0.25cqh, transparent 0.25cqh 8.8cqh),
+        linear-gradient(155deg, #272221 0%, #171313 55%, #0f0c0c 100%);
+      border: 0.55cqw solid #3b1e19;
+      box-shadow: 0 2.6cqh 6cqh rgba(0, 0, 0, 0.8), inset 0 0 5cqw rgba(0, 0, 0, 0.65);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .scene-wall .board-heading {
+      font-family: inherit;
+      font-size: 2.35cqw;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      color: rgba(242, 232, 212, 0.82);
+      border-bottom: 0.22cqw solid rgba(242, 232, 212, 0.35);
+      padding-bottom: 1.2cqh;
+      margin-bottom: 2.6cqh;
+      text-transform: uppercase;
+    }
+
+    .scene-wall .faded-rules {
+      position: relative;
+      width: 82%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1cqh;
+      opacity: 0.34;
+      margin-bottom: 2.6cqh;
+    }
+
+    .scene-wall .faded-rules span {
+      display: block;
+      height: 0.65cqh;
+      border-radius: 0.2cqw;
+      background: #e9dec7;
+    }
+    .scene-wall .faded-rules span:nth-child(1) { width: 88%; }
+    .scene-wall .faded-rules span:nth-child(2) { width: 76%; }
+    .scene-wall .faded-rules span:nth-child(3) { width: 92%; }
+    .scene-wall .faded-rules span:nth-child(4) { width: 68%; }
+
+    .scene-wall .faded-rules::after {
+      content: "";
+      position: absolute;
+      left: -6%;
+      top: 42%;
+      width: 112%;
+      height: 1.45cqh;
+      background: linear-gradient(90deg, transparent, #a61d1d 12%, #d42b24 55%, #8a1515 90%, transparent);
+      transform: rotate(-3.2deg);
+      box-shadow: 0 0 1.2cqw rgba(201, 37, 30, 0.45);
+      border-radius: 40%;
+    }
+
+    .scene-wall .altered-maxim {
+      font-family: "STIX Two Text", Georgia, serif;
+      font-weight: 700;
+      font-size: 3.15cqw;
+      line-height: 1.14;
+      letter-spacing: 0.04em;
+      color: #fbf5e6;
+      text-transform: uppercase;
+      text-shadow: 0 0.25cqh 1.8cqw rgba(255, 224, 152, 0.28);
+    }
+
+    .scene-wall .altered-maxim em {
+      display: block;
+      font-style: normal;
+      color: #e44f3d;
+      margin-top: 0.7cqh;
+      font-size: 3.35cqw;
+      text-shadow: 0 0 2.2cqw rgba(228, 79, 61, 0.45);
+    }
+
+    .scene-wall .drip {
+      position: absolute;
+      top: 0;
+      width: 0.45cqw;
+      background: linear-gradient(180deg, rgba(168, 28, 24, 0.85), transparent);
+      border-radius: 0 0 99px 99px;
+    }
+    .scene-wall .drip.d1 { left: 18%; height: 14cqh; }
+    .scene-wall .drip.d2 { left: 21%; height: 7cqh; width: 0.28cqw; }
+    .scene-wall .drip.d3 { right: 24%; height: 19cqh; }
+
+    .scene-wall .lantern-rig {
+      position: absolute;
+      left: 72%;
+      top: -2%;
+      transform-origin: top center;
+      animation: swayPendulum 6.5s ease-in-out infinite;
+      z-index: 6;
+    }
+
+    .scene-wall .lantern-chain {
+      width: 0.25cqw;
+      height: 16cqh;
+      margin: 0 auto;
+      background: #140d0c;
+    }
+
+    .scene-wall .lantern-body {
+      position: relative;
+      width: 4.4cqw;
+      height: 7cqh;
+      background: rgba(255, 200, 96, 0.16);
+      border: 0.35cqw solid #221611;
+      border-radius: 0.6cqw 0.6cqw 1cqw 1cqw;
+      box-shadow: 0 0 4.5cqw rgba(255, 178, 72, 0.65);
+    }
+
+    .scene-wall .lantern-body::before {
+      content: "";
+      position: absolute;
+      top: -1.4cqh;
+      left: -0.6cqw;
+      right: -0.6cqw;
+      height: 1.4cqh;
+      background: #1e120d;
+      border-radius: 99px 99px 0 0;
+    }
+
+    .scene-wall .lantern-flame {
+      position: absolute;
+      left: 50%;
+      bottom: 1.2cqh;
+      width: 1.3cqw;
+      height: 2.8cqh;
+      margin-left: -0.65cqw;
+      background: radial-gradient(circle at 50% 65%, #fffce0 0%, #ffc247 55%, #de5a1d 100%);
+      border-radius: 50% 50% 35% 35%;
+      box-shadow: 0 0 2.5cqw 0.8cqw rgba(255, 186, 68, 0.72);
+      transform-origin: center bottom;
+      animation: flickerFlame 2.2s ease-in-out infinite;
+    }
+
+    .scene-wall .lantern-beam {
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: 90cqw;
+      height: 92cqh;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 198, 102, 0.34) 0%, rgba(235, 148, 56, 0.1) 45%, transparent 72%);
+      clip-path: polygon(47% 0, 53% 0, 100% 100%, 0% 100%);
+      pointer-events: none;
+    }
+
+    .scene-wall .nail {
+      position: absolute;
+      width: 0.65cqw;
+      height: 0.65cqw;
+      border-radius: 50%;
+      background: #523b32;
+      box-shadow: 0 0.1cqw 0.2cqw #000;
+    }
+    .scene-wall .nail.n1 { top: 1.4cqh; left: 1.2cqw; }
+    .scene-wall .nail.n2 { top: 1.4cqh; right: 1.2cqw; }
+    .scene-wall .nail.n3 { bottom: 1.4cqh; left: 1.2cqw; }
+    .scene-wall .nail.n4 { bottom: 1.4cqh; right: 1.2cqw; }
+
+    .scene-eyes {
+      background: #050302;
+    }
+
+    .scene-eyes .eye {
+      position: absolute;
+      top: 45%;
+      width: 30px;
+      height: 15px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, #d4a017 0%, #8a6508 60%, #3d2c03 100%);
+      box-shadow: 0 0 20px rgba(212, 160, 23, 0.3), 0 0 40px rgba(212, 160, 23, 0.1);
+      animation: catBlink 5s ease-in-out infinite;
+    }
+
+    .scene-eyes .eye::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 4px;
+      height: 12px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #0a0800;
+    }
+
+    .scene-eyes .eye-left { left: calc(50% - 50px); }
+    .scene-eyes .eye-right { left: calc(50% + 20px); animation-delay: 0.1s; }
+
+    .scene-eyes .eye-glow {
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      width: 200px;
+      height: 100px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse, rgba(212, 160, 23, 0.06) 0%, transparent 70%);
+      filter: blur(20px);
+      animation: eyes-glow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes eyes-glow {
+      from { opacity: 0.5; }
+      to { opacity: 1; }
+    }
+
+    .scene-meta-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      padding: 40px 28px 18px;
+      background: linear-gradient(to top, rgba(6, 6, 8, 0.88) 0%, rgba(6, 6, 8, 0.48) 52%, rgba(6, 6, 8, 0) 100%);
+      pointer-events: none;
+    }
+
+    .scene-meta {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 22px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .scene-meta.is-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scene-meta .meta-title {
+      font-family: "STIX Two Text", Georgia, serif;
+      font-size: clamp(18px, 2vw, 26px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: rgba(245, 242, 235, 0.75);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .scene-meta .meta-subtitle {
+      font-family: "STIX Two Text", Georgia, serif;
+      font-size: clamp(13px, 1.2vw, 16px);
+      font-style: italic;
+      color: rgba(245, 242, 235, 0.55);
+      margin-top: 2px;
+    }
+
+    .scene-meta .meta-quote {
+      font-size: 12px;
+      line-height: 1.4;
+      color: rgba(245, 242, 235, 0.5);
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .scene-dots {
+      position: absolute;
+      bottom: 22px;
+      right: 24px;
+      z-index: 25;
+      display: flex;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .scene-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      transition: background 0.4s ease;
+    }
+
+    .scene-dot.is-active {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scene { transition: none; }
+      .scene-pines .ray,
+      .scene-pines .fog-band,
+      .scene-pines .pollen i,
+      .scene-wall .lantern-rig,
+      .scene-wall .lantern-flame,
+      .scene-eyes .eye,
+      .scene-eyes .eye-glow {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .scene-stage {
+        height: 400px;
+      }
+
+      .scene-meta-overlay {
+        padding: 30px 16px 14px;
+      }
+
+      .scene-meta {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+      }
+
+      .scene-meta .meta-title {
+        font-size: 16px;
+      }
+
+      .scene-meta .meta-subtitle {
+        font-size: 12px;
+      }
+
+      .scene-meta .meta-quote {
+        font-size: 11px;
+      }
+
+      .scene-dots {
+        bottom: 16px;
+        right: 16px;
+      }
+    }
+
+    @media print {
+      .scene-stage { display: none; }
+      .doc-hero figcaption { display: block; }
+    }
+
+    @media (max-width: 768px) {
+      .doc-page .article-heading {
+        box-sizing: border-box;
+        padding-inline: 15px;
+      }
+
+      .doc-hero {
+        margin-inline: 15px;
+      }
+
+      .crumbs-trail {
+        display: none;
+      }
+
+      .crumbs-phone {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px 8px;
+      }
+
+      .crumbs-phone > a {
+        color: #1f1c18;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .crumbs-menu summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        list-style: none;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #1f1c18;
+        background: #faf8f3;
+        border: 1px solid #e7e2d6;
+        border-radius: 15px;
+      }
+
+      .crumbs-menu summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .crumbs-caret {
+        width: 10px;
+        height: 7px;
+        fill: none;
+        stroke: #6b655a;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: rotate 0.25s ease;
+      }
+
+      .crumbs-menu[open] .crumbs-caret {
+        rotate: 180deg;
+      }
+
+      .crumbs-panel {
+        position: absolute;
+        top: calc(100% + 9px);
+        left: 0;
+        right: 0;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        box-sizing: border-box;
+        padding: 7px;
+        background: #fff;
+        border: 1px solid #e7e2d6;
+        border-radius: 15px;
+        box-shadow: 0 8px 22px rgba(31, 28, 24, 0.09);
+      }
+
+      .crumbs-panel {
+        right: auto;
+        min-width: max-content;
+      }
+
+      .crumbs-panel a {
+        padding: 9px 11px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        color: #1f1c18;
+        text-decoration: none;
+      }
+
+      .crumbs-menu::details-content {
+        opacity: 0;
+        translate: 0 -6px;
+        transition: opacity 0.2s ease, translate 0.2s ease, content-visibility 0.2s allow-discrete;
+      }
+
+      .crumbs-menu[open]::details-content {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .crumbs-menu::details-content {
+          transition: none;
+        }
+
+        .crumbs-caret {
+          transition: none;
+        }
+      }
+    }
+
+
+    figure.media {
+      margin: 24px 0 26px;
+    }
+
+    .media-frame {
+      position: relative;
+      clip-path: inset(0 round 15px);
+    }
+
+    .media-frame.tall {
+      max-width: 360px;
+      margin-inline: auto;
+    }
+
+    .media-frame video,
+    .media-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      /* Crop 2px from each edge to hide baked-in border lines
+         from the screen recordings. */
+      clip-path: inset(2px);
+    }
+
+    .media-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(31, 28, 24, 0.82);
+      color: #f5f2eb;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
+      backdrop-filter: blur(4px);
+      z-index: 2;
+    }
+
+    .media-play:hover {
+      background: rgba(31, 28, 24, 0.92);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .media-play svg {
+      width: 24px;
+      height: 24px;
+      margin-left: 3px;
+    }
+
+    .media-frame.is-playing .media-play {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    figure.media figcaption {
+      margin-top: 10px;
+      color: #6b655a;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+
+    .install-icon-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 26px;
+    }
+
+    .install-icon {
+      width: 160px;
+      height: 160px;
+      border-radius: 36px;
+      box-shadow: 0 8px 28px rgba(30, 144, 255, 0.3);
+    }
+
+    .install-icon-caption {
+      font-size: 0.85rem;
+      color: #6b655a;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .install-icon {
+        width: 128px;
+        height: 128px;
+        border-radius: 28px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+<header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="https://alexanderkyriakou.eu/" title="The starting point">ak</a></li>
+        <li><a href="https://alexanderkyriakou.eu/about" title="Who am I and what this digital space is about">about</a></li>
+        <li><a href="https://alexanderkyriakou.eu/thoughts" title="Pixelated thoughts of mine">thoughts</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<main>
+  <article class="article-page doc-page">
+  <div class="container doc-crumbs">
+    <nav class="crumbs-trail" aria-label="Breadcrumb">
+      <a href="/ak/epub-reader">EPUB reader</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Dissected</span>
+      <span aria-hidden="true">·</span>
+      <a href="/ak/epub-reader/engine">How it works</a>
+      <span aria-hidden="true">·</span>
+      <a href="/ak/epub-reader/voices">The voices</a>
+      <span aria-hidden="true">·</span>
+      <a href="/ak/epub-reader/chapter-fix">Chapter fix</a>
+      <span aria-hidden="true">·</span>
+      <a href="/ak/epub-reader/add-cover">Add a cover</a>
+      <span aria-hidden="true">·</span>
+      <a href="/ak/epub-reader/mobi-to-epub">MOBI to EPUB</a>
+    </nav>
+
+    <div class="crumbs-phone">
+      <a href="/ak/epub-reader">EPUB reader</a>
+      <details class="crumbs-menu">
+        <summary>
+          <span>Dissected</span>
+          <svg class="crumbs-caret" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 2l5 5 5-5"/></svg>
+        </summary>
+        <div class="crumbs-panel">
+          <a href="/ak/epub-reader/engine">How it works</a>
+          <a href="/ak/epub-reader/voices">The voices</a>
+          <a href="/ak/epub-reader/chapter-fix">Chapter fix</a>
+          <a href="/ak/epub-reader/add-cover">Add a cover</a>
+          <a href="/ak/epub-reader/mobi-to-epub">MOBI to EPUB</a>
+        </div>
+      </details>
+    </div>
+  </div>
+
+<div class="article-heading">
+  <h1 class="article-title">The EPUB reader, dissected</h1>
+  <p class="article-subheading">Everything the reader can do, and how to do it.</p>
+</div>
+
+<figure class="doc-hero">
+  <div class="scene-stage" id="scene-stage" role="img" aria-label="Three atmospheric scenes from books bundled with the reader, cycling every five seconds">
+    <!-- Scene 1: Cathedral of Pines (Nature, Emerson) -->
+    <div class="scene scene-pines is-active" data-book="pines" data-author="Ralph Waldo Emerson" data-year="1836" data-title="Nature" data-subtitle="Cathedral of Pines" data-quote="&ldquo;In the woods, we return to reason and faith. There I feel that nothing can befall me in life.&rdquo;">
+      <div class="pine far f1"><div class="trunk"></div><div class="boughs"></div></div>
+      <div class="pine far f2"><div class="trunk"></div><div class="boughs"></div></div>
+      <div class="pine far f3"><div class="trunk"></div><div class="boughs"></div></div>
+      <div class="pine far f4"><div class="trunk"></div><div class="boughs"></div></div>
+      <div class="pine mid m1"><div class="trunk"></div><div class="boughs"></div></div>
+      <div class="pine mid m2"><div class="trunk"></div><div class="boughs"></div></div>
+      <div class="pine mid m3"><div class="trunk"></div><div class="boughs"></div></div>
+      <div class="pine mid m4"><div class="trunk"></div><div class="boughs"></div></div>
+      <div class="ray r1"></div>
+      <div class="ray r2"></div>
+      <div class="ray r3"></div>
+      <div class="fog-band"></div>
+      <div class="pine near n1"><div class="trunk"></div><div class="boughs"></div></div>
+      <div class="pine near n2"><div class="trunk"></div><div class="boughs"></div></div>
+      <div class="moss-floor"></div>
+      <div class="pollen"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <!-- Scene 2: The Wall (Animal Farm, Orwell) -->
+    <div class="scene scene-wall" data-book="wall" data-author="George Orwell" data-year="1945" data-title="Animal Farm" data-subtitle="The Seven Commandments" data-quote="&ldquo;There was nothing there now except a single Commandment.&rdquo;">
+      <div class="wall-board">
+        <span class="nail n1"></span>
+        <span class="nail n2"></span>
+        <span class="nail n3"></span>
+        <span class="nail n4"></span>
+        <div class="drip d1"></div>
+        <div class="drip d2"></div>
+        <div class="drip d3"></div>
+        <div class="board-heading">Seven Commandments</div>
+        <div class="faded-rules">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="altered-maxim">
+          All Animals Are Equal
+          <em>But Some Are More Equal</em>
+        </div>
+      </div>
+      <div class="lantern-rig">
+        <div class="lantern-chain"></div>
+        <div class="lantern-body">
+          <div class="lantern-flame"></div>
+          <div class="lantern-beam"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 3: The Eyes (The Black Cat, Poe) -->
+    <div class="scene scene-eyes" data-book="eyes" data-author="Edgar Allan Poe" data-year="1843" data-title="The Black Cat" data-subtitle="Pluto&rsquo;s Gaze" data-quote="&ldquo;Pluto &mdash; this was the cat&rsquo;s name &mdash; was my favorite pet and playmate.&rdquo;">
+      <div class="eye-glow"></div>
+      <div class="eye eye-left"></div>
+      <div class="eye eye-right"></div>
+    </div>
+
+    <!-- Metadata overlay -->
+    <div class="scene-meta-overlay">
+      <div class="scene-meta is-active" data-book="pines" id="meta-0">
+        <div class="meta-title">Nature</div>
+        <div class="meta-subtitle">Cathedral of Pines &middot; Emerson</div>
+        <p class="meta-quote">&ldquo;In the woods, we return to reason and faith. There I feel that nothing can befall me in life.&rdquo;</p>
+      </div>
+      <div class="scene-meta" data-book="wall" id="meta-1">
+        <div class="meta-title">Animal Farm</div>
+        <div class="meta-subtitle">The Seven Commandments &middot; Orwell</div>
+        <p class="meta-quote">&ldquo;There was nothing there now except a single Commandment.&rdquo;</p>
+      </div>
+      <div class="scene-meta" data-book="eyes" id="meta-2">
+        <div class="meta-title">The Black Cat</div>
+        <div class="meta-subtitle">Pluto&rsquo;s Gaze &middot; Poe</div>
+        <p class="meta-quote">&ldquo;Pluto &mdash; this was the cat&rsquo;s name &mdash; was my favorite pet and playmate.&rdquo;</p>
+      </div>
+    </div>
+
+    <div class="scene-dots" id="scene-dots"></div>
+  </div>
+  <figcaption>Three scenes from three books on the shelf.</figcaption>
+</figure>
+    <div class="container toc">
+  <aside id="no-print" class="page-index">
+    <details class="page-index-mobile">
+      <summary title="Table of contents" aria-label="Table of contents">☰</summary>
+      <nav aria-label="Page contents">
+        <a href="#first-book">The first book</a>
+        <a href="#shelf">The shelf</a>
+        <a href="#interface">The interface</a>
+        <a href="#moving">Moving through a book</a>
+        <a href="#contents">The contents sheet</a>
+        <a href="#make-it-yours">Make it yours</a>
+        <a href="#keys">Keys, and gestures</a>
+        <a href="#marks">Marks that stay with their book</a>
+        <a href="#search">Search, and the dictionary</a>
+        <a href="#aloud">Read aloud</a>
+        <a href="#phone">On a phone</a>
+        <a href="#faults">When it goes wrong</a>
+      </nav>
+    </details>
+    <nav class="page-index-desktop" aria-label="Page contents">
+        <a href="#first-book">The first book</a>
+        <a href="#shelf">The shelf</a>
+        <a href="#interface">The interface</a>
+        <a href="#moving">Moving through a book</a>
+        <a href="#contents">The contents sheet</a>
+        <a href="#make-it-yours">Make it yours</a>
+        <a href="#keys">Keys, and gestures</a>
+        <a href="#marks">Marks that stay with their book</a>
+        <a href="#search">Search, and the dictionary</a>
+        <a href="#aloud">Read aloud</a>
+        <a href="#phone">On a phone</a>
+        <a href="#faults">When it goes wrong</a>
+    </nav>
+  </aside>
+
+<section>
+  <h2 id="first-book">The first book</h2>
+
+<figure class="media">
+  <div class="media-frame">
+    <video controls controlsList="nodownload" muted preload="none" poster="/assets/images/thoughts/epub-reader/walkthrough/opening-book-thumbnail.webp" loading="lazy" aria-label="A book being dragged onto the page and opening at its cover">
+      <source src="/assets/images/thoughts/epub-reader/walkthrough/opening-book.webm" type="video/webm">
+    </video>
+    <button class="media-play" aria-label="Play video" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+  <figcaption>Drag a book onto the page. It opens.</figcaption>
+</figure>
+
+  <h3>Opening a book</h3>
+
+  <p>Drop an EPUB anywhere on the page and it opens at its cover, or carries on where you left off if you have opened it here before. You can also drop a whole folder. The EPUBs inside it are added to your shelf. Twenty-four books come bundled, which is the fastest way to see what the reader does without finding a file first.</p>
+
+  <h3>What the reader accepts</h3>
+
+  <p>EPUB 2 and EPUB 3 both work. A duplicate is caught by content rather than by file name, so the same book downloaded twice does not become two books. A DRM'd file is refused by name rather than failing somewhere later, and a file that is not an EPUB at all fails at the first check with the check named.</p>
+
+  <h3>Offline</h3>
+
+  <p>Once a book has opened here, it stays. The file is kept in this browser's cache, and the next visit finds it on the shelf without a network. Open a book once and it reads with the network off. A book you have never opened says so in place of the text.</p>
+
+<p>There is no fixed expiry on a desktop browser. The cache is quota-bounded, and eviction only starts when storage hits 85 percent, trimming the least-recently-used books first. Safari is the exception. It may clear a site's storage after about seven days without a visit, so on an iPhone, treat the cache as temporary and export what matters.</p>
+
+  
+</section>
+
+<section>
+  <h2 id="shelf">The shelf</h2>
+
+<figure class="media">
+  <div class="media-frame">
+    <video controls controlsList="nodownload" muted preload="none" poster="/assets/images/thoughts/epub-reader/walkthrough/shelf-thumbnail.webp" loading="lazy" aria-label="The shelf with progress bars and the filter">
+      <source src="/assets/images/thoughts/epub-reader/walkthrough/shelf.webm" type="video/webm">
+    </video>
+    <button class="media-play" aria-label="Play video" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+  <figcaption>The shelf, filtered and ordered.</figcaption>
+</figure>
+
+  <p>The shelf lists what is here and how far into each book you are. Progress is measured in the book's characters rather than its chapters, which matters more than it sounds. A twenty-chapter novel would otherwise jump from 3 % to 60 % at the first chapter break, because chapter one of twenty is a fifth of the book. Counting characters gives you a number that moves the way reading feels.</p>
+
+  <p>The filter above the list searches titles and authors. It appears once you have more than six books, because below that the list fits on one screen and a filter would be a solution to a problem you do not have. Removing a book forgets its bytes, its position and its search index together. None of the three is left behind to be found later by something that expects the others.</p>
+
+  <p>Five orders to pick from, and the order you pick is remembered between visits. The search words are not.</p>
+
+  
+</section>
+
+<section>
+  <h2 id="interface">The interface</h2>
+
+<figure class="media">
+  <div class="media-frame">
+    <picture>
+      <source srcset="/assets/images/thoughts/epub-reader/walkthrough/interface.webp" type="image/webp">
+      <img src="/assets/images/thoughts/epub-reader/walkthrough/interface.webp" alt="The reader interface with top bar, bottom bar, and progress line" loading="lazy">
+    </picture>
+  </div>
+  <figcaption>The reader, open.</figcaption>
+</figure>
+
+  <p>In scroll mode, the progress line and the bottom bar stay visible. Scroll slightly up and the top bar appears. In page mode, both bars are always visible. In full screen, only the progress line remains.</p>
+
+  <h3>The top bar</h3>
+
+  <figure class="media">
+  <div class="media-frame">
+    <video controls controlsList="nodownload" muted preload="none" poster="/assets/images/thoughts/epub-reader/walkthrough/top-bar-thumbnail.webp" loading="lazy" aria-label="The top bar with title, chapter, and controls">
+      <source src="/assets/images/thoughts/epub-reader/walkthrough/top-bar.webm" type="video/webm">
+    </video>
+    <button class="media-play" aria-label="Play video" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+  <figcaption></figcaption>
+</figure>
+
+  <p>Title and author sit in the centre of the <strong>top bar</strong>, with the current chapter named below them. Press the chapter name and a position dialog opens, showing where you are in the book and letting you jump to a different part. On the left, a back arrow returns to the page, and a library icon opens the library rail. On the right, an expand icon toggles full screen, and three dots open the More menu. A thin progress line runs along the bottom edge of the bar, filling as you read.</p>
+
+  <h3>The bottom bar</h3>
+
+  <figure class="media">
+  <div class="media-frame">
+    <picture>
+      <source srcset="/assets/images/thoughts/epub-reader/walkthrough/bottom-bar.webp" type="image/webp">
+      <img src="/assets/images/thoughts/epub-reader/walkthrough/bottom-bar.webp" alt="The bottom bar with chapter arrows, contents, and read aloud buttons" loading="lazy">
+    </picture>
+  </div>
+  <figcaption></figcaption>
+</figure>
+
+  <p>Four controls live in the <strong>bottom bar</strong>. Previous and next chapter arrows sit at the ends. Between them, a contents button and a read aloud button. On a phone, these are the controls you use most; on a desk, the keyboard does the same work faster.</p>
+
+  <h3>The library rail</h3>
+
+  <figure class="media">
+  <div class="media-frame">
+    <video controls controlsList="nodownload" muted preload="none" poster="/assets/images/thoughts/epub-reader/walkthrough/library-rail-thumbnail.webp" loading="lazy" aria-label="The library rail sliding in from the left">
+      <source src="/assets/images/thoughts/epub-reader/walkthrough/library-rail.webm" type="video/webm">
+    </video>
+    <button class="media-play" aria-label="Play video" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+  <figcaption></figcaption>
+</figure>
+
+  <p>It slides in from the left when you press the library icon or <kbd>l</kbd>. The <strong>library rail</strong> lists every book on the shelf with its cover and progress, and a press on any of them switches to that book without going back to the page. A search field filters the list. Bundled books can be downloaded for offline use, and books you added can be removed. The book you are reading stays open behind the rail. Press the icon again, or <kbd>Esc</kbd>, and the rail closes.</p>
+
+  <h3>The More menu</h3>
+
+  <figure class="media">
+  <div class="media-frame">
+    <video controls controlsList="nodownload" muted preload="none" poster="/assets/images/thoughts/epub-reader/walkthrough/more-menu-thumbnail.webp" loading="lazy" aria-label="The More menu open with all options">
+      <source src="/assets/images/thoughts/epub-reader/walkthrough/more-menu.webm" type="video/webm">
+    </video>
+    <button class="media-play" aria-label="Play video" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+  <figcaption></figcaption>
+</figure>
+
+  <p>The <strong>More menu</strong> holds what you set once and rarely revisit. Reading style opens the theme and type sheet. Search opens the whole-book search. Notes opens the marks sheet. Keys shows the shortcut list. Voices opens the voice pack sheet. The bars stay clear for what you use every page.</p>
+
+  <h3>The loader</h3>
+
+  <figure class="media">
+  <div class="media-frame">
+    <video controls controlsList="nodownload" muted preload="none" poster="/assets/images/thoughts/epub-reader/walkthrough/loader-thumbnail.webp" loading="lazy" aria-label="The loader spinning while a chapter loads">
+      <source src="/assets/images/thoughts/epub-reader/walkthrough/loader.webm" type="video/webm">
+    </video>
+    <button class="media-play" aria-label="Play video" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+  <figcaption></figcaption>
+</figure>
+
+  <p>When a chapter is still inflating, a <strong>loader</strong> shows. A thin ring spinning in the centre of the page, until the text arrives. On a fast machine it flashes for a frame. On a slow one, or with a large chapter, it sits for a second or two.</p>
+
+  <h3>The voice bar</h3>
+
+  <figure class="media">
+  <div class="media-frame">
+    <video controls controlsList="nodownload" muted preload="none" poster="/assets/images/thoughts/epub-reader/walkthrough/voice-bar-thumbnail.webp" loading="lazy" aria-label="The voice bar during read aloud">
+      <source src="/assets/images/thoughts/epub-reader/walkthrough/voice-bar.webm" type="video/webm">
+    </video>
+    <button class="media-play" aria-label="Play video" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+  <figcaption></figcaption>
+</figure>
+
+  <p>When read aloud is running, a <strong>voice bar</strong> appears above the bottom bar. It names the voice, shows a loading spinner with a percentage while a local pack downloads, and gives a running estimate of how much of the chapter is left. A Voices button on the bar opens the voices sheet without stopping the reading.</p>
+
+  
+</section>
+
+<section>
+  <h2 id="moving">Moving through a book</h2>
+
+<figure class="media">
+  <div class="media-frame">
+    <video controls controlsList="nodownload" muted preload="none" poster="/assets/images/thoughts/epub-reader/walkthrough/moving-through-book-thumbnail.webp" loading="lazy" aria-label="Paged flow with a page turn and chapter carry-over">
+      <source src="/assets/images/thoughts/epub-reader/walkthrough/moving-through-book.webm" type="video/webm">
+    </video>
+    <button class="media-play" aria-label="Play video" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+  <figcaption>Paged flow, turning into the next chapter.</figcaption>
+</figure>
+
+  <h3>Two flows</h3>
+
+  <p>Scroll keeps the text continuous. Paged gives one screen to a page. The choice between them is a setting rather than a preference the page decides for you. Paged gives one screen to a page, turned with an arrow, a swipe, or a nudge of the wheel. A nudge at the foot of a chapter carries into the next one, because stopping dead at a chapter end is the sort of thing that makes a page feel broken.</p>
+
+  <p>On a phone the screen is the page in either flow, so the two arrows and a swipe move a screenful at a time. Reading style can set those arrows to change chapter instead, which is useful when the chapters are short and the screens are many.</p>
+
+  <h3>At the chapter boundary</h3>
+
+  <p>The two flows behave differently at a chapter end. In scroll mode, the text simply ends and the next chapter begins below it. One continuous document. In paged mode, a nudge of the wheel or a press of the arrow at the last page carries into the next chapter, because stopping dead at a chapter end is the sort of thing that makes a page feel broken. The page turn happens mid-gesture, so the motion does not stutter.</p>
+
+  <h3>Zen and full screen</h3>
+
+  <p>Two ways to clear the edges. Zen hides the reader's bars and leaves only the text on screen. Full screen also removes the browser's own bars. They stack. Zen on its own gives you the page without the controls. Full screen on top of that gives you the page without the browser either.</p>
+
+  
+</section>
+
+<section>
+  <h2 id="contents">The contents sheet</h2>
+
+<figure class="media">
+  <div class="media-frame">
+    <video controls controlsList="nodownload" muted preload="none" poster="/assets/images/thoughts/epub-reader/walkthrough/contents-sheet-thumbnail.webp" loading="lazy" aria-label="The contents sheet with nested chapters">
+      <source src="/assets/images/thoughts/epub-reader/walkthrough/contents-sheet.webm" type="video/webm">
+    </video>
+    <button class="media-play" aria-label="Play video" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+  <figcaption>The contents sheet, nested.</figcaption>
+</figure>
+
+  <p>Chapters are nested the way the book nested them, with the current one marked. Pressing an entry re-renders the chapter and leaves the list open, which sounds like a small thing until you have used a reader that closes it and makes you open it again for every chapter you were comparing.</p>
+
+  <p>A book that prints its own contents gets both tables. The book's, as it was set, and the reader's, built from the file. They disagree more often than you would hope, and seeing both is how you find out which one the file actually believes. If the chapters all open the same page, <a href="/ak/epub-reader/chapter-fix#fault">the chapter fix page explains why this happens</a> and cuts the file into one page per chapter, in the browser, with nothing uploaded.</p>
+
+  
+</section>
+
+<section>
+  <h2 id="make-it-yours">Make it yours</h2>
+
+<figure class="media">
+  <div class="media-frame">
+    <video controls controlsList="nodownload" muted preload="none" poster="/assets/images/thoughts/epub-reader/walkthrough/make-it-yours-thumbnail.webp" loading="lazy" aria-label="The reading style sheet with theme and type controls">
+      <source src="/assets/images/thoughts/epub-reader/walkthrough/make-it-yours.webm" type="video/webm">
+    </video>
+    <button class="media-play" aria-label="Play video" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+  <figcaption>Themes, type, and spacing.</figcaption>
+</figure>
+
+  <p>Six themes, from a white page to a night one, and a choice of serif or sans. Size runs from 14 to 28, and line height, text width and margins each have a slider with the number beside it, so you can see what you set rather than guess at it. Scroll over a row to step its value. The sheet is one key away, <kbd>s</kbd>, or open it from More.</p>
+
+  <p>Alignment leaves the prose as the book set it, or forces it left or justified. A book that insists on its own fonts and colours can keep them. <em>Keep the publisher's styles</em> is on unless you turn it off, and then yours win. That switch is the whole argument between reading a book as it was set and reading it as you like, and it is a switch rather than a decision the page makes for you.</p>
+
+  
+</section>
+
+<section>
+  <h2 id="keys">Keys, and gestures</h2>
+
+  <h3>On a desk</h3>
+
+  <p>The keyboard does most of it here.</p>
+
+  <dl class="doc-keys">
+    <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next page, and chapter at the end</dd>
+    <dt><kbd>PageUp</kbd> <kbd>PageDown</kbd></dt><dd>Page, when paged flow is on</dd>
+    <dt><kbd>t</kbd></dt><dd>Contents</dd>
+    <dt><kbd>/</kbd></dt><dd>Search</dd>
+    <dt><kbd>l</kbd></dt><dd>Library</dd>
+    <dt><kbd>s</kbd></dt><dd>Reading style</dd>
+    <dt><kbd>f</kbd></dt><dd>Zen mode. The text and nothing else</dd>
+    <dt><kbd>i</kbd></dt><dd>Full screen</dd>
+    <dt><kbd>n</kbd></dt><dd>Notes and highlights</dd>
+    <dt><kbd>p</kbd></dt><dd>Read aloud, and stop reading aloud</dd>
+    <dt><kbd>Esc</kbd></dt><dd>Close a panel, leave zen, or close the reader</dd>
+    <dt><kbd>?</kbd></dt><dd>This list, inside the reader</dd>
+    <dt>Select text</dt><dd>Highlight it, add a note, look a word up in the dictionary, then press the mark to edit</dd>
+    <dt>Swipe</dt><dd>A page on a phone, a chapter on a desk</dd>
+  </dl>
+
+  <p>Press <kbd>?</kbd> inside the reader and the same list appears as an overlay, so you never have to leave the book to remember a key. Press <kbd>?</kbd> again, or <kbd>Esc</kbd>, and it closes.</p>
+
+  <h3>With a finger</h3>
+
+  <p>The same list shrinks and changes shape on a touchscreen. Here is what differs.</p>
+
+  <div class="tbl">
+    <table>
+      <caption>What a phone changes about each action</caption>
+      <thead>
+        <tr><th scope="col">Action</th><th scope="col">On a desk</th><th scope="col">On a phone</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Turn a page</th><td>Arrow keys, or a wheel nudge</td><td>Swipe, or the on-screen arrows</td></tr>
+        <tr><th scope="row">Change chapter</th><td>Arrow at the end of a chapter</td><td>Swipe again, or set the arrows to chapter in Reading style</td></tr>
+        <tr><th scope="row">Bring the bars back</th><td>They never left</td><td>Tap the middle of the screen in full screen</td></tr>
+        <tr><th scope="row">Select a word</th><td>Double-click</td><td>Long press. The operating system handles the handles</td></tr>
+        <tr><th scope="row">Full screen</th><td><kbd>i</kbd>, and the browser obliges</td><td>Zen mode only on iPhone. The browser bars stay until the app is installed</td></tr>
+        <tr><th scope="row">Read aloud</th><td>Any of the forty-one local voices</td><td>The device voice is the sensible choice. Nothing to download</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>A long press on a word belongs to the operating system rather than to the page. It selects, offers to copy, or does nothing, depending on the platform, and a page cannot take that away. There is no hover to lean on, so anything that only appeared on hover appears on a press instead.</p>
+</section>
+
+<section>
+  <h2 id="marks">Marks that stay with their book</h2>
+
+<figure class="media">
+  <div class="media-frame">
+    <video controls controlsList="nodownload" muted preload="none" poster="/assets/images/thoughts/epub-reader/walkthrough/marks-stay-book-thumbnail.webp" loading="lazy" aria-label="Selecting text, highlighting, and the notes sheet">
+      <source src="/assets/images/thoughts/epub-reader/walkthrough/marks-stay-book.webm" type="video/webm">
+    </video>
+    <button class="media-play" aria-label="Play video" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+  <figcaption>Select, mark, and find it later.</figcaption>
+</figure>
+
+  <h3>The selection menu</h3>
+
+  <p>Select a sentence and a small menu appears beside it. Highlight, Note, Read from here, Copy, Dictionary, and a Google icon sit in a row. Highlight and Note are the two marks. Read from here starts read aloud from the selected sentence. Copy takes the text with the book title and author attached. Dictionary looks the word up. The Google icon sends the selection to a search engine, which is the one place this page will send your text somewhere else, and only when you press it.</p>
+
+  <p>The menu sits 8 pixels below the selection on a desk, and 30 pixels below on a phone, where it has to clear the operating system's own selection handles. On a phone, a long press belongs to the OS rather than the page. It selects, offers to copy, or does nothing, depending on the platform.</p>
+
+  <h3>Colours, and what gets selected</h3>
+
+  <p>There are two colours and no picker, because a third colour is a decision you make once and then never use again. A double press on a single word takes the word rather than the paragraph. A double press near a paragraph, in the margin or the space between lines, highlights the whole paragraph.</p>
+
+  <h3>When a mark already exists</h3>
+
+  <p>Press an existing mark and the menu changes. Edit opens the note, See note shows it without editing, Delete removes the mark, and Re-anchor appears when the mark has lost its place in the text. Re-anchor lets you select the passage the mark should point to, and the mark moves there, keeping its note and colour.</p>
+
+  <h3>The notes sheet</h3>
+
+  <p>Marks belong to the book they were made in and never appear in another. The notes sheet has its own search box and a filter for highlights versus notes, so a book with forty marks is still navigable. It exports the lot as Markdown to read or JSON to keep, with the chapter and the book title attached to each one. A JSON export goes back in through the same sheet. Drop it on the import panel, or choose it, and each record lands in the book it belongs to. Multiple exports can be imported in sequence. Records for a book that is not on the shelf yet are held and applied when that book becomes available.</p>
+
+  <p>That import never overwrites. A record that differs from the copy already here is reported and the local one stays. It is the only way an edit made on another machine can be reported rather than silently discarded. <a href="/ak/epub-reader/engine#highlight">The engine page explains how a highlight finds its place again</a>, down to the quote anchor and the scoring that resolves it.</p>
+
+  <h3>When a mark loses its place</h3>
+
+  <p>A mark that no longer matches the edition stays in the list, keeps its note and says it was not found rather than disappearing. Deleting it is your call.</p>
+
+  
+</section>
+
+<section>
+  <h2 id="search">Search, and the dictionary</h2>
+
+<figure class="media">
+  <div class="media-frame">
+    <video controls controlsList="nodownload" muted preload="none" poster="/assets/images/thoughts/epub-reader/walkthrough/search-dictionary-thumbnail.webp" loading="lazy" aria-label="Search results and the dictionary panel">
+      <source src="/assets/images/thoughts/epub-reader/walkthrough/search-dictionary.webm" type="video/webm">
+    </video>
+    <button class="media-play" aria-label="Play video" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+  <figcaption>Search the book, or look up a word.</figcaption>
+</figure>
+
+  <p><kbd>/</kbd> searches the whole book at once, not the chapter you are in. Results are grouped by chapter with the sentence each match landed in, ten more at a press, up to a hundred per chapter. Matches are highlighted in the text. Clearing the search removes the highlights, and so does reloading the book or changing chapter. Enough to tell whether the passage is the one you meant, which is the question you were actually asking.</p>
+
+  <p>Select any word for the dictionary. It is Open English WordNet, 2026 Plus, 6.5 MB, English only. The first press asks whether to download it, naming the size, and after that it works with the network off. You get the definition, the synonyms where there are any, and an honest attempt at the word you actually selected. WordNet stores <em>run</em> rather than <em>ran</em>, and often the singular rather than the plural.</p>
+
+  <p>Two selected words work the same way, and only if the pair is registered. When nothing is found, the last resort is a search engine, which is the one place this page will send your text somewhere else. And it does it only when you press it.</p>
+
+  
+</section>
+
+<section>
+  <h2 id="aloud">Read aloud</h2>
+
+<figure class="media">
+  <div class="media-frame">
+    <video controls controlsList="nodownload" muted preload="none" poster="/assets/images/thoughts/epub-reader/walkthrough/read-aloud-thumbnail.webp" loading="lazy" aria-label="Read aloud with the paragraph marked in the margin">
+      <source src="/assets/images/thoughts/epub-reader/walkthrough/read-aloud.webm" type="video/webm">
+    </video>
+    <button class="media-play" aria-label="Play video" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+  <figcaption>Read aloud, following along.</figcaption>
+</figure>
+
+  <h3>Two paths, one control</h3>
+
+  <p>The device's own voice is already installed, differs on every machine and starts at once. The forty-one local voices are a download each and sound the same everywhere afterwards. <kbd>p</kbd> starts and stops. The voices sheet is where you change your mind, and <a href="/ak/epub-reader/voices#sound">the voices page lets you hear all forty-one on the same passage</a> before you download anything. The clip below is silent. <a href="/ak/epub-reader/voices">Hear the voices on their page</a>, or try them on a book of your own.</p>
+
+  <h3>As it speaks</h3>
+
+  <p>The paragraph being read is marked in the margin and the page scrolls to keep up without taking the scroll away from you. Stop and start again and it resumes where it stopped. A running estimate says how much of the chapter is left, which is more useful than a percentage of the book when the chapter is the thing you are finishing.</p>
+
+  <p>Read aloud is English on both paths, and it says so when the book is marked as another language rather than reading it badly and letting you wonder. Some packs take a few seconds to build a cushion of speech before the first word. <a href="/ak/epub-reader/voices#packs">The voices page has the weight and speed numbers for each pack</a>.</p>
+
+  <h3>The voices sheet</h3>
+
+  <p>Each pack shows its size, its download state, and a sample button. The voices sheet manages all of them. Downloading fetches the model files into the browser's cache, with a progress percentage on the voice bar. A downloaded pack can be deleted from the same sheet, which frees the cache space. Switching voices mid-read takes effect at once, so you can audition them quickly. If a pack is deleted while it is speaking, the reading stops and the device voice takes over if one is available.</p>
+
+  
+</section>
+
+<section>
+  <h2 id="phone">On a phone</h2>
+
+<figure class="media">
+  <div class="media-frame tall">
+    <video controls controlsList="nodownload" muted preload="none" poster="/assets/images/thoughts/epub-reader/walkthrough/phone-thumbnail.webp" loading="lazy" aria-label="The reader on a phone with bars and gestures">
+      <source src="/assets/images/thoughts/epub-reader/walkthrough/phone.webm" type="video/webm">
+    </video>
+    <button class="media-play" aria-label="Play video" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+  <figcaption>The reader on a phone.</figcaption>
+</figure>
+
+  <h3>What installs</h3>
+
+  <p>The page works in a phone browser without installation. The menu can install it, and this icon appears on your home screen or desktop. You also get a share target and a window with no address bar. An EPUB shared from another app lands on the shelf. Reading, themes and notes are the same. Two things are not.</p>
+
+  <div class="install-icon-display">
+    <svg class="install-icon" viewBox="0 0 512 512" width="160" height="160" role="img" aria-label="The reader's app icon: a blue circle with the letters ak and a book outline">
+      <circle cx="256" cy="256" r="256" fill="#1e90ff"/>
+      <text transform="matrix(0.473 0 0 0.473 180.886 261.442)" x="0" y="0" font-family="'STIX Two Text', sans-serif" font-size="300" font-weight="500" fill="#ffffff">ak</text>
+      <g fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M383.443 342.627 C307.229 345.91 230.957 346.028 154.627 342.979"/>
+        <path d="M168.697 346.321 C166.235 345.969 158.144 342.979 153.747 344.386 C149.351 345.793 146.009 351.069 142.667 354.763 C139.501 358.28 136.512 361.798 134.401 365.843 C132.466 370.064 130.883 374.989 130.883 379.561 C130.883 384.134 132.642 388.883 134.401 393.28 C135.984 397.677 137.567 403.305 141.084 406.295 C144.426 409.285 150.23 409.636 154.979 411.043 C159.551 412.45 166.586 414.385 168.873 414.913"/>
+        <path d="M157.089 417.375 C231.192 410.574 305.353 409.226 379.573 413.33 C374.766 307.569 374.59 201.867 379.046 96.224 C305.412 93.879 231.719 94.113 157.968 96.927"/>
+        <path d="M167.818 100.269 C165.355 100.445 157.441 99.214 153.22 100.797 C148.823 102.555 145.305 106.777 141.788 110.118 C138.27 113.636 134.225 116.977 132.29 121.374 C130.18 125.771 130.18 133.862 129.828 136.324"/>
+        <path d="M131.763 123.485 C128.597 210.837 127.776 298.248 129.301 385.717"/>
+      </g>
+    </svg>
+    <span class="install-icon-caption">The icon that appears when you install</span>
+  </div>
+
+  <p>Installation also works on a desktop. Windows offers it from the browser menu, and the reader opens in its own window without the browser chrome around it.</p>
+
+  <p>Android can receive an EPUB from the share sheet of another app, which is the closest thing to opening a file directly. iPhone has no share target, so files are picked manually. <a href="/ak/epub-reader/engine#platform">The engine page covers what Android and iOS each decide for the reader</a>, from gesture thresholds to storage eviction.</p>
+
+  <h3>Sound</h3>
+
+  <p>Sound is the first difference. The device's own voice is the sensible choice on a phone. Nothing to download, and it was tuned for that hardware. Every speed quoted for the local packs was measured on a desktop, never on a phone, so a local pack there is an experiment. Tiny-voca at 7.6 MB rather than Kokoro at 104 MB.</p>
+
+  <h3>Storage</h3>
+
+  <p>Storage is the second. Positions, notes and downloaded voices live in this browser's storage, and Safari may decide a site has been abandoned after about a week and clear it. Export what matters. Treat the browser as a desk rather than an archive.</p>
+
+  
+</section>
+
+<section>
+  <h2 id="faults">When it goes wrong</h2>
+
+  <p>Five of the faults that look like the reader's and are not.</p>
+
+  <p><strong>Read aloud is silent, or sounds like a machine.</strong> Check the book's language first. Read aloud is English only. Then check the voice. The device's own differs per machine, and a local pack that has not finished downloading will not speak yet.</p>
+
+  <p><strong>Read aloud takes ages to start.</strong> Kokoro at half of realtime and Cori at 1.2× have to build a cushion of about twelve seconds of speech before the first word. Pico, nano, Alba and tiny-voca begin at once.</p>
+
+  <p><strong>Where did my notes go?</strong> Into this browser's storage, which clearing site data clears, and which Safari may clear after about a week. Export them, and read the marks in the other browser as a fresh copy rather than a loss.</p>
+
+  <p><strong>A book answers 504.</strong> That is the service worker saying the book was never downloaded here, usually because the page is open from a cache while the network is gone. Fetch it once and it stays.</p>
+
+  <p><strong>A mark says it is not in this edition.</strong> The quote it was anchored to has changed or gone. The mark is kept rather than deleted so you can decide, and the note beside it is still yours.</p>
+
+  <p class="doc-note">For everything else, the landing page's <a href="https://alexanderkyriakou.eu/ak/epub-reader#issues-heading">Facing issues?</a> list has you covered.</p>
+</section>
+
+      <footer class="postfooter">
+<span class="postfooter-mark">ak</span>
+      <div class="postfooter-top">
+        <div class="postfooter-topics">
+          <span class="postfooter-topics-label">Follow the 🐰 <span>›</span></span>
+          <nav class="postfooter-tags">
+            <a href="https://alexanderkyriakou.eu/thoughts/tools">tools</a>
+            <a href="https://alexanderkyriakou.eu/thoughts/books">books</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="postfooter-bottom">
+        <div class="postfooter-info">
+          <p>Author is I, <a href="https://alexanderkyriakou.eu/">Alexander Kyriakou</a></p>
+          <p class="postfooter-assistants">
+            <span class="postfooter-proofreader">Assistant<button type="button" class="postfooter-info-trigger" aria-label="About the assistant" aria-describedby="assistant-tooltip">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="8" cy="8" r="6.5" /> <path d="M8 7.5v4" /> <circle cx="8" cy="5" r="0.55" fill="currentColor" stroke="none" /> </svg>
+              </button><span class="postfooter-tooltip" id="assistant-tooltip" role="tooltip">The page, the reader engine and the copy were built together from a written brief, then checked against the requirements and the bundled books.</span></span>, DeepSeek V4.1 Flash
+          </p>
+
+          <p class="postfooter-dates">
+            <span>
+              <span>Published</span>
+              <time datetime="2026-12-23">Dec 23, 2026</time>
+            </span>
+          </p>
+        </div>
+        <div class="postfooter-share">
+          <button type="button" title="Copy page URL">
+            <span class="postfooter-share-label">Share me</span>
+            <span class="link-copied">Link copied <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible" class="sketch-icon sketch-icon-heart" data-sketch="" aria-hidden="true"><path d="M5.9 12.16C5.7 11.96 4.99 11.46 4.69 11C4.39 10.54 4.17 9.94 4.1 9.39C4.04 8.83 4.08 8.17 4.29 7.66C4.49 7.15 4.93 6.69 5.33 6.3C5.73 5.92 6.19 5.57 6.69 5.35C7.19 5.12 7.79 4.92 8.33 4.93C8.87 4.95 9.44 5.21 9.93 5.46C10.42 5.72 10.95 6.03 11.28 6.45C11.61 6.87 11.79 7.46 11.91 7.98C12.04 8.51 12.03 9.34 12.05 9.61" stroke-width="1.68"/><path d="M11.7 9.5C11.75 9.22 11.78 8.34 11.98 7.83C12.17 7.33 12.5 6.85 12.86 6.46C13.22 6.06 13.66 5.69 14.13 5.47C14.61 5.25 15.18 5.13 15.71 5.13C16.23 5.12 16.79 5.25 17.27 5.45C17.75 5.65 18.2 5.98 18.59 6.34C18.98 6.71 19.43 7.14 19.61 7.63C19.79 8.12 19.71 8.73 19.68 9.28C19.65 9.83 19.65 10.44 19.42 10.93C19.19 11.41 18.49 11.98 18.3 12.19" stroke-width="1.536"/><path d="M5.25 11.68Q8.32 15.78 11.98 19.36Q15.21 15.38 18.68 11.6" stroke-width="1.424"/></svg></span>
+          </button>
+        </div>
+      </div>
+      </footer>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="footer">
+      <div class="f-container">
+          <div class="f-groups">
+                  <div class="wcities">
+                    <p>Walkable cities prioritize people's communities and quality of life over cars. Let's embrace them.</p>
+                  </div>
+                  <div class="f-group-2">
+                      <ul class="f-socials">
+                        <li><a href="https://www.linkedin.com/in/alexanderkyriakou/" title="Alexander Kyriakou on Linkedin" target="_blank" rel="me noopener noreferrer"><svg width="80px" height="80px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path d="M12 9.55C12.917 8.613 14.111 8 15.5 8a5.5 5.5 0 0 1 5.5 5.5V21h-2v-7.5a3.5 3.5 0 0 0-7 0V21h-2V8.5h2v1.05zM5 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm-1 2h2V21H4V8.5z"/> </g> </svg></a></li>
+                        <li><a href="https://www.facebook.com/kyriakoualexander/" title="Alexander Kyriakou on Facebook" target="_blank" rel="me noopener noreferrer"><svg width="80px" height="80px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path fill-rule="nonzero" d="M13 9h4.5l-.5 2h-4v9h-2v-9H7V9h4V7.128c0-1.783.186-2.43.534-3.082a3.635 3.635 0 0 1 1.512-1.512C13.698 2.186 14.345 2 16.128 2c.522 0 .98.05 1.372.15V4h-1.372c-1.324 0-1.727.078-2.138.298-.304.162-.53.388-.692.692-.22.411-.298.814-.298 2.138V9z"/> </g> </svg></a></li>
+                        <li><a href="https://alexanderkyriakou.eu/contact" title="Contact Alexander Kyriakou"><svg width="80px" height="80px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path d="M5.455 15L1 18.5V3a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v12H5.455zm-.692-2H16V4H3v10.385L4.763 13zM8 17h10.237L20 18.385V8h1a1 1 0 0 1 1 1v13.5L17.545 19H9a1 1 0 0 1-1-1v-1z"/> </g> </svg></a></li>
+                      </ul>
+                  </div>
+          </div>
+      </div>
+      <div class="footer-scene">
+        <picture>
+          <source media="(width < 768px)" srcset="/assets/images/footer_bg-mobile.png" />
+          <source media="(width >= 768px)" srcset="/assets/images/footer_bg.webp" />
+          <img draggable="false" class="footer-bg" src="/assets/images/footer_bg.webp" loading="lazy" width="1348" height="266" alt="Illustration of a city outline, transparent">
+        </picture>
+        <img draggable="false" class="footer-bg-three" src="/assets/images/calvin-hobbes-transparent.webp" width="366" height="206" loading="lazy" alt="Calvin and Hobbes dancing together, transparent">
+
+        <a class="footer-bg-four" href="#top">
+        <img src="/assets/images/calvin-baloon.webp" width="68" height="119" alt="Going up?" draggable="false" loading="lazy"><span class="bubble"><span class="bubble-text">Going up? Tickle me</span></span></a>
+      </div>
+
+        <img draggable="false" class="footer-bg-one" src="/assets/images/mf-bicycle.webp" width="500" height="500" loading="lazy" alt="Woman and a man riding a bicycle, animated, transparent">
+        <img draggable="false" class="footer-bg-two" src="/assets/images/city-cyclist.gif" width="300" height="330" loading="lazy" alt="Cyclist riding a city bike with book attached, animated, transparent">
+      </div>
+
+      <div class="copyright">
+         Handcrafted by Alexander Kyriakou <span class="copyright-symbol">©</span> <span id="copy-year"></span><br/><a href="https://github.com/alexanderkyriakou/alexanderkyriakou.eu" title="Snoop around on GitHub" target="_blank" rel="noopener">Source code on GitHub</a> · <a href="https://alexanderkyriakou.eu/licensing" title="Licensing and copyright for alexanderkyriakou.eu" target="_blank">Licensing</a>
+      </div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="https://alexanderkyriakou.eu/assets/js/balloon-pop.js"></script>
+<script>
+/* The phone breadcrumb menu closes when a tap lands outside it. The details element toggles on its own summary; this only handles the dismissal. */
+(() => {
+  const menu = document.querySelector(".crumbs-menu");
+  if (!menu) return;
+  document.addEventListener("pointerdown", (event) => {
+    if (menu.open && !menu.contains(event.target)) {
+      menu.open = false;
+    }
+  });
+})();
+</script>
+<script>
+(() => {
+  const stage = document.getElementById("scene-stage");
+  if (!stage) return;
+
+  const scenes = stage.querySelectorAll(".scene");
+  const metas = stage.querySelectorAll(".scene-meta");
+  const dotsEl = document.getElementById("scene-dots");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let current = 0;
+  let timer = null;
+
+  /* Build progress dots */
+  scenes.forEach((_, i) => {
+    const dot = document.createElement("div");
+    dot.className = "scene-dot" + (i === 0 ? " is-active" : "");
+    dotsEl.appendChild(dot);
+  });
+  const dots = dotsEl.querySelectorAll(".scene-dot");
+
+  function showScene(index) {
+    scenes[current].classList.remove("is-active");
+    metas[current].classList.remove("is-active");
+    dots[current].classList.remove("is-active");
+
+    current = index;
+
+    scenes[current].classList.add("is-active");
+    metas[current].classList.add("is-active");
+    dots[current].classList.add("is-active");
+  }
+
+  function next() {
+    showScene((current + 1) % scenes.length);
+  }
+
+  function start() {
+    if (timer) return;
+    timer = setInterval(next, 8000);
+  }
+
+  function stop() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  /* Pause when the tab is hidden */
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  /* Pause when the scene scrolls out of view */
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) start();
+        else stop();
+      });
+    }, { threshold: 0.1 });
+    observer.observe(stage);
+  } else {
+    start();
+  }
+})();
+</script>
+
+<script>
+(() => {
+  document.querySelectorAll('.media-frame').forEach((frame) => {
+    const video = frame.querySelector('video');
+    const button = frame.querySelector('.media-play');
+    if (!video || !button) return;
+
+    button.addEventListener('click', () => {
+      video.play();
+      frame.classList.add('is-playing');
+    });
+
+    video.addEventListener('play', () => frame.classList.add('is-playing'));
+    video.addEventListener('pause', () => frame.classList.remove('is-playing'));
+    video.addEventListener('ended', () => frame.classList.remove('is-playing'));
+
+    video.addEventListener('contextmenu', (event) => {
+      event.preventDefault();
+    });
+  });
+})();
+</script>
+</body>
+</html>

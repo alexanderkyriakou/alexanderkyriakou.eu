@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convert MOBI to EPUB in the Browser, Nothing Uploaded</title>
+  <meta name="description" content="Convert MOBI to EPUB in the tab, one or many at once. Text decompressed, images extracted, typography kept. Open in the reader or download. Nothing uploaded.">
+  <meta name="author" content="Alexander Kyriakou">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://alexanderkyriakou.eu/ak/epub-reader/mobi-to-epub">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/thoughts.css">
+  <link rel="preload" href="/assets/fonts/stix-two-text-v12-greek_latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/stix-two-text-v12-greek_latin-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/stix-two-text-semi-bold-600.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="me" href="https://www.linkedin.com/in/alexanderkyriakou">
+  <link rel="me" href="https://www.facebook.com/kyriakoualexander/">
+  <link rel="me" href="https://bsky.app/profile/alexanderkyriakou.eu">
+  <link rel="me" href="https://x.com/alkyriakou">
+
+  <link rel="icon" href="https://alexanderkyriakou.eu/assets/images/favicon/favicon.svg">
+  <link rel="icon" href="https://alexanderkyriakou.eu/favicon.ico">
+  <link rel="apple-touch-icon" sizes="512x512" href="https://alexanderkyriakou.eu/assets/images/favicon/apple-touch-icon.png">
+
+  <meta property="og:title" content="Convert MOBI to EPUB in the Browser, Nothing Uploaded"/>
+  <meta property="og:description" content="Convert MOBI to EPUB in the tab, one or many at once. Text decompressed, images extracted, typography kept. Open in the reader or download. Nothing uploaded."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Alexander Kyriakou"/>
+  <meta property="og:url" content="https://alexanderkyriakou.eu/ak/epub-reader/mobi-to-epub"/>
+  <meta property="og:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/epub-reader/mobi-to-epub/og/book-pages-sky-2024-mobi-to-epub.jpg"/>
+  <meta property="og:image:alt" content="An open book with Greek text against a blue sky — Convert MOBI to EPUB (EPUB Reader)"/>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Convert MOBI to EPUB in the Browser, Nothing Uploaded"/>
+  <meta name="twitter:description" content="Convert MOBI to EPUB in the tab, one or many at once. Text decompressed, images extracted, typography kept. Open in the reader or download. Nothing uploaded."/>
+  <meta name="twitter:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/epub-reader/mobi-to-epub/og/book-pages-sky-2024-mobi-to-epub.jpg"/>
+  <meta name="twitter:image:alt" content="An open book with Greek text against a blue sky — Convert MOBI to EPUB (EPUB Reader)"/>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://alexanderkyriakou.eu/ak/epub-reader/mobi-to-epub#webpage",
+      "url": "https://alexanderkyriakou.eu/ak/epub-reader/mobi-to-epub",
+      "name": "Convert MOBI to EPUB in the Browser, Nothing Uploaded",
+      "description": "Convert MOBI to EPUB in the tab, one or many at once. Text decompressed, images extracted, typography kept. Open in the reader or download. Nothing uploaded.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "isPartOf": {
+        "@type": "WebPage",
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader#webpage",
+        "url": "https://alexanderkyriakou.eu/ak/epub-reader",
+        "name": "EPUB reader"
+      },
+      "mainEntity": {
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader/mobi-to-epub#application"
+      },
+      "author": {
+        "@id": "https://alexanderkyriakou.eu/#person"
+      },
+      "breadcrumb": {
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader/mobi-to-epub#breadcrumb"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://alexanderkyriakou.eu/ak/epub-reader/mobi-to-epub#application",
+      "url": "https://alexanderkyriakou.eu/ak/epub-reader/mobi-to-epub",
+      "name": "MOBI to EPUB",
+      "alternateName": "MOBI converter",
+      "description": "Converts MOBI ebooks to EPUB in the browser, one file or a batch of them, one after another. The PalmDB container is parsed, the PalmDOC-compressed text is decompressed, the images are extracted, and a valid EPUB 3 package is written and handed over as a download or straight into the reader. Nothing is uploaded.",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "EPUB conversion",
+      "operatingSystem": "Any browser",
+      "browserRequirements": "Requires DecompressionStream and CompressionStream, which are in every current browser.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "featureList": [
+        "Parses the PalmDB container and the MOBI header",
+        "Decompresses PalmDOC LZ77 text records in the tab",
+        "Extracts embedded JPEG, PNG and GIF images",
+        "Reads EXTH metadata: title, author, language, publisher, ISBN",
+        "Rewrites proprietary recindex image references to standard src paths",
+        "Splits the text into chapters at pagebreak markers",
+        "Keeps the book's own font sizes, margins, alignment and image dimensions",
+        "Repairs characters spliced mid-sequence and raw numeric entities",
+        "Rebuilds a broken table of contents from the book's own headings",
+        "Converts several dropped files one after another",
+        "Writes a valid EPUB 3 package with nav and NCX",
+        "Hands the finished EPUB to the reader in a new tab, with no import step",
+        "Refuses DRM-protected and HUFF/CDIC-compressed files by name"
+      ],
+      "keywords": [
+        "MOBI to EPUB",
+        "convert MOBI to EPUB",
+        "MOBI converter",
+        "Kindle to EPUB",
+        "PalmDOC decompression",
+        "local-first reading",
+        "nothing uploaded"
+      ],
+      "inLanguage": "en",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "isPartOf": {
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader/mobi-to-epub#webpage"
+      },
+      "author": {
+        "@id": "https://alexanderkyriakou.eu/#person"
+      },
+      "publisher": {
+        "@id": "https://alexanderkyriakou.eu/#person"
+      },
+      "copyrightHolder": {
+        "@id": "https://alexanderkyriakou.eu/#person"
+      },
+      "copyrightYear": 2026,
+      "mainEntityOfPage": {
+        "@id": "https://alexanderkyriakou.eu/ak/epub-reader/mobi-to-epub#webpage"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://alexanderkyriakou.eu/ak/epub-reader/mobi-to-epub#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ak",
+          "item": "https://alexanderkyriakou.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "EPUB reader",
+          "item": "https://alexanderkyriakou.eu/ak/epub-reader"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MOBI to EPUB",
+          "item": "https://alexanderkyriakou.eu/ak/epub-reader/mobi-to-epub"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://alexanderkyriakou.eu/#person",
+      "name": "Alexander Kyriakou",
+      "url": "https://alexanderkyriakou.eu/"
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .doc-crumbs {
+      margin: 46px auto 18px;
+      font-size: 0.92rem;
+      color: #6b655a;
+    }
+
+    .crumbs-trail a {
+      color: #6b655a;
+      text-decoration: none;
+    }
+
+    .crumbs-trail span[aria-hidden="true"] {
+      padding: 0 7px;
+      color: #b3ab9c;
+    }
+
+    .crumbs-trail a:first-of-type {
+      font-weight: 600;
+      color: #1f1c18;
+    }
+
+    .crumbs-phone {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .crumbs-trail {
+        display: none;
+      }
+
+      .crumbs-phone {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px 8px;
+      }
+
+      .crumbs-phone > a {
+        color: #1f1c18;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .crumbs-menu summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        list-style: none;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #1f1c18;
+        background: #faf8f3;
+        border: 1px solid #e7e2d6;
+        border-radius: 15px;
+      }
+
+      .crumbs-menu summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .crumbs-caret {
+        width: 10px;
+        height: 7px;
+        fill: none;
+        stroke: #6b655a;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: rotate 0.25s ease;
+      }
+
+      .crumbs-menu[open] .crumbs-caret {
+        rotate: 180deg;
+      }
+
+      .crumbs-panel {
+        position: absolute;
+        top: calc(100% + 9px);
+        left: 0;
+        right: 0;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        box-sizing: border-box;
+        padding: 7px;
+        background: #fff;
+        border: 1px solid #e7e2d6;
+        border-radius: 15px;
+        box-shadow: 0 8px 22px rgba(31, 28, 24, 0.09);
+      }
+
+      .crumbs-panel {
+        right: auto;
+        min-width: max-content;
+      }
+
+      .crumbs-panel a {
+        padding: 9px 11px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        color: #1f1c18;
+        text-decoration: none;
+      }
+
+      .crumbs-menu::details-content {
+        opacity: 0;
+        translate: 0 -6px;
+        transition: opacity 0.2s ease, translate 0.2s ease, content-visibility 0.2s allow-discrete;
+      }
+
+      .crumbs-menu[open]::details-content {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .crumbs-menu::details-content {
+          transition: none;
+        }
+
+        .crumbs-caret {
+          transition: none;
+        }
+      }
+    }
+
+    .doc-note {
+      color: #6b655a;
+      font-size: 0.94rem;
+    }
+
+    /* ---------------------------------------------------------------- the drop zone */
+
+    .fix-drop {
+      max-width: min(1300px, calc(100% - 30px));
+      margin: 0 auto 34px;
+    }
+
+    .drop {
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      padding: 54px 24px 48px;
+      border: 2px dashed #b9ad93;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fffdf7, #f6f1e6);
+      box-shadow: inset 0 1px 0 #fff, 0 18px 40px -30px rgba(31, 28, 24, 0.45);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, padding 0.25s ease, min-height 0.25s ease;
+    }
+
+    .drop > * {
+      pointer-events: none;
+    }
+
+    @media (min-width: 901px) {
+      .drop {
+        box-sizing: border-box;
+        min-height: 444px;
+        align-content: center;
+      }
+    }
+
+    .drop:hover,
+    .drop.is-over,
+    .drop:focus-within {
+      border-color: #36c;
+      background: linear-gradient(180deg, #fbfdff, #eef3ff);
+      box-shadow: inset 0 1px 0 #fff, 0 18px 40px -26px rgba(51, 102, 204, 0.5);
+    }
+
+    .drop-icon {
+      width: 40px;
+      height: 40px;
+      color: #8a8272;
+    }
+
+    .drop:hover .drop-icon,
+    .drop.is-over .drop-icon,
+    .drop:focus-within .drop-icon {
+      color: #36c;
+    }
+
+    .drop-title {
+      font-size: 1.6rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .drop-note {
+      max-width: 62ch;
+      margin: 0;
+      color: #6b655a;
+      font-size: 1rem;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+
+    .fix-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+      margin: 30px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .fix-steps li {
+      padding-top: 14px;
+      border-top: 1px solid #e7e2d6;
+    }
+
+    .fix-step-title {
+      display: block;
+      font-size: 1.06rem;
+      line-height: 1.35;
+    }
+
+    .fix-step-text {
+      display: block;
+      margin-top: 4px;
+      color: #6b655a;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+
+    @media (max-width: 900px) {
+      .fix-steps {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      .fix-steps li:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+
+    .drop-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .steps {
+      padding-left: 1.5em;
+      font-size: 1.2rem;
+      line-height: 1.5;
+    }
+
+    .steps li + li {
+      margin-top: 11px;
+    }
+
+    @media (max-width: 768px) {
+      .doc-page .article-heading {
+        box-sizing: border-box;
+        padding-inline: 15px;
+      }
+
+      .fix-drop {
+        margin-inline: 15px;
+      }
+    }
+
+    .status {
+      margin: 16px 0 0;
+      font-size: 0.98rem;
+      color: #6b655a;
+    }
+
+    .status[data-state="error"] {
+      color: #a3321f;
+    }
+
+    .report {
+      margin: 26px 0 20px;
+    }
+
+    .report-title {
+      font-size: 1.3rem;
+    }
+
+    .verdict {
+      margin: 0 0 18px;
+      padding: 13px 16px;
+      border-radius: 8px;
+      background: #faf8f3;
+      font-size: 1.06rem;
+      line-height: 1.55;
+    }
+
+    .verdict[data-kind="cut"] { background: #faf6ec; }
+    .verdict[data-kind="rename"] { background: #faf6ec; }
+    .verdict[data-kind="refuse"] { background: #fdf3f1; }
+    .verdict[data-kind="clean"] { background: #f1f5ef; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 4px 22px;
+      margin: 0 0 20px;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .facts dt {
+      color: #6b655a;
+    }
+
+    .facts dd {
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 620px) {
+      .facts {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1px 0;
+      }
+
+      .facts dt:not(:first-of-type) {
+        margin-top: 9px;
+      }
+    }
+
+    .action {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .action button {
+      padding: 10px 16px;
+      border: 1px solid #d9d3c5;
+      border-radius: 6px;
+      background: #fff;
+      color: #2f2b24;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .action button:hover:not([disabled]) { border-color: #b3ab9c; }
+
+    .action button[disabled] {
+      cursor: not-allowed;
+      color: #8a8378;
+      background: #f6f3ea;
+      border-style: dashed;
+    }
+
+    .action .fix-button {
+      --fix-accent: #1b3fa8;
+      padding: 13px 24px;
+      border-color: var(--fix-accent);
+      border-radius: 8px;
+      background: var(--fix-accent);
+      color: #fff;
+      font-size: 1.04rem;
+      font-weight: 500;
+      box-shadow: 0 12px 24px -18px rgba(27, 63, 168, 0.85);
+    }
+
+    .action .fix-button:hover:not([disabled]) {
+      border-color: color-mix(in srgb, var(--fix-accent) 86%, #000);
+      background: color-mix(in srgb, var(--fix-accent) 86%, #000);
+    }
+
+    .action .fix-button:focus-visible {
+      outline: 2px solid var(--fix-accent);
+      outline-offset: 3px;
+    }
+
+    .done {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid #e7e2d6;
+    }
+
+    .done-file {
+      padding: 14px 16px 16px;
+      border-radius: 8px;
+      background: #eef4ec;
+    }
+
+    .done-file-label {
+      display: block;
+      margin-bottom: 3px;
+      color: #3f6b45;
+      font-size: 0.86rem;
+    }
+
+    .done-file-name {
+      margin: 0;
+      font-size: 1.14rem;
+      font-weight: 500;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .done-file-line {
+      margin: 12px 0 0;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .done-file .doc-note {
+      margin: 8px 0 0;
+      color: #4c5f48;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .prompt {
+      margin: 18px 0 0;
+      border: 1px solid #e7e2d6;
+      border-radius: 8px;
+      background: #faf8f3;
+    }
+
+    .prompt-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-bottom: 1px solid #e7e2d6;
+    }
+
+    .prompt-label {
+      color: #6b655a;
+      font-size: 0.92rem;
+    }
+
+    .prompt-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 1px solid #d9d3c5;
+      border-radius: 8px;
+      background: #fff;
+      color: #3f3930;
+      cursor: pointer;
+    }
+
+    .prompt-copy svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .prompt-copy:hover {
+      border-color: #b3ab9c;
+      color: #1f1c18;
+    }
+
+    .prompt-copy.is-copied {
+      border-color: #4c7a4c;
+      color: #4c7a4c;
+    }
+
+    .prompt pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #2f2b24;
+    }
+
+    .prompt pre code {
+      padding: 0;
+      background: none;
+      font-size: inherit;
+    }
+
+    .drop-title-compact {
+      display: none;
+    }
+
+    #converter.is-compact .drop {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 0;
+      padding: 15px 22px;
+      text-align: left;
+    }
+
+    #converter.is-compact .drop-icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    #converter.is-compact .drop-title,
+    #converter.is-compact .drop-note {
+      display: none;
+    }
+
+    #converter.is-compact .drop-title-compact {
+      display: inline;
+      font-size: 1.02rem;
+      font-weight: 500;
+    }
+
+    .fix-drop .status {
+      text-align: center;
+    }
+
+    .fix-drop .queue {
+      margin: 18px 0 6px;
+    }
+
+    .status[data-state="done"] {
+      color: #3f6b45;
+    }
+
+    .status[data-state="busy"] {
+      color: #1b3fa8;
+    }
+
+    .queue {
+      margin: 26px 0 20px;
+    }
+
+    .queue-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 14px;
+    }
+
+    .queue-title {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+
+    .queue-count {
+      color: #6b655a;
+      font-size: 0.94rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .queue-clear {
+      margin-left: auto;
+      padding: 2px 4px;
+      border: 0;
+      background: none;
+      color: #6b655a;
+      font: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .queue-clear:hover {
+      color: #1f1c18;
+    }
+
+    .queue-list {
+      display: grid;
+      gap: 10px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .queue-row {
+      padding: 14px 16px;
+      border: 1px solid #e7e2d6;
+      border-radius: 10px;
+      background: #fffdf7;
+    }
+
+    .queue-row[data-state="converting"] {
+      border-color: #b9ad93;
+    }
+
+    .queue-row[data-state="done"] {
+      border-color: #d8e4d2;
+      background: #eef4ec;
+    }
+
+    .queue-row[data-state="failed"] {
+      border-color: #f0d9d3;
+      background: #fdf3f1;
+    }
+
+    .queue-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .queue-row-name {
+      font-weight: 500;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .queue-row-state {
+      flex-shrink: 0;
+      color: #6b655a;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .queue-row[data-state="done"] .queue-row-state {
+      color: #3f6b45;
+    }
+
+    .queue-row[data-state="failed"] .queue-row-state {
+      color: #a3321f;
+    }
+
+    .queue-row-detail {
+      margin: 6px 0 0;
+      color: #6b655a;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .queue-row[data-state="failed"] .queue-row-detail {
+      color: #a3321f;
+    }
+
+    .queue-row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .queue-row-actions:empty {
+      display: none;
+    }
+
+    .queue-row-actions button {
+      padding: 9px 16px;
+      border: 1px solid #d9d3c5;
+      border-radius: 6px;
+      background: #fff;
+      color: #2f2b24;
+      font: inherit;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .queue-row-actions button:hover:not([disabled]) {
+      border-color: #b3ab9c;
+    }
+
+    .queue-row-actions button[disabled] {
+      cursor: not-allowed;
+      color: #8a8378;
+      background: #f6f3ea;
+      border-style: dashed;
+    }
+
+    .queue-row-actions .fix-button {
+      --fix-accent: #1b3fa8;
+      padding: 10px 18px;
+      border-color: var(--fix-accent);
+      background: var(--fix-accent);
+      color: #fff;
+      font-weight: 500;
+      box-shadow: 0 12px 24px -18px rgba(27, 63, 168, 0.85);
+    }
+
+    .queue-row-actions .fix-button:hover:not([disabled]) {
+      border-color: color-mix(in srgb, var(--fix-accent) 86%, #000);
+      background: color-mix(in srgb, var(--fix-accent) 86%, #000);
+    }
+
+    .queue-row-actions .fix-button:focus-visible {
+      outline: 2px solid var(--fix-accent);
+      outline-offset: 3px;
+    }
+
+    .queue-row-actions .fix-button.is-busy::after {
+      content: "";
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-left: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-top-color: #fff;
+      border-radius: 50%;
+      vertical-align: -2px;
+      animation: oer-spin 0.7s linear infinite;
+    }
+
+    @keyframes oer-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .queue-row-actions .fix-button.is-busy::after {
+        animation: none;
+      }
+    }
+
+    .doc-body ul,
+    .doc-body ol {
+      margin: 0 0 20px;
+      padding-left: 26px;
+      font-size: 1.2rem;
+      line-height: 1.5;
+    }
+
+    .doc-body li + li {
+      margin-top: 8px;
+    }
+
+    .doc-body li::marker {
+      color: #6b655a;
+    }
+  </style>
+</head>
+<body id="top">
+
+<header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="https://alexanderkyriakou.eu/" title="The starting point">ak</a></li>
+        <li><a href="https://alexanderkyriakou.eu/about" title="Who am I and what this digital space is about">about</a></li>
+        <li><a href="https://alexanderkyriakou.eu/thoughts" title="Pixelated thoughts of mine">thoughts</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<main>
+  <article class="article-page doc-page">
+  <div class="container doc-crumbs">
+    <nav class="crumbs-trail" aria-label="Breadcrumb">
+      <a href="/ak/epub-reader">EPUB reader</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">MOBI to EPUB</span>
+      <span aria-hidden="true">·</span>
+      <a href="/ak/epub-reader/engine">How it works</a>
+      <span aria-hidden="true">·</span>
+      <a href="/ak/epub-reader/voices">The voices</a>
+      <span aria-hidden="true">·</span>
+      <a href="/ak/epub-reader/chapter-fix">Chapter fix</a>
+      <span aria-hidden="true">·</span>
+      <a href="/ak/epub-reader/add-cover">Add a cover</a>
+      <span aria-hidden="true">·</span>
+      <a href="/ak/epub-reader/walkthrough">Dissected</a>
+    </nav>
+
+    <div class="crumbs-phone">
+      <a href="/ak/epub-reader">EPUB reader</a>
+      <details class="crumbs-menu">
+        <summary>
+          <span>MOBI to EPUB</span>
+          <svg class="crumbs-caret" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 2l5 5 5-5"/></svg>
+        </summary>
+        <div class="crumbs-panel">
+          <a href="/ak/epub-reader/engine">How it works</a>
+          <a href="/ak/epub-reader/voices">The voices</a>
+          <a href="/ak/epub-reader/chapter-fix">Chapter fix</a>
+          <a href="/ak/epub-reader/add-cover">Add a cover</a>
+          <a href="/ak/epub-reader/walkthrough">Dissected</a>
+        </div>
+      </details>
+    </div>
+  </div>
+
+<div class="article-heading">
+  <h1 class="article-title">MOBI to EPUB, without uploading</h1>
+  <p class="article-subheading">Drop one or many MOBI files. Each converts to EPUB here in the tab. Nothing is uploaded.</p>
+</div>
+
+  <section class="fix-drop" id="converter">
+    <label class="drop" id="drop" for="file">
+      <svg class="drop-icon" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-book-sketch"></use></svg>
+      <span class="drop-title">Drop your MOBI files here</span>
+      <span class="drop-title-compact">Drop more files, or click to add</span>
+      <span class="drop-note">.mobi, .prc and .azw are all the same container.</span>
+      <input class="drop-input" type="file" id="file" multiple accept=".mobi,.prc,.azw,application/x-mobipocket-ebook" aria-label="Choose MOBI files">
+    </label>
+
+    <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+
+    <section class="queue" id="queue" aria-labelledby="queue-title" hidden>
+      <div class="queue-head">
+        <h2 class="queue-title" id="queue-title">Your books</h2>
+        <span class="queue-count" id="queue-count"></span>
+        <button type="button" class="queue-clear" id="queue-clear" hidden>Clear the list</button>
+      </div>
+      <ul class="queue-list" id="queue-list"></ul>
+    </section>
+  </section>
+
+  <div class="container doc-body">
+
+    <section>
+      <h2 id="format">What a MOBI file is</h2>
+
+      <p>A MOBI file is a Palm database, a format from the 1990s Palm Pilot, repurposed by Mobipocket and then by Amazon for Kindle books. The container holds a header, a list of record offsets, and then the records themselves. Record 0 carries two headers stacked on top of each other, and an optional third after them. The first is the PalmDOC header, 16 bytes, and it says how the text is compressed. The second is the MOBI header, which carries the metadata, the image index and the encryption flags. The third, the EXTH header where it exists, holds the extended metadata. The title, the author, the language, the ISBN, the cover image offset.</p>
+
+      <p>The text itself lives in the records that follow, compressed with one of three schemes. Type 1 is no compression at all. Type 2 is PalmDOC, an LZ77 variant with a small window and a special case for the space-plus-letter pairs that dominate English prose. Type 17480 is HUFF/CDIC, a Huffman coding with a phrase dictionary that Amazon uses for store-bought Kindle books.</p>
+    </section>
+
+    <section>
+      <h2 id="reads">What this page reads</h2>
+
+      <p>PalmDOC compression, which is what most non-Amazon MOBI files use. Books from Project Gutenberg, Smashwords, personal documents, older Kindle exports. The decompressor runs entirely in this tab. Alongside the text, the page reads two more things. The images embedded in the book, JPEG, PNG and GIF, pulled out of their records and written into the EPUB. And the metadata, from the EXTH header where it exists and from the PalmDB name where it does not.</p>
+
+      <p>The HTML inside a MOBI is not quite web HTML. Images are referenced by record index rather than by file path, page breaks are marked with a proprietary <code>mbp:pagebreak</code> tag, and the markup carries Mobipocket-specific elements. The converter rewrites all of it into ordinary markup. Image references become ordinary <code>src</code> paths, the text is split into chapters at the pagebreak markers, and each chapter is wrapped in a valid XHTML document.</p>
+    </section>
+
+    <section>
+      <h2 id="refuses">What it turns down</h2>
+
+      <ul>
+        <li><strong>A book with DRM.</strong> It cannot be read, so it cannot be converted. The encryption field is checked first and the page stops there, naming the scheme.</li>
+        <li><strong>A book compressed with HUFF/CDIC.</strong> This is the kind Amazon sells through the Kindle store, a Huffman coding over a phrase dictionary, substantially more complex than PalmDOC. This page does not read it yet. The error says so plainly rather than producing a damaged file. For those books, calibre is the right tool. It handles HUFF/CDIC and a great many other things besides.</li>
+        <li><strong>A file that is not a MOBI at all.</strong> A PDF with a new extension, an EPUB renamed to <code>.mobi</code>. It fails at the first check and the page names the check that failed.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="local">Nothing is uploaded, and how that works</h2>
+
+      <p>There is no server side to this, and nothing to opt out of. Every step is a browser feature on this machine. The file is read with the browser's own File API. The PalmDOC decompression is a plain JavaScript loop over the bytes. The EPUB is written with <code>CompressionStream</code> and handed to you as a download from a Blob URL, or through this origin's own cache into the reader.</p>
+
+      <p>None of those is a network call. Twenty books convert exactly as one does, the same code run one file after another. And a book opened in the reader stays on the machine as well. The reader's library is the browser's own storage on this device, not a server.</p>
+
+      <p>To check the claim rather than take it, open the developer tools, clear the Network tab, and drop a book. Everything you see should be this page's own files. Then switch the network off and do it again. This is the test a tool that uploads cannot pass.</p>
+
+      <p>The honest caveat is the one this site makes everywhere. The page itself arrives from a CDN. The book never leaves the machine it is on.</p>
+    </section>
+
+    <section>
+      <h2 id="download">What the download is</h2>
+
+      <p>The EPUB that comes out is a valid EPUB 3 package. It holds a <code>mimetype</code> entry stored first and uncompressed, a <code>container.xml</code> pointing at the package document, an OPF with the metadata carried over from the MOBI, one XHTML file per chapter with the images under <code>images/</code> and a stylesheet, and an EPUB 3 navigation document with an NCX for older readers.</p>
+
+      <p>The chapter split follows the pagebreak markers the MOBI already carries. A book with no pagebreaks becomes a single chapter. The cover image, where the EXTH header names one, is marked with the <code>cover-image</code> property so the shelf draws it.</p>
+
+      <p>The text is carried over as the book wrote it. The original font sizes on the Kindle's own scale, the margins, the alignment, the images at their original dimensions, and the cover. What the converter repairs is what is broken inside the file itself. Characters spliced mid-sequence. Numeric entities a reader would show raw. A cover merged into another page. A table of contents whose entries all point at one place, rebuilt from the book's own headings.</p>
+
+      <p>Nothing is restyled, reflowed or rewritten.</p>
+    </section>
+
+    <section>
+      <h2 id="handoff">Straight into the reader</h2>
+
+      <p>Served over http(s), each finished book carries an <strong>Open in the reader</strong> button. Pressing it writes the EPUB into this origin's Cache Storage, the same handoff the installed app's share sheet uses. The reader opens in a new tab, imports the book through its ordinary pipeline and shelves it. There is no download and no import step, and still nothing uploaded. The cache lives on this machine.</p>
+
+      <p>Books are handed over one at a time, so a batch of them opens in the order you choose.</p>
+
+      <p>And the book stays. Once the reader has imported it, it lives in the browser's own storage on this device. The reader's shelf survives reloads and restarts, and the book remains until it is removed with the shelf's trash button. The temporary handoff entry is deleted after the import. The library copy is the one that remains. The reader keeps the book for reading, not for export. If you want the <code>.epub</code> file itself, to read it on another device or in another app, the <strong>Download</strong> button on this page saves it, and the result rows stay until you clear the list or reload the page.</p>
+
+      <p>Opened from disk as a <code>file://</code> URL, the page has no origin cache to write to, so the button is a download instead. Save the EPUB and import it in the reader as usual.</p>
+    </section>
+
+    <section>
+      <h2 id="elsewhere">The same job, asked of a model</h2>
+
+      <p>A MOBI file is small enough for a single conversation, so a current large language model can take the decompressed text and the metadata and hand back an EPUB. The limit is the same as everywhere else. The book leaves the machine, and whatever comes back has to be read and checked by you.</p>
+
+      <p>If you want to try it, this is the prompt.</p>
+
+      <div class="prompt">
+        <div class="prompt-head">
+          <span class="prompt-label">The prompt, ready to paste</span>
+          <button type="button" class="prompt-copy" aria-label="Copy the prompt" title="Copy the prompt">
+            <svg aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-copy"></use></svg>
+          </button>
+        </div>
+        <pre><code id="prompt-text">Here is the decompressed text and the metadata of a MOBI book. Build a valid EPUB 3 from them and hand the files back.
+
+The text is HTML-like markup from a MOBI file. Image references use recindex attributes pointing at record numbers rather than file paths; rewrite them as ordinary src attributes. Page breaks are marked with mbp:pagebreak tags; split the text into one XHTML file per section at those markers. Remove mbp: and guide elements. Wrap each section in a valid XHTML document with the book's stylesheet linked.
+
+Build the full EPUB 3 package with mimetype stored first and uncompressed, META-INF/container.xml, an OPF with the metadata I give you, one XHTML file per chapter, the images under images/, a navigation document and an NCX. Mark the cover image with the cover-image property.
+
+Then list every file you wrote and tell me the chapter count. If any image reference points at a record I did not give you, say so rather than dropping it silently.</code></pre>
+      </div>
+
+      <script>
+        (() => {
+          const button = document.querySelector(".prompt-copy");
+          const source = document.getElementById("prompt-text");
+          if (!button || !source) return;
+          const use = button.querySelector("use");
+          const sprite = "/assets/images/thoughts/epub-reader/icons/matita-sprite.svg";
+          const label = button.getAttribute("aria-label");
+          let timer = 0;
+          button.addEventListener("click", async () => {
+            let copied = true;
+            try {
+              await navigator.clipboard.writeText(source.textContent.trim());
+            } catch {
+              copied = false;
+            }
+            if (copied) {
+              use?.setAttribute("href", `${sprite}#matita-check`);
+              button.classList.add("is-copied");
+              button.setAttribute("aria-label", "Copied");
+            } else {
+              const range = document.createRange();
+              range.selectNodeContents(source);
+              const selection = window.getSelection();
+              selection.removeAllRanges();
+              selection.addRange(range);
+              button.setAttribute("aria-label", "Selected, copy it now");
+            }
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              use?.setAttribute("href", `${sprite}#matita-copy`);
+              button.classList.remove("is-copied");
+              button.setAttribute("aria-label", label);
+            }, 1800);
+          });
+        })();
+      </script>
+    </section>
+
+    <footer class="postfooter" style="max-width: 850px; margin-inline: auto">
+      <span class="postfooter-mark">ak</span>
+      <div class="postfooter-top">
+        <div class="postfooter-topics">
+          <span class="postfooter-topics-label">Follow the 🐰 <span>›</span></span>
+          <nav class="postfooter-tags">
+            <a href="https://alexanderkyriakou.eu/thoughts/tools">tools</a>
+            <a href="https://alexanderkyriakou.eu/thoughts/books">books</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="postfooter-bottom">
+        <div class="postfooter-info">
+          <p>Author is I, <a href="https://alexanderkyriakou.eu/">Alexander Kyriakou</a></p>
+          <p class="postfooter-assistants">
+            <span class="postfooter-proofreader">Assistant<button type="button" class="postfooter-info-trigger" aria-label="About the assistant" aria-describedby="assistant-tooltip">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="8" cy="8" r="6.5" /> <path d="M8 7.5v4" /> <circle cx="8" cy="5" r="0.55" fill="currentColor" stroke="none" /> </svg>
+              </button><span class="postfooter-tooltip" id="assistant-tooltip" role="tooltip">The page, the converter and the copy were built together from a written brief, then through constant human QA on every user facing aspect.</span></span>, DeepSeek V4.1 Flash
+          </p>
+          <p class="postfooter-dates">
+            <span>
+              <span>Published</span>
+              <time datetime="2026-12-23">Dec 23, 2026</time>
+            </span>
+          </p>
+        </div>
+        <div class="postfooter-share">
+          <button type="button" title="Copy page URL">
+            <span class="postfooter-share-label">Share me</span>
+            <span class="link-copied">Link copied <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible" class="sketch-icon sketch-icon-heart" data-sketch="" aria-hidden="true"><path d="M5.9 12.16C5.7 11.96 4.99 11.46 4.69 11C4.39 10.54 4.17 9.94 4.1 9.39C4.04 8.83 4.08 8.17 4.29 7.66C4.49 7.15 4.93 6.69 5.33 6.3C5.73 5.92 6.19 5.57 6.69 5.35C7.19 5.12 7.79 4.92 8.33 4.93C8.87 4.95 9.44 5.21 9.93 5.46C10.42 5.72 10.95 6.03 11.28 6.45C11.61 6.87 11.79 7.46 11.91 7.98C12.04 8.51 12.03 9.34 12.05 9.61" stroke-width="1.68"/><path d="M11.7 9.5C11.75 9.22 11.78 8.34 11.98 7.83C12.17 7.33 12.5 6.85 12.86 6.46C13.22 6.06 13.66 5.69 14.13 5.47C14.61 5.25 15.18 5.13 15.71 5.13C16.23 5.12 16.79 5.25 17.27 5.45C17.75 5.65 18.2 5.98 18.59 6.34C18.98 6.71 19.43 7.14 19.61 7.63C19.79 8.12 19.71 8.73 19.68 9.28C19.65 9.83 19.65 10.44 19.42 10.93C19.19 11.41 18.49 11.98 18.3 12.19" stroke-width="1.536"/><path d="M5.25 11.68Q8.32 15.78 11.98 19.36Q15.21 15.38 18.68 11.6" stroke-width="1.424"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+  </article>
+</main>
+
+<footer>
+  <div class="footer">
+      <div class="f-container">
+          <div class="f-groups">
+                  <div class="wcities">
+                    <p>Walkable cities prioritize people's communities and quality of life over cars. Let's embrace them.</p>
+                  </div>
+                  <div class="f-group-2">
+                      <ul class="f-socials">
+                        <li><a href="https://www.linkedin.com/in/alexanderkyriakou/" title="Alexander Kyriakou on Linkedin" target="_blank" rel="me noopener noreferrer"><svg width="80px" height="80px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path d="M12 9.55C12.917 8.613 14.111 8 15.5 8a5.5 5.5 0 0 1 5.5 5.5V21h-2v-7.5a3.5 3.5 0 0 0-7 0V21h-2V8.5h2v1.05zM5 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm-1 2h2V21H4V8.5z"/> </g> </svg></a></li>
+                        <li><a href="https://www.facebook.com/kyriakoualexander/" title="Alexander Kyriakou on Facebook" target="_blank" rel="me noopener noreferrer"><svg width="80px" height="80px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path fill-rule="nonzero" d="M13 9h4.5l-.5 2h-4v9h-2v-9H7V9h4V7.128c0-1.783.186-2.43.534-3.082a3.635 3.635 0 0 1 1.512-1.512C13.698 2.186 14.345 2 16.128 2c.522 0 .98.05 1.372.15V4h-1.372c-1.324 0-1.727.078-2.138.298-.304.162-.53.388-.692.692-.22.411-.298.814-.298 2.138V9z"/> </g> </svg></a></li>
+                        <li><a href="https://alexanderkyriakou.eu/contact" title="Contact Alexander Kyriakou"><svg width="80px" height="80px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path d="M5.455 15L1 18.5V3a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v12H5.455zm-.692-2H16V4H3v10.385L4.763 13zM8 17h10.237L20 18.385V8h1a1 1 0 0 1 1 1v13.5L17.545 19H9a1 1 0 0 1-1-1v-1z"/> </g> </svg></a></li>
+                      </ul>
+                  </div>
+          </div>
+      </div>
+      <div class="footer-scene">
+        <picture>
+          <source media="(width < 768px)" srcset="/assets/images/footer_bg-mobile.png" />
+          <source media="(width >= 768px)" srcset="/assets/images/footer_bg.webp" />
+          <img draggable="false" class="footer-bg" src="/assets/images/footer_bg.webp" loading="lazy" width="1348" height="266" alt="Illustration of a city outline, transparent">
+        </picture>
+        <img draggable="false" class="footer-bg-three" src="/assets/images/calvin-hobbes-transparent.webp" width="366" height="206" loading="lazy" alt="Calvin and Hobbes dancing together, transparent">
+
+        <a class="footer-bg-four" href="#top">
+        <img src="/assets/images/calvin-baloon.webp" width="68" height="119" alt="Going up?" draggable="false" loading="lazy"><span class="bubble"><span class="bubble-text">Going up? Tickle me</span></span></a>
+      </div>
+
+        <img draggable="false" class="footer-bg-one" src="/assets/images/mf-bicycle.webp" width="500" height="500" loading="lazy" alt="Woman and a man riding a bicycle, animated, transparent">
+        <img draggable="false" class="footer-bg-two" src="/assets/images/city-cyclist.gif" width="300" height="330" loading="lazy" alt="Cyclist riding a city bike with book attached, animated, transparent">
+      </div>
+
+      <div class="copyright">
+         Handcrafted by Alexander Kyriakou <span class="copyright-symbol">©</span> <span id="copy-year"></span><br/><a href="https://github.com/alexanderkyriakou/alexanderkyriakou.eu" title="Snoop around on GitHub" target="_blank" rel="noopener">Source code on GitHub</a> · <a href="https://alexanderkyriakou.eu/licensing" title="Licensing and copyright for alexanderkyriakou.eu" target="_blank">Licensing</a>
+      </div>
+</footer>
+
+<script src="/assets/js/epub-reader/fix/open-in-reader.js"></script>
+<script src="/assets/js/epub-reader/fix/mobi-to-epub/bundle.js"></script>
+<script defer src="/assets/js/main.js"></script>
+<script defer src="https://alexanderkyriakou.eu/assets/js/balloon-pop.js"></script>
+<script>
+/* The phone breadcrumb menu closes when a tap lands outside it. The details element toggles on its own summary; this only handles the dismissal. */
+(() => {
+  const menu = document.querySelector(".crumbs-menu");
+  if (!menu) return;
+  document.addEventListener("pointerdown", (event) => {
+    if (menu.open && !menu.contains(event.target)) {
+      menu.open = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

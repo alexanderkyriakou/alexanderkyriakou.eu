@@ -69,7 +69,7 @@ async function fix() {
     const result = await rebuild(current.bytes, current.file.name);
     save(result.bytes, result.name);
     renderDone(result);
-    setStatus(`Written: ${result.name}`, "done");
+    setStatus(`Downloaded: ${result.name}`, "done");
   } catch (error) {
     setStatus(error.message, "error");
   } finally {
@@ -211,26 +211,55 @@ function action(result, plan) {
 
 function renderDone(result) {
   const done = element("div", { class: "done" });
-
-  const open = element("p", { class: "doc-note" }, "The download is on its way. Open it in ");
-  open.append(element("a", { href: "/ak/epub-reader" }, "the reader"));
-  open.append(document.createTextNode(", and every entry in the table of contents should open its own page."));
+  const canHandOff =
+    typeof window.OER_handoff?.canHandOff === "function" && window.OER_handoff.canHandOff();
 
   const file = element("div", { class: "done-file" });
-  file.append(
-    element("span", { class: "done-file-label" }, "Written"),
+  const parts = [
+    element("span", { class: "done-file-label" }, "Downloaded"),
     element("h3", { class: "done-file-name" }, result.name),
     element(
       "p",
       { class: "done-file-line" },
       `${files(result.summary.pagesBefore)} became ${files(result.summary.pagesAfter)}. ${result.summary.textCharacters.toLocaleString("en")} characters came through unchanged.`,
     ),
-    open,
-  );
+  ];
+  if (canHandOff) {
+    const actions = element("div", { class: "action" });
+    const openButton = element("button", { type: "button", class: "fix-button" }, "Open in the reader");
+    openButton.addEventListener("click", () => handOff(result, openButton));
+    actions.append(openButton);
+    parts.push(actions);
+  }
+  file.append(...parts);
 
   done.append(file);
   report.append(done);
   done.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+async function handOff(result, button) {
+  if (!window.OER_handoff) {
+    setStatus("The handoff script did not load. Reload the page and try again.", "error");
+    return;
+  }
+  button.disabled = true;
+  const label = button.textContent;
+  button.textContent = "Opening…";
+  setStatus(`Handing ${result.name} to the reader…`, "busy");
+  const win = window.open("about:blank", "_blank");
+  try {
+    await window.OER_handoff.open(result.bytes, result.name, win);
+    setStatus(`Opening ${result.name} in the reader. The tab can take a few seconds; large books take longer to import.`, "done");
+  } catch (error) {
+    if (win) win.close();
+    setStatus(error instanceof Error ? error.message : String(error), "error");
+  } finally {
+    setTimeout(() => {
+      button.disabled = false;
+      button.textContent = label;
+    }, 4000);
+  }
 }
 
 function sourceName(source) {

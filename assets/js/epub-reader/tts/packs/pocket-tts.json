@@ -1,0 +1,99 @@
+{
+  "id": "pocket-tts",
+  "label": "Pocket TTS",
+  "version": "f9bd8106",
+  "engine": "pocket",
+  "files": [
+    {
+      "path": "flow_lm_main_int8.onnx",
+      "bytes": 76341079,
+      "sha256": "f9bd8106b79a0192c1c43399ab938fb24900a95c1c599870d75a884e99000116"
+    },
+    {
+      "path": "flow_lm_flow_int8.onnx",
+      "bytes": 9962530,
+      "sha256": "3dd781ee5abee9e195320bf0106bebd6372a852b3b36352524ee78b40554635d"
+    },
+    {
+      "path": "mimi_decoder_int8.onnx",
+      "bytes": 22684077,
+      "sha256": "3630450a3297a101792a6ac66619ebc70ab916b265e6220c2afaef8b1673f925"
+    },
+    {
+      "path": "text_conditioner_int8.onnx",
+      "bytes": 16388384,
+      "sha256": "24c0642bff11a4e1435c004d0c2aa6c68e093fadfa35f0f0dba849ac67f25ac3"
+    },
+    {
+      "path": "tokenizer.model",
+      "bytes": 59339,
+      "sha256": "d461765ae179566678c93091c5fa6f2984c31bbe990bf1aa62d92c64d91bc3f6"
+    },
+    {
+      "path": "bundle.json",
+      "bytes": 24381,
+      "sha256": "bab643150f437f37df080a710520ff39ed9ebd9a339f8ebdc739f7eddfc28b3f"
+    },
+    {
+      "path": "voices.bin",
+      "bytes": 52401928,
+      "sha256": "044364b05514d99f72c63830b0675951137c36f836e1e71bb2546e59b8c6d625"
+    },
+    {
+      "path": "/assets/js/epub-reader/tts/ort/1.22.0/ort.wasm.min.mjs",
+      "bytes": 48259,
+      "sha256": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265"
+    },
+    {
+      "path": "/assets/js/epub-reader/tts/ort/1.22.0/ort-wasm-simd-threaded.wasm",
+      "bytes": 11210254,
+      "sha256": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4"
+    },
+    {
+      "path": "/assets/js/epub-reader/tts/ort/1.22.0/ort-wasm-simd-threaded.mjs",
+      "bytes": 20856,
+      "sha256": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8"
+    }
+  ],
+  "voices": [
+    {
+      "id": "alba",
+      "label": "Alba"
+    },
+    {
+      "id": "azelma",
+      "label": "Azelma"
+    },
+    {
+      "id": "cosette",
+      "label": "Cosette"
+    },
+    {
+      "id": "eponine",
+      "label": "Eponine"
+    },
+    {
+      "id": "fantine",
+      "label": "Fantine"
+    },
+    {
+      "id": "javert",
+      "label": "Javert"
+    },
+    {
+      "id": "jean",
+      "label": "Jean"
+    },
+    {
+      "id": "marius",
+      "label": "Marius"
+    }
+  ],
+  "sampleRate": 24000,
+  "runtime": "onnxruntime-web 1.22.0, WebAssembly, CPU, one thread",
+  "speed": "0.5× to 0.7× realtime across sampled runs, one thread",
+  "licence": {
+    "name": "CC BY 4.0 (model and voice data); the ONNX export is Apache-2.0",
+    "url": "https://huggingface.co/kyutai/pocket-tts"
+  }
+}

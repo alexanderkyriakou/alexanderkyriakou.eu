@@ -4,7 +4,7 @@
   <title>EPUB Reader: Open Your EPUBs in the Browser, Nothing Uploaded</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Open your EPUBs in the browser. Offline dictionary, notes that export and import, six themes, thirty-one local voices. Nothing uploaded.">
+  <meta name="description" content="Open your EPUBs in the browser. Offline dictionary, notes that export and import, six themes, forty-one local voices. Nothing uploaded.">
   <meta name="author" content="Alexander Kyriakou">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://alexanderkyriakou.eu/ak/epub-reader">
@@ -32,7 +32,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/thoughts/epub-reader/app-icons/apple-touch-icon.png">
 
   <meta property="og:title" content="EPUB Reader: Open Your EPUBs in the Browser, Nothing Uploaded"/>
-  <meta property="og:description" content="Open your EPUBs in the browser. Offline dictionary, notes that export and import, six themes, thirty-one local voices. Nothing uploaded."/>
+  <meta property="og:description" content="Open your EPUBs in the browser. Offline dictionary, notes that export and import, six themes, forty-one local voices. Nothing uploaded."/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="Alexander Kyriakou"/>
   <meta property="og:url" content="https://alexanderkyriakou.eu/ak/epub-reader"/>
@@ -41,7 +41,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="EPUB Reader: Open Your EPUBs in the Browser, Nothing Uploaded">
-  <meta name="twitter:description" content="Open your EPUBs in the browser. Offline dictionary, notes that export and import, six themes, thirty-one local voices. Nothing uploaded.">
+  <meta name="twitter:description" content="Open your EPUBs in the browser. Offline dictionary, notes that export and import, six themes, forty-one local voices. Nothing uploaded.">
   <meta name="twitter:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/epub-reader/og/book-pages-sky-2024.jpg">
   <meta name="twitter:image:alt" content="An open book with Greek text against a blue sky"/>
   <meta name="twitter:dnt" content="on">
@@ -55,10 +55,10 @@
       "@id": "https://alexanderkyriakou.eu/ak/epub-reader#webpage",
       "url": "https://alexanderkyriakou.eu/ak/epub-reader",
       "name": "EPUB Reader: Open Your EPUBs in the Browser, Nothing Uploaded",
-      "description": "Open your EPUBs in the browser. Offline dictionary, notes that export and import, six themes, thirty-one local voices. Nothing uploaded.",
+      "description": "Open your EPUBs in the browser. Offline dictionary, notes that export and import, six themes, forty-one local voices. Nothing uploaded.",
       "inLanguage": "en",
       "datePublished": "2026-12-16",
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-23",
       "author": {
         "@id": "https://alexanderkyriakou.eu/#person"
       },
@@ -124,7 +124,7 @@
       "url": "https://alexanderkyriakou.eu/ak/epub-reader",
       "name": "EPUB Reader",
       "alternateName": "EPUB reader for the browser",
-      "description": "A browser EPUB reader written in Rust and compiled to WebAssembly. It takes a reflowable EPUB 2 or 3 file, or one of twenty-four bundled books, and reads it in the tab. Whole book search, highlights and notes exported as Markdown or JSON and imported back, six reading themes, thirty-one neural voices in eight local packs, and an offline English dictionary. Nothing is uploaded and no account exists.",
+      "description": "A browser EPUB reader written in Rust and compiled to WebAssembly. It takes a reflowable EPUB 2 or 3 file, or one of twenty-four bundled books, and reads it in the tab. Whole book search, highlights and notes exported as Markdown or JSON and imported back, six reading themes, forty-one neural voices in nine local packs, and an offline English dictionary. Nothing is uploaded and no account exists.",
       "applicationCategory": "UtilitiesApplication",
       "applicationSubCategory": "EPUB ebook reader",
       "operatingSystem": "Any modern browser on a desktop, tablet or phone: Chrome, Edge, Firefox or Safari with JavaScript and WebAssembly",
@@ -151,7 +151,7 @@
       "acquireLicensePage": "https://alexanderkyriakou.eu/licensing",
       "creditText": "Original software and page © 2026 Alexander Kyriakou. Third-party product names and marks belong to their respective owners.",
       "datePublished": "2026-12-16",
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-23",
       "featureList": [
         "Opens reflowable EPUB files, dropped anywhere on the page, one book or a whole folder.",
         "Twenty-four books already on the shelf, 926 chapters, each with its cover.",
@@ -159,7 +159,7 @@
         "Two highlight colours and a note, searched, filtered, exported as Markdown or JSON and imported back as JSON.",
         "Six reading themes, serif or sans, with size, line height, text width, margin and alignment controls.",
         "Reads aloud in English, with the paragraph marked in the margin.",
-        "Thirty-one neural voices in eight packs, downloaded once and kept in the browser, or the device's own voice.",
+        "Forty-one neural voices in nine packs, downloaded once and kept in the browser, or the device's own voice.",
         "An offline Open English WordNet dictionary on any selected word, synonyms included.",
         "The reading position is kept per book and measured in characters rather than chapters.",
         "Reads with the network off once a book has been opened, the page itself kept by a service worker.",
@@ -558,9 +558,9 @@
     {
       "@type": "ItemList",
       "@id": "https://alexanderkyriakou.eu/ak/epub-reader#voices",
-      "name": "The thirty-one local voices, in eight packs",
+      "name": "The forty-one local voices, in nine packs",
       "description": "Neural text-to-speech packs that run in the browser on WebAssembly, with no server and no network traffic while reading. Each is downloaded once, kept in the browser's cache and reads offline afterwards.",
-      "numberOfItems": 8,
+      "numberOfItems": 9,
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
         {
@@ -718,6 +718,32 @@
               }
             ]
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Thing",
+            "name": "mesm",
+            "description": "Heart, Wren, Everly, Hadley, Bryony, Maeve, Miles, Trevor, Edwin and Hugh. Ten tiny voices, each a separate graph from 2.3 to 6.5 MB, loaded only when picked. The fastest packs here: Heart at 60× realtime on four threads, the Phonon voices from 32 to 43×, measured in Chrome.",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "Voices",
+                "value": 10
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Download",
+                "value": "64.2 MB"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Speed",
+                "value": "32× to 60× realtime, four threads, 16× to 32× on one"
+              }
+            ]
+          }
         }
       ],
       "isPartOf": {
@@ -795,10 +821,18 @@
         },
         {
           "@type": "Question",
+          "name": "I have a MOBI book and it won't open",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MOBI is a Kindle format and the reader only opens EPUB. The MOBI to EPUB page converts the file in the browser, with nothing uploaded, and the converted book drops onto the shelf ready to read."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "My book has no cover",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Then the EPUB carries none, and the reader shows the title and the author in the tile instead. An imported book keeps that plain tile until the file itself has a cover. The cover page at /ak/epub-reader/add-cover puts one into the file, in the browser, with nothing uploaded."
+            "text": "Then the EPUB carries none, and the reader shows the title and the author in the tile instead. An imported book keeps that plain tile until the file itself has a cover. You can add a cover to an EPUB book at /ak/epub-reader/add-cover, in the browser, with nothing uploaded."
           }
         },
         {
@@ -830,7 +864,7 @@
           "name": "Read aloud is silent, or sounds like a machine",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Check the book's language first. Read aloud is English only on both paths. Then pick a voice. The device's own is instant and differs on every machine. The thirty-one local ones need one download and sound the same everywhere."
+            "text": "Check the book's language first. Read aloud is English only on both paths. Then pick a voice. The device's own is instant and differs on every machine. The forty-one local ones need one download and sound the same everywhere."
           }
         },
         {
@@ -838,7 +872,7 @@
           "name": "Why is read aloud slow to start?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kokoro and Pocket TTS run at about half the speed of speech. Kokoro, Pocket and Cori prepare a cushion of audio before the first word. Alba, nano, pico, Chotu and tiny-voca stay ahead of the reader and begin at once."
+            "text": "Kokoro and Pocket TTS run at about half the speed of speech. Kokoro, Pocket and Cori prepare a cushion of audio before the first word. Alba, nano, pico, Chotu, tiny-voca and mesm stay ahead of the reader and begin at once."
           }
         },
         {
@@ -1030,7 +1064,7 @@
           <span id="folder-note-text"></span>
           <button type="button" class="button-secondary" id="folder-rescan">Scan that folder again</button>
         </p>
-        <p id="import-status" class="epub-status" role="status" aria-live="polite" hidden></p>
+        <p id="import-status" class="epub-status" role="status" aria-live="polite" hidden><span id="import-status-message"></span><span id="import-status-timer" class="epub-status-timer" aria-hidden="true" hidden></span></p>
         <p class="epub-privacy">Everything stays in your browser. Enjoy reading.</p>
       </section>
 
@@ -1091,7 +1125,7 @@
           </li>
           <li class="feature">
             <h2>Voices, all local</h2>
-            <p>Thirty-one voices running on your machine, not on a server.</p>
+            <p>Forty-one voices running on your machine, not on a server.</p>
           </li>
           <li class="feature">
             <h2>Reads offline</h2>
@@ -1298,7 +1332,7 @@
     </section>
 
     <nav class="epub-jump" aria-label="The sections below">
-      <a href="#voices-heading">Thirty-one voices</a>
+      <a href="#voices-heading">Forty-one voices</a>
       <a href="#cost-heading">On your machine</a>
       <a href="#opens-heading">When a book opens</a>
       <a href="#how-heading">How it works</a>
@@ -1312,7 +1346,7 @@
         <p class="epub-intro">I wanted a reader that goes where I go. Any screen with a browser, nothing to install. It opens the book I already own, keeps my place, and asks for nothing. No account, no upload, no library card. Moon Reader has been on my phone for years. Adobe Digital Editions and MaReader were on my laptop before this page. All decent software, each tied to its own device. This one is a web page, so it works on any screen. Your books stay in your browser on that screen. Nothing is sent anywhere.</p>
 
     <section class="container epub-voices" aria-labelledby="voices-heading">
-      <h2 id="voices-heading">Thirty-one voices, two sentences</h2>
+      <h2 id="voices-heading">Forty-one voices, two sentences</h2>
 
       <figure class="voices-passage">
         <blockquote>
@@ -1321,7 +1355,7 @@
         <figcaption style="width: auto; margin: 12px 0 0; padding: 0; color: #6b655a; font-size: 0.98rem; font-style: normal; text-align: right;">Ralph Waldo Emerson, <cite style="font-style: normal">Nature</cite>, 1836</figcaption>
       </figure>
 
-      <p class="voices-lede">Thirty-one voices, all running on your machine. Each pack in the reader gives you a sample of its first voice. Here you can hear every one, all reading the same two sentences from Emerson. The clips were recorded when the page was built.</p>
+      <p class="voices-lede">Forty-one voices, all running on your machine. Each pack in the reader gives you a sample of its first voice. Here you can hear every one, all reading the same two sentences from Emerson. The clips were recorded when the page was built.</p>
 
       <div class="voices-models">
         <section class="voices-model" aria-labelledby="voices-tiny-voca">
@@ -1362,6 +1396,22 @@
             <li><button type="button" class="voice-take" data-sample="kitten-nano-martha" aria-pressed="false"><svg class="icon voice-take-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-play"></use></svg><span class="voice-take-name">Martha</span></button></li>
             <li><button type="button" class="voice-take" data-sample="kitten-nano-otis" aria-pressed="false"><svg class="icon voice-take-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-play"></use></svg><span class="voice-take-name">Otis</span></button></li>
             <li><button type="button" class="voice-take" data-sample="kitten-nano-max" aria-pressed="false"><svg class="icon voice-take-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-play"></use></svg><span class="voice-take-name">Max</span></button></li>
+          </ul>
+        </section>
+
+        <section class="voices-model" aria-labelledby="voices-mesm">
+          <h3 id="voices-mesm">mesm <span class="voices-model-meta">64.2 MB</span></h3>
+          <ul class="voices-takes">
+            <li><button type="button" class="voice-take" data-sample="mesm-heart" aria-pressed="false"><svg class="icon voice-take-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-play"></use></svg><span class="voice-take-name">Heart</span></button></li>
+            <li><button type="button" class="voice-take" data-sample="mesm-wren" aria-pressed="false"><svg class="icon voice-take-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-play"></use></svg><span class="voice-take-name">Wren</span></button></li>
+            <li><button type="button" class="voice-take" data-sample="mesm-everly" aria-pressed="false"><svg class="icon voice-take-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-play"></use></svg><span class="voice-take-name">Everly</span></button></li>
+            <li><button type="button" class="voice-take" data-sample="mesm-hadley" aria-pressed="false"><svg class="icon voice-take-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-play"></use></svg><span class="voice-take-name">Hadley</span></button></li>
+            <li><button type="button" class="voice-take" data-sample="mesm-bryony" aria-pressed="false"><svg class="icon voice-take-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-play"></use></svg><span class="voice-take-name">Bryony</span></button></li>
+            <li><button type="button" class="voice-take" data-sample="mesm-maeve" aria-pressed="false"><svg class="icon voice-take-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-play"></use></svg><span class="voice-take-name">Maeve</span></button></li>
+            <li><button type="button" class="voice-take" data-sample="mesm-miles" aria-pressed="false"><svg class="icon voice-take-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-play"></use></svg><span class="voice-take-name">Miles</span></button></li>
+            <li><button type="button" class="voice-take" data-sample="mesm-trevor" aria-pressed="false"><svg class="icon voice-take-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-play"></use></svg><span class="voice-take-name">Trevor</span></button></li>
+            <li><button type="button" class="voice-take" data-sample="mesm-edwin" aria-pressed="false"><svg class="icon voice-take-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-play"></use></svg><span class="voice-take-name">Edwin</span></button></li>
+            <li><button type="button" class="voice-take" data-sample="mesm-hugh" aria-pressed="false"><svg class="icon voice-take-icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-play"></use></svg><span class="voice-take-name">Hugh</span></button></li>
           </ul>
         </section>
 
@@ -1426,6 +1476,9 @@
       <h4>Kitten nano</h4>
       <p>4 voices · 24.4 MB · about 5.5x realtime. Pico's sibling, with four voices of its own at twice the size and about two thirds of the speed, still comfortably ahead of the reader.</p>
 
+      <h4>mesm</h4>
+      <p>10 voices · 64.2 MB · the fastest packs here by a wide margin. Heart, distilled from Kokoro-82M, and nine Phonon voices, each a separate graph from 2.3 to 6.5 MB, loaded only when picked. Measured in Chrome at four threads, Heart reads at 60× realtime and the Phonon voices from 32 to 43×; on one thread it is 32× for Heart and 16 to 22× for the rest. Every one stays far ahead of the reader and begins at once.</p>
+
       <h4>Piper · Alba</h4>
       <p>1 voice · 74.3 MB · about 7x realtime. One en-GB voice, the smaller of the two Piper packs and the one that keeps up.</p>
 
@@ -1444,7 +1497,7 @@
 
       <p>And there is no speed slider, and there won't be one. A pack's speed is a playback rate, not a tempo. Ask it for 1.5x and the same voice reads faster <em>and</em> rises in pitch, with the artefacts of a recording played too fast. Not something you would want in your ear for a chapter. The slider went for that reason, and pitch, volume and character went with it. The system already has a volume key, and the voice should sound the way it was trained.</p>
 
-      <p>The <a href="/ak/epub-reader/voices">voices page</a> takes each pack apart. Its speed on four threads and on one, what it occupies once installed, how long it takes to start, and the same passage read by all thirty-one, with the 1.5x and 2x recordings that ended the speed slider.</p>
+      <p>The <a href="/ak/epub-reader/voices">voices page</a> takes each pack apart. Its speed on four threads and on one, what it occupies once installed, how long it takes to start, and the same passage read by all forty-one, with the 1.5x and 2x recordings that ended the speed slider.</p>
     </section>
 
     <section class="container epub-opens" aria-labelledby="opens-heading">
@@ -1471,16 +1524,12 @@
       <p>The whole book at once, grouped by chapter with the sentence each match landed in, ten more at a press. Select any word for the dictionary. Open English WordNet, 6.5 MB, fetched on first use and offline afterwards, with synonyms.</p>
 
       <h3>Read aloud that follows</h3>
-      <p>The device's own voice, or one of the thirty-one local ones. The paragraph being spoken is marked in the margin and the page scrolls to keep up, resuming where it stopped, with a running estimate of how much of the chapter is left.</p>
+      <p>The device's own voice, or one of the forty-one local ones. The paragraph being spoken is marked in the margin and the page scrolls to keep up, resuming where it stopped, with a running estimate of how much of the chapter is left.</p>
 
       <h3>Your own shelf</h3>
       <p>Drop one or more EPUBs anywhere on the page, or a whole folder. Duplicates are caught by content, a DRM'd file is refused by name. Past six books a filter appears beside the heading for the ones you added. The default order is date added, newest first. Five orders to pick from. The order you pick is remembered between visits. The search words are not.</p>
 
-      <!-- TODO: create the walkthrough page at /ak/epub-reader/walkthrough — planned for
-      later. When it goes live, restore the line below and link it from here. -->
-      <!-- 2026-12-21: commented out until the walkthrough page exists.
-      <p>The walkthrough takes all of this one control at a time, keyboard and gestures included. It is a duller read than this, which is the point.</p>
-      -->
+      <p>The <a href="/ak/epub-reader/walkthrough">walkthrough</a> takes all of this one control at a time, keyboard and gestures included. Every control gets its own section, with what it does and how to use it.</p>
     </section>
 
     <section class="container epub-how" aria-labelledby="how-heading">
@@ -1529,8 +1578,11 @@
       <h3>My EPUB doesn't load</h3>
       <p>Usually it isn't an EPUB. A MOBI, or a PDF with a new extension, fails at the first check and the page says which check failed. A DRM'd file is refused by name. A fixed layout book opens and then disappoints, because reflowing text is the only thing this does. A scan with no text layer opens as pictures and can't be searched or read aloud. If none of those is your case, send me a note on the <a href="https://alexanderkyriakou.eu/contact">contact page</a>.</p>
 
+      <h3>I have a MOBI book and it won't open</h3>
+      <p>MOBI is a Kindle format and the reader only opens EPUB. The <a href="/ak/epub-reader/mobi-to-epub">MOBI to EPUB page</a> converts the file in the browser, with nothing uploaded, and the converted book drops onto the shelf ready to read.</p>
+
       <h3>My book has no cover</h3>
-      <p>That usually means the EPUB has none inside it, and nothing here can invent a picture of a book it has never seen. The reader shows the title and the author in the tile instead. A book you import keeps that plain tile until the file itself carries a cover. The <a href="/ak/epub-reader/add-cover">cover page</a> puts one into the file, in the browser, with nothing uploaded.</p>
+      <p>That usually means the EPUB has none inside it, and nothing here can invent a picture of a book it has never seen. The reader shows the title and the author in the tile instead. A book you import keeps that plain tile until the file itself carries a cover. You can <a href="/ak/epub-reader/add-cover">add a cover to an EPUB book</a> in the browser, with nothing uploaded.</p>
 
       <h3>Font size, colours, themes: how do I set them?</h3>
       <p>Reading style lives in More, or press <kbd>S</kbd>. Six themes, serif or sans, then alignment. The book's own, left or justified. Four rows for size, line height, text width and margins, each a slider with a number beside it. Scroll over a row to step its value. Size runs from 14 to 28 pixels, text width and margins are counted in pixels too, and line height is a multiple of the size. A phone leaves out Text width, since the screen is already the widest the column can be, and adds a row of its own. Arrow buttons, which decides whether the two arrows turn the page or change the chapter. If a book insists on its own fonts and colours, untick <em>Keep the publisher's styles</em> and yours win.</p>
@@ -1542,10 +1594,10 @@
       <p>The browser's own dialog uses that word and no page can reword it. Nothing is sent. The folder is read in this tab, and the EPUBs inside it are added to your shelf. Firefox and Safari have no other way to ask, which is why the sentence sits beside the button.</p>
 
       <h3>Read aloud is silent, or sounds like a machine</h3>
-      <p>Check the book's language first. Read aloud is English only, on both paths, and it says so when the book is marked otherwise. Then pick a voice. The device's own is instant and differs on every machine. The thirty-one local ones need one download and then sound the same everywhere.</p>
+      <p>Check the book's language first. Read aloud is English only, on both paths, and it says so when the book is marked otherwise. Then pick a voice. The device's own is instant and differs on every machine. The forty-one local ones need one download and then sound the same everywhere.</p>
 
       <h3>Why is read aloud slow to start?</h3>
-      <p>Kokoro and Pocket TTS are the slowest of the eight. About half the speed of speech, and about the pace of it. Kokoro, Pocket and Cori prepare a cushion of speech before the first word, which is why the pause is long and the rest flows. Alba, nano, pico, Chotu and tiny-voca stay ahead of the reader and begin at once. Pick one of those.</p>
+      <p>Kokoro and Pocket TTS are the slowest of the nine. About half the speed of speech, and about the pace of it. Kokoro, Pocket and Cori prepare a cushion of speech before the first word, which is why the pause is long and the rest flows. Alba, nano, pico, Chotu, tiny-voca and mesm stay ahead of the reader and begin at once. Pick one of those.</p>
 
       <h3>Can I make the voice read faster or slower?</h3>
       <p>No. A local pack's speed is a playback rate. 1.5x doesn't only quicken the reading, it lifts the pitch and roughens the consonants, so the control changed the voice it was supposed to preserve. The <a href="/ak/epub-reader/voices">voices page</a> has the 1.5x and 2x recordings if you want to hear it. If a voice is too slow, change voice.</p>
@@ -1566,14 +1618,12 @@
     <section class="container epub-long" aria-labelledby="long-heading">
       <h2 id="long-heading">The pages beside this one</h2>
       <ul class="long-list">
-        <!-- TODO: the walkthrough takes the first line the day it goes live. It is written and not
-             live, so its line waits here rather than pointing at a page that answers nothing:
-          <li><a class="long-title" href="/ak/epub-reader/walkthrough">Reading here, control by control</a>. The sheets, the keys, the swipes and the edge cases, and what each one does on a phone.</li>
-        -->
-        <li><a class="long-title" href="/ak/epub-reader/voices">Thirty-one local voices in eight packs, compared</a>. Speed, memory, load time and what each one sounds like, with a clip to hear before you download it.</li>
+        <li><a class="long-title" href="/ak/epub-reader/walkthrough">The EPUB reader, dissected</a>. Every control and gesture, one section at a time, on a desk and on a phone.</li>
+        <li><a class="long-title" href="/ak/epub-reader/voices">Forty-one local voices in nine packs, compared</a>. Speed, memory, load time and what each one sounds like, with a clip to hear before you download it.</li>
         <li><a class="long-title" href="/ak/epub-reader/engine">How the browser EPUB reader works</a>. The engine that opens a package, the sanitiser that rewrites a chapter, the anchors a highlight lands on, the search index, storage and the offline cache.</li>
         <li><a class="long-title" href="/ak/epub-reader/chapter-fix">EPUB chapter fix, one file per chapter</a>. A book whose contents open the same page from several entries gets one file per chapter, its contents list rebuilt to match, in the browser and without an upload.</li>
         <li><a class="long-title" href="/ak/epub-reader/add-cover">Add a cover to an EPUB</a>. One picture, fitted to the shape the book asks for, with the crop the shelf will draw shown first and the changed file handed back.</li>
+        <li><a class="long-title" href="/ak/epub-reader/mobi-to-epub">MOBI to EPUB</a>. A Kindle file the reader cannot open, converted to a reflowable EPUB in the browser, with nothing uploaded.</li>
         <li><a class="long-title" href="https://alexanderkyriakou.eu/licensing">Licences, sources and copyright</a>. Every book, cover, voice and library this page stands on, the seven titles that are not public domain, and the terms the rest arrived under.</li>
       </ul>
     </section>
@@ -1581,6 +1631,10 @@
     <section class="changelog">
       <h2 id="updates-heading">Updates</h2>
       <ul style="padding-left:0;">
+        <li>
+          <time datetime="2026-12-23">December 23, 2026</time>
+          <span>Two pages are live. <a href="/ak/epub-reader/walkthrough"><i>The EPUB reader, dissected</i></a> takes every control one at a time, with a clip for each. <a href="/ak/epub-reader/mobi-to-epub"><i>MOBI to EPUB</i></a> converts a Kindle file to a reflowable EPUB, in the browser, with nothing uploaded. / New voice pack <a href="#voices-mesm"><i>mesm</i></a>, ten voices in 64.2 MB. Heart and nine Phonon voices.</span>
+        </li>
         <li>
           <time datetime="2026-12-21">December 21, 2026</time>
           <span>Reading style takes less room. Size, line height, text width and margins now sit one to a row, and scrolling over a row steps its value. / New Alignment control, the book's own, left or justified. / A filter over the books you added once there are more than six. Search on title and author, and five orders, date added newest first until you pick another. / The name changed. EPUB reader now, not Online EPUB reader, because it was never an online service. Books open on your device, nothing is uploaded, and the page reads offline. The address changed to match, /ak/epub-reader.</span>
@@ -1627,7 +1681,7 @@
             </span>
             <span>
               <span>Updated</span>
-              <time datetime="2026-12-21">Dec 21, 2026</time>
+              <time datetime="2026-12-23">Dec 23, 2026</time>
             </span>
           </p>
         </div>
@@ -1968,7 +2022,7 @@
         <button type="button" class="sheet-close" data-close-sheet aria-label="Close help" title="Close help"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/images/thoughts/epub-reader/icons/matita-sprite.svg#matita-close"></use></svg></button>
       </div>
       <div class="sheet-body">
-        <dl class="shortcut-list">
+        <dl class="shortcut-list shortcut-list-desk">
           <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next page, and chapter at the end</dd>
 
           <dt>The two arrows</dt><dd>A page in paged flow, a chapter in scrolling flow. On a phone, whichever Reading style says.</dd>
@@ -1985,6 +2039,15 @@
           <dt><kbd>?</kbd></dt><dd>This list</dd>
           <dt>Select text</dt><dd>Highlight it, add a note, look a word up in the dictionary, then tap the mark to edit</dd>
           <dt>Swipe</dt><dd>A page, on a phone. A desk turns its pages with the arrows and the wheel</dd>
+        </dl>
+        <dl class="shortcut-list shortcut-list-touch">
+          <dt>Swipe</dt><dd>Turn a page, or a chapter at the end. Whichever Reading style says</dd>
+          <dt>The two arrows</dt><dd>A page in paged flow, a chapter in scrolling flow</dd>
+          <dt>Tap the middle</dt><dd>Bring the bars back, in zen or full screen</dd>
+          <dt>Long press</dt><dd>Select a word or passage. The operating system draws the handles</dd>
+          <dt>Select text</dt><dd>Highlight it, add a note, look a word up in the dictionary, then tap the mark to edit</dd>
+          <dt>Tap a mark</dt><dd>Edit the note, or remove the mark</dd>
+          <dt>The More menu</dt><dd>Reading style, Search, Notes, Voices, and this list</dd>
         </dl>
       </div>
     </dialog>

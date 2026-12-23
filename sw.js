@@ -1,4 +1,4 @@
-const BUILD_ID = "202612211254";
+const BUILD_ID = "202612231140";
 const SHELL_CACHE = `oer-shell-${BUILD_ID}`;
 const BOOK_CACHE = `oer-books-${BUILD_ID}`;
 
@@ -146,9 +146,10 @@ self.addEventListener("activate", (event) => {
           .filter(
             (name) =>
               name.startsWith("oer-") &&
+
+              !name.startsWith("oer-share-") &&
               name !== SHELL_CACHE &&
-              name !== BOOK_CACHE &&
-              name !== SHARE_CACHE,
+              name !== BOOK_CACHE,
           )
           .map((name) => caches.delete(name)),
       );
