@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Beetle Ju ~ Browser Port ~ Play the 2003 Digger classic</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play an unofficial native browser port of Beetle Ju (2003, OXXO Media / Alawar) — the Digger-inspired dungeon game. Dig, drop rocks on monsters, and clear the dungeon.">
+  <meta name="author" content="Alexander Kyriakou">
+  <link rel="canonical" href="https://alexanderkyriakou.eu/ak/beetle-ju">
+  <link rel="alternate" type="text/markdown" href="https://alexanderkyriakou.eu/ak/beetle-ju.md" title="Beetle Ju - Player’s Guide and Technical Reference (Markdown)">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/thoughts.css">
+  <link rel="stylesheet" href="/assets/games/beetleju/beetleju.css?v=42">
+  <link rel="stylesheet" href="/assets/games/beetleju/share.css?v=2">
+  <link rel="stylesheet" href="/assets/games/beetleju/guide.css?v=54">
+  <link rel="stylesheet" href="/assets/games/beetleju/touch.css?v=53">
+  <script src="/assets/games/beetleju/src/random.js?v=2"></script>
+  <script src="/assets/games/beetleju/src/terrain.js?v=7"></script>
+  <script src="/assets/games/beetleju/src/rocks.js?v=15"></script>
+  <script src="/assets/games/beetleju/src/entities.js?v=15"></script>
+  <script defer src="/assets/games/beetleju/src/audio.js?v=41"></script>
+  <script src="/assets/games/beetleju/src/action-sprites.js?v=13"></script>
+  <script src="/assets/games/beetleju/src/combat.js?v=50"></script>
+  <script src="/assets/games/beetleju/src/score-art.js?v=5"></script>
+  <script src="/assets/games/beetleju/src/gameend.js?v=46"></script>
+  <script defer src="/assets/games/beetleju/src/share.js?v=2"></script>
+  <script src="/assets/games/beetleju/src/particles.js?v=6"></script>
+  <script type="module" src="/assets/games/beetleju/src/backup.js?v=3"></script>
+  <script type="module" src="/assets/games/beetleju/src/ranked.js?v=47"></script>
+  <script type="module" src="/assets/games/beetleju/src/expert.js?v=41"></script>
+  <script type="module" src="/assets/games/beetleju/src/app.js?v=57"></script>
+  <script type="module" src="/assets/games/beetleju/src/page.js?v=53"></script>
+
+  <link rel="me" href="https://www.linkedin.com/in/alexanderkyriakou">
+  <link rel="me" href="https://www.facebook.com/kyriakoualexander/">
+  <link rel="me" href="https://bsky.app/profile/alexanderkyriakou.eu">
+  <link rel="me" href="https://x.com/alkyriakou">
+
+  <link rel="icon" href="/assets/images/favicon/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/images/favicon/apple-touch-icon.png">
+
+  <!--og tags start-->
+  <meta property="og:title" content="Beetle Ju ~ Browser Port">
+  <meta property="og:description" content="Play an unofficial native browser port of Beetle Ju (2003). Dig, drop rocks on monsters, clear the dungeon.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alexander Kyriakou">
+  <meta property="og:url" content="https://alexanderkyriakou.eu/ak/beetle-ju">
+  <meta property="og:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/og/beetle-ju.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Beetle Ju · Play in your browser. Ju grins inside a gold filmstrip wrapped in red ribbons.">
+  <!--og tags end-->
+
+  <!--twitter tags start-->
+  <meta name="twitter:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/og/beetle-ju.jpg">
+  <meta name="twitter:image:alt" content="Beetle Ju · Play in your browser">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Beetle Ju ~ Browser Port">
+  <meta name="twitter:description" content="Play an unofficial native browser port of Beetle Ju (2003).">
+  <meta name="twitter:dnt" content="on">
+  <!--twitter tags end-->
+
+  <link rel="stylesheet" href="/assets/games/beetleju/cave.css?v=43">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#webpage",
+        "url": "https://alexanderkyriakou.eu/ak/beetle-ju",
+        "name": "Beetle Ju ~ Browser Port",
+        "description": "Play the unofficial browser port of Beetle Ju, the 2003 Windows game. Dig through 40 Classic levels and unlock their Expert versions.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-27",
+        "author": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/#website"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#primaryimage"
+        },
+        "mainEntity": {
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#game"
+        },
+        "breadcrumb": {
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#breadcrumb"
+        },
+        "hasPart": {
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#guide"
+        },
+        "relatedLink": "https://alexanderkyriakou.eu/ak/beetle-ju/dev"
+      },
+      {
+        "@type": [
+          "VideoGame",
+          "WebApplication"
+        ],
+        "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#game",
+        "url": "https://alexanderkyriakou.eu/ak/beetle-ju",
+        "name": "Beetle Ju",
+        "description": "Play the unofficial browser port of Beetle Ju, the 2003 Windows game. Dig through 40 Classic levels and unlock their Expert versions.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-27",
+        "author": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "isAccessibleForFree": true,
+        "mainEntityOfPage": {
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#webpage"
+        },
+        "image": {
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#primaryimage"
+        },
+        "applicationCategory": "GameApplication",
+        "genre": [
+          "Arcade",
+          "Puzzle"
+        ],
+        "gamePlatform": "Web browser",
+        "operatingSystem": "Any operating system with a compatible browser",
+        "browserRequirements": "JavaScript, Canvas 2D and a keyboard or touch screen. Encrypted backups require Web Crypto.",
+        "playMode": "https://schema.org/SinglePlayer",
+        "numberOfPlayers": {
+          "@type": "QuantitativeValue",
+          "value": 1
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "EUR",
+          "url": "https://alexanderkyriakou.eu/ak/beetle-ju"
+        },
+        "isBasedOn": {
+          "@type": "VideoGame",
+          "name": "Beetle Ju",
+          "alternateName": "Beetle Bug",
+          "datePublished": "2003",
+          "gamePlatform": "Windows",
+          "creator": {
+            "@type": "Organization",
+            "name": "OXXO Media"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Alawar Entertainment"
+          }
+        },
+        "creditText": "Unofficial browser port by Alexander Kyriakou. OXXO Media developed the original Windows game and Alawar Entertainment published it in 2003. The original game and its assets belong to their respective owners.",
+        "featureList": [
+          "40 Classic levels",
+          "40 Expert variants unlocked after completing Classic",
+          "Landscape touch controls",
+          "Local progress and encrypted backups",
+          "Separate Classic and Expert leaderboards"
+        ],
+        "subjectOf": [
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#guide"
+          },
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/beetle-ju/dev#article"
+          }
+        ],
+        "screenshot": [
+          "https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/mobile-controls.webp",
+          "https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/mobile-controls-17.webp",
+          "https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/mobile-controls-19.webp",
+          "https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/mobile-controls-30.webp",
+          "https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/mobile-controls-40.webp"
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#guide",
+        "url": "https://alexanderkyriakou.eu/ak/beetle-ju#guide",
+        "headline": "Player’s guide",
+        "inLanguage": "en",
+        "datePublished": "2026-12-27",
+        "author": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "isAccessibleForFree": true,
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#game"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#webpage"
+        },
+        "image": {
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#primaryimage"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#primaryimage",
+        "contentUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/og/beetle-ju.jpg",
+        "url": "https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/og/beetle-ju.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "Beetle Ju · Play in your browser"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://alexanderkyriakou.eu/#person",
+        "name": "Alexander Kyriakou",
+        "url": "https://alexanderkyriakou.eu/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://alexanderkyriakou.eu/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Thoughts",
+            "item": "https://alexanderkyriakou.eu/thoughts"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Games",
+            "item": "https://alexanderkyriakou.eu/thoughts/games"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Beetle Ju",
+            "item": "https://alexanderkyriakou.eu/ak/beetle-ju"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top" class="bj-site">
+  <header class="bj-header">
+    <nav class="bj-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="https://alexanderkyriakou.eu/" title="The starting point">ak</a></li>
+        <li><a href="https://alexanderkyriakou.eu/about" title="Who am I and what this digital space is about">about</a></li>
+        <li><a href="https://alexanderkyriakou.eu/thoughts" title="Pixelated thoughts of mine">thoughts</a></li>
+      </ul>
+    </nav>
+  </header>
+<noscript><p class="nojs">Enable JavaScript to play Beetle Ju.</p></noscript>
+
+<main>
+<div class="bj-page">
+
+  <!-- ================= GAME SCREEN (cave window — no fake OS title-bar/status-bar chrome) ================= -->
+  <div class="bj-cabinet bj-at-menu" id="beetleju">
+    <button type="button" id="farewell" hidden aria-label="Ju waves goodbye. Developed by OXXO Media, published by Alawar. Return to the main menu" title="Click or press Esc to return to the menu">
+      <img alt="" width="800" height="600" loading="lazy" src="/assets/games/beetleju/assets/ui/outro.webp">
+    </button>
+    <button type="button" id="opening" aria-label="Loading Beetle Ju. Skip the opening picture">
+      <img src="/assets/games/beetleju/assets/ui/Intro.jpg" alt="Beetle Ju - To be a hero" width="800" height="600" fetchpriority="high">
+    </button>
+    <div class="bj-cabinet-body" inert>
+
+      <h1 class="bj-logo"><img src="/assets/games/beetleju/assets/ui/menu/logo.webp" alt="Beetle Ju" width="357" height="101"></h1>
+      <p class="bj-corner-tr">unofficial browser port</p>
+      <p class="bj-corner-br">v1.7</p>
+
+
+      <!-- ================= MENU ================= -->
+      <section id="menu" aria-label="Game menu">
+        <div class="bj-menu-art" aria-hidden="true"></div>
+        <div class="bj-classic-buttons" id="main-options">
+          <button id="btn-start" class="bj-choice" type="button">start game</button>
+          <button id="btn-levels" class="bj-choice" type="button" aria-controls="level-select">level select</button>
+          <button id="btn-scores" class="bj-choice" type="button" aria-controls="menu-scores">high scores</button>
+          <button id="btn-encyclopedia" class="bj-choice" type="button">encyclopedia</button>
+          <button id="btn-how" class="bj-choice" type="button" aria-controls="how-to">how to play</button>
+          <button id="btn-exit" class="bj-choice" type="button" aria-controls="farewell">exit game</button>
+        </div>
+
+        <section id="level-select" aria-label="Classic pack" hidden>
+          <div id="level-picker">
+            <div class="bj-classic-buttons">
+              <button type="button" class="bj-choice" id="play-selected" aria-describedby="selected-number">start level</button>
+              <button type="button" class="bj-choice" id="show-grid" aria-controls="level-browser">all levels</button>
+              <button type="button" class="bj-choice bj-back" data-back="btn-levels">back to main</button>
+            </div>
+            <div class="bj-film">
+              <button type="button" class="bj-step" id="level-prev" aria-label="Previous level"></button>
+              <button type="button" id="level-preview" aria-label="Play selected level" aria-describedby="selected-number">
+                <span id="selected-number" aria-live="polite"></span>
+              </button>
+              <button type="button" class="bj-step" id="level-next" aria-label="Next level"></button>
+              <span class="bj-pack">Classic pack</span>
+              <input type="range" id="level-slider" min="1" max="40" value="1" aria-label="Level">
+            </div>
+          </div>
+          <section class="bj-panel" id="level-browser" hidden>
+            <div class="pack-tabs" role="tablist" aria-label="Level pack">
+              <button type="button" class="bj-label" id="tab-classic" role="tab" aria-selected="true">classic</button>
+              <button type="button" class="bj-label" id="tab-expert" role="tab" aria-selected="false" tabindex="-1">expert</button>
+            </div>
+            <div id="grid-rules" hidden>
+              <ul class="expert-rules">
+          <li><i class="rule-monster"></i>Monsters move 50% faster</li>
+          <li><i class="rule-heart"></i>Health drains 50% faster</li>
+          <li><i class="rule-bomb"></i>Hits do 25% more damage</li>
+          <li><i class="rule-sign"></i>No signs or arrow crates</li>
+        </ul>
+              <p id="grid-lock" hidden></p>
+            </div>
+            <div id="levels-grid" role="tabpanel" aria-labelledby="tab-classic"></div>
+            <button type="button" id="hide-grid" class="bj-label">level select</button>
+          </section>
+        </section>
+
+        <section id="menu-scores" class="bj-panel" hidden>
+          <h2 class="bj-panel-title">high scores <span>classic pack</span></h2>
+          <ol id="score-list"></ol>
+          <button type="button" class="bj-choice bj-back" data-back="btn-scores">back to main</button>
+        </section>
+
+        <section id="how-to" class="bj-panel" hidden>
+          <h2 class="bj-panel-title">how to play</h2>
+          <div class="bj-how">
+            <p class="touch-tip"><b>On a phone</b> slide your left thumb across the arrows. Tap Switch to change weapons and Fire to shoot or use a door. Tap Pause to restart or leave the level.</p>
+            <p><b>Move</b> with the arrow keys (or WASD). Ju digs through the dungeon as he moves.</p>
+            <p><b>Start game</b> opens the Classic pack. Use Left and Right to choose a level and F2 to start. The first five unfinished levels are available. Each new win opens another level. You can replay any level you’ve passed in this browser.</p>
+            <p><b>Clear the level</b> by destroying every monster. Push rocks into shafts or dig out the dirt beneath them. A rock on a steel ledge can slip sideways when you step away.</p>
+            <p><b>Press 1, 2 or 3</b> for grenades, spray missiles or big bombs. Enter cycles through available weapons. Press Space to fire. Missiles travel horizontally. Big bombs sit at Ju’s feet for ten seconds, so move away.</p>
+            <p><b>Grenades</b> land one tile ahead. Walk onto a resting grenade to pick it back up. Grenades explode when they land after a fall. Keep clear of the blast.</p>
+            <p><b>Stand on a teleport</b> and press Space to travel to the matching gate.</p>
+            <p><b>Look for a spade on a door.</b> Stand in front of it and press Space to rest and refill Ju’s energy. Each visit takes longer.</p>
+            <p><b>Blast a passage</b> through bricks and rocks. Push green flasks sideways into open shafts. Touching a blue balloon starts a countdown. Push it through dirt and get clear before it explodes.</p>
+            <p><b>Earn more points</b> by collecting treasure, fruit and ammo or defeating monsters in quick succession. Fruit also restores energy.</p>
+            <p>R restarts immediately. F8 replays the entrance. Esc pauses the game. Choose Continue Level or press Esc again to resume.</p>
+            <p>M mutes or restores sound. Adjust music and effects below the game. Esc returns from the sliders.</p>
+            <p class="bj-dim">The guide below the game has tips, scoring examples and cheat codes for practice.</p>
+          </div>
+          <button type="button" class="bj-choice bj-back" data-back="btn-how">back to main</button>
+        </section>
+
+        <p id="menu-hint" class="bj-bottombar">arrow keys + enter · esc goes back</p>
+      </section>
+
+      <!-- ================= GAME ================= -->
+      <section id="game" hidden>
+        <section id="story" class="bj-intermission" role="dialog" aria-modal="true" aria-label="The story of Beetle Ju" aria-describedby="story-text" hidden>
+          <canvas id="story-art" width="800" height="600" aria-hidden="true"></canvas>
+          <p id="story-text"></p>
+          <button type="button" class="bj-choice" id="story-start">start</button>
+        </section>
+        <section id="level-intro" class="bj-intermission" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="intro-title" aria-describedby="intro-objective intro-purple intro-cactus" hidden>
+          <div class="bj-target-card">
+            <h2 id="intro-title"><span>Classic pack \ level</span></h2>
+            <p id="intro-objective">Destroy the following monsters at this level:</p>
+            <div class="bj-targets">
+              <span id="intro-purple"><img src="/assets/games/beetleju/assets/encyclopedia/blue-purple-monster-2.png" alt="Purple monsters"></span>
+              <span id="intro-cactus"><img src="/assets/games/beetleju/assets/encyclopedia/cactus-2.png" alt="Cacti"></span>
+            </div>
+          </div>
+          <button type="button" class="bj-choice" id="intro-start" aria-describedby="intro-title intro-objective intro-purple intro-cactus">start</button>
+          <p class="bj-intermission-hint">start game now</p>
+        </section>
+        <section id="pause-menu" class="bj-intermission" aria-label="Game paused" hidden>
+          <img class="bj-pause-logo" src="/assets/games/beetleju/assets/ui/menu/logo.webp" alt="Beetle Ju">
+          <div class="bj-menu-art" aria-hidden="true"></div>
+          <div class="bj-classic-buttons">
+            <button type="button" class="bj-label" id="pause-restart">restart level</button>
+            <button type="button" class="bj-label" id="pause-encyclopedia">encyclopedia</button>
+            <button type="button" class="bj-label" id="pause-exit">exit level</button>
+            <button type="button" class="bj-label" id="pause-resume">continue level</button>
+          </div>
+          <p class="bj-intermission-hint" id="pause-hint">continue level (escape)</p>
+        </section>
+        <div class="bj-gamebar">
+          <span id="level-name" class="bj-levelname">Loading…</span>
+        </div>
+
+        <div class="bj-playfield">
+          <div class="bj-hud" role="group" aria-label="Ju and weapons">
+            <span class="bj-meter bj-bag" title="Score"><span>Score </span><b id="hud-score"></b></span>
+            <span class="bj-meter bj-heart" title="Energy"><span>Energy </span><b id="hud-health"></b></span>
+            <span class="bj-meter bj-bomb" title="3 · Big bombs"><span>Big bombs </span><b id="hud-bombs"></b></span>
+            <span class="bj-meter bj-missile" title="2 · Spray missiles"><span>Spray missiles </span><b id="hud-missiles"></b></span>
+            <span class="bj-meter bj-can" title="1 · Grenades"><span>Grenades </span><b id="hud-grenades"></b></span>
+          </div>
+          <div class="bj-screen">
+            <canvas id="board" width="800" height="600" tabindex="0"
+              aria-label="Beetle Ju game. Arrow keys move Ju and dig. Select weapons with Enter or 1 to 3. Space fires or activates a teleport. R restarts. Esc pauses. M toggles sound."
+              aria-describedby="game-message">This game needs Canvas 2D.</canvas>
+            <div id="bj-message-bar" class="bj-message-bar" role="status" aria-live="polite" hidden></div>
+          </div>
+          <div class="bj-hud bj-enemies" role="group" aria-label="Monsters and bonuses">
+            <span class="bj-meter bj-purple" title="Purple monsters"><span>Purple monsters </span><b id="hud-purple"></b></span>
+            <span class="bj-meter bj-cactus" title="Cacti"><span>Cacti </span><b id="hud-cactus"></b></span>
+            <span class="bj-meter bj-disabled bj-antigravity" title="Antigravity in seconds"><span>Antigravity remaining in seconds </span><b id="hud-antigravity"></b></span>
+            <span class="bj-meter bj-disabled bj-freezer" title="Freezer in seconds"><span>Freezer remaining in seconds </span><b id="hud-freeze"></b></span>
+            <span class="bj-meter bj-disabled bj-cola" title="Protection in seconds"><span>Protection remaining in seconds </span><b id="hud-protection"></b></span>
+          </div>
+        </div>
+
+        <p id="game-message" role="status"></p>
+      </section>
+
+      <!-- ================= ENCYCLOPEDIA (in-game encyclopedia recreation) ================= -->
+      <section id="encyclopedia" hidden aria-label="Beetle Ju encyclopedia">
+        <div class="bj-ency-stage">
+          <div class="bj-ency-card">
+            <div class="bj-tab bj-tab-ency"><span>encyclopedia</span><img class="bj-tab-beetle" src="/assets/games/beetleju/assets/ui/beetle-tab.png" alt=""></div>
+
+            <button id="ency-prev" class="bj-arrow bj-arrow-left" type="button" aria-label="Previous page">
+              <svg viewBox="0 0 50 74" aria-hidden="true"><path d="M37 13 L14 37 L37 61 Z" fill="#840000" stroke="#D6C578" stroke-width="7" stroke-linejoin="round"/></svg>
+            </button>
+            <button id="ency-next" class="bj-arrow bj-arrow-right" type="button" aria-label="Next page">
+              <svg viewBox="0 0 50 74" aria-hidden="true"><path d="M13 13 L36 37 L13 61 Z" fill="#CC0000" stroke="#FFE672" stroke-width="7" stroke-linejoin="round"/></svg>
+            </button>
+
+            <div class="bj-ency-body" tabindex="0" role="region" aria-label="Encyclopedia entry">
+              <div id="ency-icons" class="bj-ency-icons"></div>
+              <div class="bj-ency-text">
+                <h2 id="ency-title" class="bj-ency-title"></h2>
+                <div id="ency-content" class="bj-ency-content"></div>
+              </div>
+            </div>
+
+            <div id="ency-scroll" class="bj-scrollbar" role="presentation" title="Page position"><div id="ency-thumb" class="bj-scroll-thumb"></div></div>
+          </div>
+
+          <button id="ency-back" class="bj-label" type="button"><span>back to main</span></button>
+        </div>
+      </section>
+
+      <p id="notice" role="status" class="notice"></p>
+    </div><!-- /.bj-cabinet-body -->
+    <button id="touch-launch" type="button" hidden><span>play full screen</span></button>
+    <p id="touch-turn" role="status" hidden>Turn your phone sideways to play.</p>
+    <div id="touch-controls" hidden>
+      <div id="touch-pad" role="group" aria-label="Move Ju">
+        <button type="button" data-key="ArrowUp" aria-label="Move up"></button>
+        <button type="button" data-key="ArrowLeft" aria-label="Move left"></button>
+        <button type="button" data-key="ArrowRight" aria-label="Move right"></button>
+        <button type="button" data-key="ArrowDown" aria-label="Move down"></button>
+      </div>
+      <div id="touch-actions">
+        <button type="button" id="touch-pause">pause</button>
+        <button type="button" id="touch-switch" aria-label="Switch weapon">switch</button>
+        <button type="button" id="touch-fire" aria-label="Fire or use a door">fire</button>
+      </div>
+    </div>
+    <div id="touch-result" hidden>
+      <input id="touch-name" type="text" aria-label="Local score name" maxlength="12" enterkeyhint="done" autocomplete="off" hidden>
+      <button id="touch-share" type="button" hidden>share</button>
+      <button id="touch-next" type="button">continue</button>
+    </div>
+    <button id="bj-exit-view" type="button" aria-label="Exit full window" title="Exit full window (Esc)" hidden>×</button>
+  </div><!-- /.bj-cabinet -->
+
+  <div id="bj-view" role="group" aria-label="Game display">
+    <button type="button" data-size="100" aria-pressed="false" title="Original size, 800 × 600">100%</button>
+    <button type="button" data-size="200" aria-pressed="true" title="Up to 1600 × 1200, fitted to this window">200%</button>
+    <button type="button" id="bj-fullscreen" aria-pressed="false">full screen</button>
+    <label class="bj-graphics">Graphics
+      <select id="bj-graphics" aria-label="Graphics">
+        <option value="1">Original</option>
+        <option value="pixel">Crisp pixels</option>
+        <option value="2">Smooth HD (2×)</option>
+        <option value="3">Smooth Ultra (3×)</option>
+      </select>
+    </label>
+  </div>
+  <div id="bj-sound" role="group" aria-label="Game audio and speed">
+    <button id="bj-mute" type="button" aria-pressed="false" aria-keyshortcuts="M">mute (M)</button>
+    <label>music <input type="range" min="0" max="100" step="1" value="28" id="bj-music"></label>
+    <label>effects <input type="range" min="0" max="100" step="1" value="55" id="bj-effects"></label>
+    <label for="bj-speed">speed
+      <input type="range" min="0" max="15" step="1" value="8" id="bj-speed"
+        aria-valuetext="100%" title="Left and right adjust speed. Double-click or press 0 to reset.">
+      <span id="bj-rate" aria-hidden="true">100%</span>
+    </label>
+  </div>
+
+  <p id="pack-switch" hidden>
+    <a hidden href="?pack=expert">Play the Expert pack →</a>
+    <span hidden id="expert-preview">Local preview · scores and progress are off.</span>
+  </p>
+  <nav class="bj-shortcuts" aria-label="Player tools"><a href="#rankings">Top 20</a><a href="#backups">Save progress</a><a href="#expert">Expert levels</a></nav>
+  <article class="bj-guide" id="guide" aria-labelledby="guide-title">
+    <div class="guide-head">
+      <div>
+        <span class="guide-strap">Beetle Ju &nbsp; / &nbsp; Classic &amp; Expert</span>
+        <h2 id="guide-title">Player’s guide</h2>
+      </div>
+      <img src="/assets/images/thoughts/beetle-ju/ju.webp" width="264" height="270" alt="">
+    </div>
+    <nav aria-label="Player’s guide">
+      <a href="#controls">Controls</a><a href="#tactics">Tactics</a><a href="#points">Scoring</a>
+      <a href="#rankings">Top 20</a><a href="#backups">Save progress</a><a href="#expert">Expert</a><a href="#history">History</a>
+      <a href="#mobile">Mobile</a><a href="#codes">Cheat codes</a>
+    </nav>
+
+    <section id="controls">
+      <h3>Controls</h3>
+      <dl class="guide-list">
+        <dt><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd></dt>
+        <dd>Move, dig, fly and push. WASD works too.</dd>
+        <dt><kbd>Space</kbd></dt><dd>Fire a weapon or use a gate.</dd>
+        <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Pick a grenade, missile or big bomb.</dd>
+        <dt><kbd>Enter</kbd></dt><dd>Cycle through available weapons.</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Pause or continue.</dd>
+        <dt><kbd>R</kbd> or <kbd>F8</kbd></dt><dd>Restart the level.</dd>
+        <dt><kbd>M</kbd></dt><dd>Mute or restore the sound.</dd>
+      </dl>
+      <p>Choose Smooth HD or Smooth Ultra under Graphics before entering full screen. Both work at any resolution. Ultra uses more memory.</p>
+      <p>I named all 40 levels for the browser version. In both Classic and Expert, you start with <em>First Dig</em> and finish with <em>Final Flight</em>.</p>
+      <p>Found a bug besides Ju? <a href="https://alexanderkyriakou.eu/contact" target="_blank" rel="noopener">Get in touch</a> and tell me which level you were playing and what happened. If you can, use the Messenger link there to send a screenshot or a short screen recording.</p>
+    </section>
+
+    <section id="tactics">
+      <h3>Meet before you greet</h3>
+      <div class="guide-items">
+        <div><img src="/assets/images/thoughts/beetle-ju/purple.webp" width="264" height="270" alt=""><p><strong>Purple monsters</strong> follow the walls. Have a grenade waiting for them.</p></div>
+        <div><img src="/assets/images/thoughts/beetle-ju/cactus.webp" width="264" height="270" alt=""><p><strong>Cacti</strong> might turn around and come after you.</p></div>
+        <div><img src="/assets/images/thoughts/beetle-ju/rock.webp" width="264" height="270" alt=""><p><strong>Rocks</strong> can slide off steel and other rocks. Mind your head.</p></div>
+        <div><img src="/assets/images/thoughts/beetle-ju/bottle.webp" width="264" height="270" alt=""><p><strong>Green vials</strong> explode on impact. Sometimes the whole row goes with them.</p></div>
+        <div><img src="/assets/images/thoughts/beetle-ju/grenade.webp" width="264" height="270" alt=""><p><strong>Grenades</strong> can be picked up again. Be quick.</p></div>
+        <div><img src="/assets/images/thoughts/beetle-ju/brick.webp" width="264" height="270" alt=""><p><strong>Bricks</strong> give way to a blast. Steel stays put.</p></div>
+        <div><img src="/assets/images/thoughts/beetle-ju/strawberry.webp" width="264" height="270" alt="Strawberry"><p><strong>Food</strong> restores up to half of Ju’s health.</p></div>
+        <div><img src="/assets/images/thoughts/beetle-ju/clock.webp" width="264" height="270" alt=""><p><strong>The freezer</strong> buys you a little peace and quiet.</p></div>
+      </div>
+      <p>Stand at a door marked with a spade and press <kbd>Space</kbd>. Ju finds food inside and comes back with more health. Use the same key at a teleport gate and you’ll come out somewhere else in the cave.</p>
+      <p>There’s more in the Encyclopedia.</p>
+    </section>
+
+    <section id="points">
+      <h3>When 10 + 10 makes 30</h3>
+      <p>Each monster starts at 10 points. Kill two together on a fresh level and you get 10 for the first and 20 for the second. Leave half a game second between them and the second pays 15. Wait a full second and you get 10 each.</p>
+      <p>Food, ammunition and treasure build the same bonus. Plan a short run of pickups before dropping a rock. A long chain can pay up to six times an item’s base value. Walking, digging, firing and recovering a grenade earn no points. Explosions can destroy treasure before you reach it.</p>
+      <dl class="guide-list">
+        <dt>2 points</dt><dd>A single grenade pickup</dd>
+        <dt>5 points</dt><dd>Food, a grenade crate, a blue or orange gem, or a coin marked 1</dd>
+        <dt>10 points</dt><dd>A monster, an antigravity pickup or a missile refill</dd>
+        <dt>15 points</dt><dd>Cola, a freezer, a big bomb refill, a red or green gem, or a coin marked 3</dd>
+        <dt>25 points</dt><dd>A gold gem or a coin marked 5</dd>
+      </dl>
+      <h3 class="guide-share">Sharing a score</h3>
+      <p>At the end of a run, confirm your name with <kbd>Enter</kbd> if you qualify. Choose <strong>Share score</strong> or press <kbd>S</kbd> on the scores screen to save a snapshot or copy the game link. Attach the PNG yourself when posting to X, Facebook, WhatsApp or Bluesky. From the main menu, High Scores can make a card for an older score.</p>
+    </section>
+
+    <section id="rankings" class="bj-tools">
+      <h3>Top 20</h3>
+      <p>One best score per player on each board. Start a ranked run here to have your score checked. Classic and Expert each start at level 1 and have their own Top 20.</p>
+      <div class="bj-fields">
+        <label>Scoreboard <select id="rank-board"><option value="0">Classic</option><option value="1">Expert</option></select></label>
+        <button id="rank-load" type="button">Refresh scores</button>
+      </div>
+      <div id="rank-body" hidden>
+        <p class="rank-freshness">Last refreshed <time id="rank-refreshed"></time></p>
+        <div class="bj-table" role="region" aria-labelledby="rank-caption" tabindex="0">
+          <table>
+            <caption id="rank-caption">Top 20</caption>
+            <thead><tr><th scope="col">Place</th><th scope="col">Player</th><th scope="col">Points</th></tr></thead>
+            <tbody id="rank-rows"></tbody>
+          </table>
+        </div>
+        <p>Ranked play sends your game inputs for verification at the end of each level. Only the score entry is saved online. A cookie identifies this browser. Pick a public nickname of up to 20 characters. A four-digit number helps tell players apart. Your local name and saved levels stay here.</p>
+        <div id="rank-check"></div>
+        <div class="bj-fields">
+          <label>Public nickname <input id="rank-name" name="nickname" autocomplete="nickname" required maxlength="20" placeholder="Your name" aria-describedby="rank-status"></label>
+          <button type="button" id="rank-start">Play ranked</button>
+        </div>
+      </div>
+      <p role="status" id="rank-status"></p>
+    </section>
+    <section id="backups" class="bj-tools">
+      <h3>Save your progress</h3>
+      <p id="save-count"></p>
+      <p>This browser remembers cleared levels automatically. Clearing site data or closing a private session can remove them. Save an encrypted file before changing browser or device.</p>
+      <p>Choose a password for your backup and keep it safe. There’s no password recovery. The file contains your cleared levels from both packs. Scores and unfinished games stay out of it.</p>
+      <div class="bj-fields">
+        <label>Backup password <input type="password" id="save-pass" autocomplete="new-password" minlength="8" maxlength="256" placeholder="At least 8 characters"></label>
+        <button type="button" id="save-export">Export JSON</button>
+      </div>
+      <p>To restore, return to the menu, enter the same password above and select your file. Import adds any missing clears and keeps the ones you already have.</p>
+      <div class="bj-fields">
+        <label class="bj-drop" id="save-drop" for="save-file">
+          <input id="save-file" type="file" accept=".json,application/json" aria-describedby="save-name save-status">
+          <span>Drop your backup here or <u>choose a file</u></span>
+          <small id="save-name" dir="auto" aria-live="polite">One JSON file · up to 16 KB</small>
+        </label>
+        <button type="button" id="save-import">Import progress</button>
+      </div>
+      <p id="save-status" role="status"></p>
+    </section>
+
+    <section id="expert">
+      <h3>Expert campaign</h3>
+      <p>Finish all 40 Classic levels to unlock Expert. Same caves, less time to admire them.</p>
+      <ul class="expert-rules">
+          <li><i class="rule-monster"></i>Monsters move 50% faster</li>
+          <li><i class="rule-heart"></i>Health drains 50% faster</li>
+          <li><i class="rule-bomb"></i>Hits do 25% more damage</li>
+          <li><i class="rule-sign"></i>No signs or arrow crates</li>
+        </ul>
+      <p>There’s no countdown. Your points carry over between levels, and Expert has its own Top 20.</p>
+    </section>
+
+    <section id="history">
+      <h3>€4.99 for a funny little disc</h3>
+      <p>Around 2005 or 2006, I came across Beetle Ju at Germanos. €4.99. I remember how curious and impressed I was by the shape of the disc. So small, and with the sides cut off!</p>
+      <p>Very likely it was a few weeks before Christmas. For years I had it in my head that I’d bought some sort of Christmas special edition. Which wasn’t, and still ain’t, true.</p>
+      <p>I copied the installation files over to the hard drive and later to a USB stick, just in case I lost the game. Also, it was a bit easier to share it with friends that way. I still have the disc somewhere, lost in the material clutter of time.</p>
+      <p>I remember gameX on the case. Was it the distributor? I still haven’t managed to find a photo of that particular little disc or its case.</p>
+      <p>The game brought me joy then and still does. One of the few games where I leave the sound on as well. Fun little bug.</p>
+      <h3 class="guide-share">Also known as</h3>
+      <ul class="game-titles">
+        <li>English · Beetle Ju and Beetle Bug</li>
+        <li>Spanish · <span lang="es">Explosión de Monstruos</span></li>
+        <li>Russian · <span lang="ru">Операция «Жук»</span></li>
+      </ul>
+      <p>OXXO Media developed the Windows game and Alawar Entertainment published it in 2003. The manual credits <em>Digger</em> as its inspiration. <a href="/ak/beetle-ju/dev">Here’s how Ju made his way into the browser.</a></p>
+    </section>
+
+    <section id="mobile">
+      <h3>Beetle Ju on mobile</h3>
+      <p>You can play Beetle Ju right in your phone’s browser. Tap <b>Play full screen</b> and turn your phone sideways.</p>
+      <div class="mobile-gallery" role="region" aria-label="Beetle Ju on mobile" aria-roledescription="carousel">
+        <div class="mobile-slides" id="mobile-slides">
+          <figure>
+            <a href="/assets/images/thoughts/beetle-ju/mobile-controls.webp?v=53" target="_blank" rel="noopener">
+              <img src="/assets/images/thoughts/beetle-ju/mobile-controls.webp?v=53" width="2532" height="1170" loading="lazy" decoding="async" alt="Beetle Ju on mobile, Level 1. Ju pushes a rock above a purple monster with the right arrow held down.">
+            </a>
+            <figcaption><strong>Level 1 · First Dig</strong>Hold the right arrow a little longer. That purple fellow is in for a surprise.</figcaption>
+          </figure>
+          <figure>
+            <a href="/assets/images/thoughts/beetle-ju/mobile-controls-17.webp" target="_blank" rel="noopener">
+              <img src="/assets/images/thoughts/beetle-ju/mobile-controls-17.webp" width="2532" height="1170" loading="lazy" decoding="async" alt="Beetle Ju on mobile, Level 17. Ju flies between frozen cacti. The freezer timer at the bottom right shows 54 seconds.">
+            </a>
+            <figcaption><strong>Level 17 · Freeze Frame</strong>Those cacti won’t stay frozen forever. Keep an eye on the clock at the bottom right.</figcaption>
+          </figure>
+          <figure>
+            <a href="/assets/images/thoughts/beetle-ju/mobile-controls-19.webp" target="_blank" rel="noopener">
+              <img src="/assets/images/thoughts/beetle-ju/mobile-controls-19.webp" width="2532" height="1170" loading="lazy" decoding="async" alt="Beetle Ju on mobile, Level 19. Ju flies up between iron weights with 87 seconds of antigravity left.">
+            </a>
+            <figcaption><strong>Level 19 · Upside Down</strong>With gravity reversed, even a grenade can fly up a shaft.</figcaption>
+          </figure>
+          <figure>
+            <a href="/assets/images/thoughts/beetle-ju/mobile-controls-30.webp" target="_blank" rel="noopener">
+              <img src="/assets/images/thoughts/beetle-ju/mobile-controls-30.webp" width="2532" height="1170" loading="lazy" decoding="async" alt="Beetle Ju on mobile, Level 30. Ju digs beside a cluster of green vials with seven grenades left at the bottom left.">
+            </a>
+            <figcaption><strong>Level 30 · Last Call</strong>One vial can set off the whole bunch. Leave yourself a way out.</figcaption>
+          </figure>
+          <figure>
+            <a href="/assets/images/thoughts/beetle-ju/mobile-controls-40.webp" target="_blank" rel="noopener">
+              <img src="/assets/images/thoughts/beetle-ju/mobile-controls-40.webp" width="2532" height="1170" loading="lazy" decoding="async" alt="Beetle Ju on mobile, Level 40. Ju stands above rows of purple monsters. The counters show eight grenades and 24 monsters.">
+            </a>
+            <figcaption><strong>Level 40 · Final Flight</strong>Eight grenades, 24 monsters. Make each one count.</figcaption>
+          </figure>
+        </div>
+        <div class="mobile-gallery-controls" hidden>
+          <button type="button" aria-label="Previous screenshot"></button>
+          <button type="button" aria-label="Next screenshot"></button>
+        </div>
+      </div>
+      <p><strong>Left thumb.</strong> Hold an arrow to move, dig or push. Slide to another arrow to turn. Taps just outside the arrows count too. Lift your thumb or slide back to the middle to stop.</p>
+      <p><strong>Right thumb.</strong> Tap <b>Switch</b> to change weapons and <b>Fire</b> to use one. You can fire while moving. At a door, tap <b>Fire</b> to go through.</p>
+      <p>Need a break? Tap <b>Pause</b>. From there you can restart, leave the level or tap <b>Continue level</b> to pick up where you left off.</p>
+    </section>
+
+    <section id="codes">
+      <h3>Cheat codes</h3>
+      <p>Once Ju steps out of the door, type any code below while playing. These are the original Windows codes. In the browser, a code resets your points and makes the run <strong>unranked</strong>. You can’t save or share that score or unlock levels. Restarting keeps the run unranked. Return to the main menu to play for points again.</p>
+      <dl class="guide-list">
+        <dt><code>BJHEALTH</code></dt><dd>Refill Ju’s energy</dd>
+        <dt><code>BJAMMO</code> or <code>BJBOMB</code></dt><dd>Add six grenades</dd>
+        <dt><code>BJROCKET</code> or <code>BJFBALL</code></dt><dd>Add three spray missiles</dd>
+        <dt><code>BJBBOMB</code></dt><dd>Add one big bomb</dd>
+        <dt><code>BJCOLA</code></dt><dd>Add 30 seconds of protection</dd>
+        <dt><code>BJTIME</code></dt><dd>Add 30 seconds of freeze time</dd>
+        <dt><code>BJANTIG</code></dt><dd>Add 30 seconds of antigravity</dd>
+      </dl>
+    </section>
+    <p class="guide-end"><a href="#beetleju">Back to the game ↑</a> <span>Beetle Ju © 2003 OXXO Media and Alawar Entertainment. All original game assets belong to their respective owners. <a href="/assets/licenses/beetle-ju-LICENSE.md">Licenses and attribution</a>.</span></p>
+    <footer class="postfooter">
+      <span class="postfooter-mark">ak</span>
+      <div class="postfooter-top">
+        <div class="postfooter-topics">
+          <span class="postfooter-topics-label">Follow the 🐰 <span>›</span></span>
+          <nav class="postfooter-tags" aria-label="Related pages">
+            <a href="https://alexanderkyriakou.eu/thoughts/games">games</a>
+          </nav>
+        </div>
+      </div>
+      <div class="postfooter-bottom">
+        <div class="postfooter-info">
+          <p>Author is I, <a href="https://alexanderkyriakou.eu/">Alexander Kyriakou</a></p>
+          <p class="postfooter-assistants">
+            <span class="postfooter-proofreader">Assistants<button type="button" class="postfooter-info-trigger" aria-label="About the assistants" aria-describedby="assistant-tooltip">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.5v4"/><circle cx="8" cy="5" r=".55" fill="currentColor" stroke="none"/></svg>
+            </button><span class="postfooter-tooltip" id="assistant-tooltip" role="tooltip">I wrote the brief and played both versions to compare them. The LLM helped unpack the game files, build the browser version, auto-test the levels and write these pages.</span></span>, Mistral 5 Flash
+          </p>
+          <p class="postfooter-dates"><span><span>Published</span> <time datetime="2026-12-27">Dec 27, 2026</time></span></p>
+        </div>
+        <div class="postfooter-share">
+          <button type="button" title="Copy page URL"><span class="postfooter-share-label">Share me</span><span class="link-copied">Link copied ✓</span></button>
+          <span class="postfooter-share-status" role="status"></span>
+        </div>
+      </div>
+    </footer>
+  </article>
+
+</div>
+</main>
+
+<footer class="bj-footer">
+  <div class="bj-patrol">
+    <canvas id="bj-walk" aria-hidden="true" width="1000" height="188"></canvas>
+  </div>
+  <div class="bj-credits">
+    <div>
+      <p>Handcrafted by <a href="https://alexanderkyriakou.eu/">Alexander Kyriakou</a> © <span id="copy-year"></span></p>
+      <nav aria-label="Footer">
+        <a href="https://github.com/alexanderkyriakou/alexanderkyriakou.eu" rel="noopener">Source on GitHub</a>
+        <a href="https://alexanderkyriakou.eu/licensing">Licensing</a>
+        <a href="/ak/beetle-ju/dev">Development notes</a>
+      </nav>
+    </div>
+    <ul class="bj-socials">
+        <li><a href="https://www.linkedin.com/in/alexanderkyriakou/" title="Alexander Kyriakou on Linkedin" target="_blank" rel="me noopener noreferrer"><svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path d="M12 9.55C12.917 8.613 14.111 8 15.5 8a5.5 5.5 0 0 1 5.5 5.5V21h-2v-7.5a3.5 3.5 0 0 0-7 0V21h-2V8.5h2v1.05zM5 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm-1 2h2V21H4V8.5z"/> </g> </svg></a></li>
+        <li><a href="https://www.facebook.com/kyriakoualexander/" title="Alexander Kyriakou on Facebook" target="_blank" rel="me noopener noreferrer"><svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path fill-rule="nonzero" d="M13 9h4.5l-.5 2h-4v9h-2v-9H7V9h4V7.128c0-1.783.186-2.43.534-3.082a3.635 3.635 0 0 1 1.512-1.512C13.698 2.186 14.345 2 16.128 2c.522 0 .98.05 1.372.15V4h-1.372c-1.324 0-1.727.078-2.138.298-.304.162-.53.388-.692.692-.22.411-.298.814-.298 2.138V9z"/> </g> </svg></a></li>
+        <li><a href="https://alexanderkyriakou.eu/contact" title="Contact Alexander Kyriakou"><svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path d="M5.455 15L1 18.5V3a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v12H5.455zm-.692-2H16V4H3v10.385L4.763 13zM8 17h10.237L20 18.385V8h1a1 1 0 0 1 1 1v13.5L17.545 19H9a1 1 0 0 1-1-1v-1z"/> </g> </svg></a></li>
+      </ul>
+    <a class="bj-top" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+<script defer src="/assets/js/main.js"></script>
+<script type="module" src="/assets/games/beetleju/src/patrol.js?v=43"></script>
+</body>
+</html>

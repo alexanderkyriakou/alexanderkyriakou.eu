@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="54" height="150" viewBox="0 0 54 150">
+  <path id="arrow" d="M5 10Q5-3 16 4L47 32Q53 37 47 43L16 70Q5 77 5 64Z" fill="#840000" stroke="#d6c578" stroke-width="4"/>
+  <path transform="translate(0 75)" d="M5 10Q5-3 16 4L47 32Q53 37 47 43L16 70Q5 77 5 64Z" fill="#c00" stroke="#ffe672" stroke-width="4"/>
+</svg>

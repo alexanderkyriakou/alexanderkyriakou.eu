@@ -1,0 +1,726 @@
+{
+ "generated": "2026-12-24T21:25:15",
+ "generator": "work/overlay_extract.py (overlays subagent)",
+ "source": "work/extracted2/SpriteCellObj1.{spr,png} + SpriteCellObj2.{spr,png}",
+ "parser": "flip-aware .spr (work/ju_spr.py pattern): rect = (u1*W, (1-v2)*H, u2*W, (1-v1)*H); V axis flipped in PNG",
+ "pitch": 80,
+ "drawFormula": "screenX = cellOriginX - meta[0]; screenY = cellOriginY - meta[2]; cellOriginX = x*80 - cam.x + drawOffset.x; cellOriginY = y*80 - cam.y + drawOffset.y (app.js conventions: PITCH 80, drawOffset from data/tiles.json {-3,20})",
+ "b3Map": {
+  "56": "torch",
+  "57": "bracket",
+  "61": "door"
+ },
+ "torchFrameMs": 100,
+ "torchTimingNote": "ESTIMATE (not measured): 100 ms/frame per work/rf_b3_overlay_spec.md (~10 fps proposal). No frame-exact real-game timing capture exists (mech2 shots ~1.25 s apart). Sequence unverified \u2014 two candidates: torchAnim (12 flame frames, excludes no-flame f14) or torchAnimAlt (full f8-f20 incl. f14 flame-dip). Tune against the real game.",
+ "torchAnimAltNote": "torchAnimAlt = full f8-f20 loop (13 frames incl. no-flame f14)",
+ "doorDefault": "SpriteCellObj2_f18",
+ "doorNote": "Obj2_f18 verified vs REAL-GAME captures with the extracted PNG (work/overlay_verify.py -> work/overlay_verify.json): start01 door cell (4,3) in work/live/cur.png NCC=1.0000; start03 door cell (6,3) in work/live/mech2_01_current.png NCC=0.9886. Next-best door frames f19-f22 score <=0.34 in both levels -> f18 is the b3=61 door frame (2/2 levels tested). f19/f20 = door variants with red panels, f21/f22 = angel statues, f12-f17 = small parts (semantics unknown).",
+ "positioningNote": "Draw at cellOrigin - hotspot (same formula as terrain fronts; cellOrigin = (x*80 - cam.x + drawOffset.x, y*80 - cam.y + drawOffset.y)). Measured in cur.png (alignment GX=-44,GY=20 from tex_match_cur): door f18 abs top-left (281,265) = formula+(0,-2); metal front (5,2) NCC=1.0000 abs (355,168) = formula+(0,-2). Door-vs-metal(5,2) relative offset (-74,+97) is reproduced EXACTLY by formula+0 in the port (port metal (5,2) at (356,170), door formula+0 at (282,267) -> (-74,+97)), so NO dy nudge is applied. Other metal cells scatter between d=(0,-2) and d=(4,0) peaks (all NCC>=0.987) \u2014 template ambiguity, +-2-4px alignment noise; see work/overlay_verify.json.",
+ "frames": {
+  "SpriteCellObj1_f7": {
+   "file": "SpriteCellObj1_f7.png",
+   "sheet": "SpriteCellObj1",
+   "frame": 7,
+   "role": "bracket",
+   "b3": 57,
+   "w": 37,
+   "h": 46,
+   "meta": [
+    -25,
+    62,
+    -21,
+    67,
+    68,
+    142
+   ],
+   "hotspot": [
+    -25,
+    -21
+   ],
+   "uvRect": [
+    68,
+    142,
+    105,
+    188
+   ]
+  },
+  "SpriteCellObj1_f8": {
+   "file": "SpriteCellObj1_f8.png",
+   "sheet": "SpriteCellObj1",
+   "frame": 8,
+   "role": "torch",
+   "b3": 56,
+   "w": 35,
+   "h": 64,
+   "meta": [
+    -25,
+    60,
+    -3,
+    67,
+    263,
+    135
+   ],
+   "hotspot": [
+    -25,
+    -3
+   ],
+   "uvRect": [
+    263,
+    135,
+    298,
+    199
+   ]
+  },
+  "SpriteCellObj1_f9": {
+   "file": "SpriteCellObj1_f9.png",
+   "sheet": "SpriteCellObj1",
+   "frame": 9,
+   "role": "torch",
+   "b3": 56,
+   "w": 34,
+   "h": 65,
+   "meta": [
+    -25,
+    59,
+    -2,
+    67,
+    34,
+    138
+   ],
+   "hotspot": [
+    -25,
+    -2
+   ],
+   "uvRect": [
+    34,
+    138,
+    68,
+    203
+   ]
+  },
+  "SpriteCellObj1_f10": {
+   "file": "SpriteCellObj1_f10.png",
+   "sheet": "SpriteCellObj1",
+   "frame": 10,
+   "role": "torch",
+   "b3": 56,
+   "w": 36,
+   "h": 62,
+   "meta": [
+    -25,
+    61,
+    -5,
+    67,
+    298,
+    135
+   ],
+   "hotspot": [
+    -25,
+    -5
+   ],
+   "uvRect": [
+    298,
+    135,
+    334,
+    197
+   ]
+  },
+  "SpriteCellObj1_f11": {
+   "file": "SpriteCellObj1_f11.png",
+   "sheet": "SpriteCellObj1",
+   "frame": 11,
+   "role": "torch",
+   "b3": 56,
+   "w": 35,
+   "h": 67,
+   "meta": [
+    -25,
+    60,
+    0,
+    67,
+    228,
+    71
+   ],
+   "hotspot": [
+    -25,
+    0
+   ],
+   "uvRect": [
+    228,
+    71,
+    263,
+    138
+   ]
+  },
+  "SpriteCellObj1_f12": {
+   "file": "SpriteCellObj1_f12.png",
+   "sheet": "SpriteCellObj1",
+   "frame": 12,
+   "role": "torch",
+   "b3": 56,
+   "w": 36,
+   "h": 64,
+   "meta": [
+    -25,
+    61,
+    -3,
+    67,
+    0,
+    74
+   ],
+   "hotspot": [
+    -25,
+    -3
+   ],
+   "uvRect": [
+    0,
+    74,
+    36,
+    138
+   ]
+  },
+  "SpriteCellObj1_f13": {
+   "file": "SpriteCellObj1_f13.png",
+   "sheet": "SpriteCellObj1",
+   "frame": 13,
+   "role": "torch",
+   "b3": 56,
+   "w": 36,
+   "h": 64,
+   "meta": [
+    -25,
+    61,
+    -3,
+    67,
+    335,
+    71
+   ],
+   "hotspot": [
+    -25,
+    -3
+   ],
+   "uvRect": [
+    335,
+    71,
+    371,
+    135
+   ]
+  },
+  "SpriteCellObj1_f14": {
+   "file": "SpriteCellObj1_f14.png",
+   "sheet": "SpriteCellObj1",
+   "frame": 14,
+   "role": "torch",
+   "b3": 56,
+   "w": 37,
+   "h": 46,
+   "meta": [
+    -25,
+    62,
+    -21,
+    67,
+    193,
+    138
+   ],
+   "hotspot": [
+    -25,
+    -21
+   ],
+   "uvRect": [
+    193,
+    138,
+    230,
+    184
+   ],
+   "note": "no-flame bracket-only frame (h=46, same dims as f7); excluded from default torchAnim"
+  },
+  "SpriteCellObj1_f15": {
+   "file": "SpriteCellObj1_f15.png",
+   "sheet": "SpriteCellObj1",
+   "frame": 15,
+   "role": "torch",
+   "b3": 56,
+   "w": 35,
+   "h": 64,
+   "meta": [
+    -25,
+    60,
+    -3,
+    67,
+    36,
+    74
+   ],
+   "hotspot": [
+    -25,
+    -3
+   ],
+   "uvRect": [
+    36,
+    74,
+    71,
+    138
+   ]
+  },
+  "SpriteCellObj1_f16": {
+   "file": "SpriteCellObj1_f16.png",
+   "sheet": "SpriteCellObj1",
+   "frame": 16,
+   "role": "torch",
+   "b3": 56,
+   "w": 34,
+   "h": 65,
+   "meta": [
+    -25,
+    59,
+    -2,
+    67,
+    0,
+    138
+   ],
+   "hotspot": [
+    -25,
+    -2
+   ],
+   "uvRect": [
+    0,
+    138,
+    34,
+    203
+   ]
+  },
+  "SpriteCellObj1_f17": {
+   "file": "SpriteCellObj1_f17.png",
+   "sheet": "SpriteCellObj1",
+   "frame": 17,
+   "role": "torch",
+   "b3": 56,
+   "w": 36,
+   "h": 62,
+   "meta": [
+    -25,
+    61,
+    -5,
+    67,
+    334,
+    135
+   ],
+   "hotspot": [
+    -25,
+    -5
+   ],
+   "uvRect": [
+    334,
+    135,
+    370,
+    197
+   ]
+  },
+  "SpriteCellObj1_f18": {
+   "file": "SpriteCellObj1_f18.png",
+   "sheet": "SpriteCellObj1",
+   "frame": 18,
+   "role": "torch",
+   "b3": 56,
+   "w": 35,
+   "h": 67,
+   "meta": [
+    -25,
+    60,
+    0,
+    67,
+    193,
+    71
+   ],
+   "hotspot": [
+    -25,
+    0
+   ],
+   "uvRect": [
+    193,
+    71,
+    228,
+    138
+   ]
+  },
+  "SpriteCellObj1_f19": {
+   "file": "SpriteCellObj1_f19.png",
+   "sheet": "SpriteCellObj1",
+   "frame": 19,
+   "role": "torch",
+   "b3": 56,
+   "w": 36,
+   "h": 64,
+   "meta": [
+    -25,
+    61,
+    -3,
+    67,
+    299,
+    71
+   ],
+   "hotspot": [
+    -25,
+    -3
+   ],
+   "uvRect": [
+    299,
+    71,
+    335,
+    135
+   ]
+  },
+  "SpriteCellObj1_f20": {
+   "file": "SpriteCellObj1_f20.png",
+   "sheet": "SpriteCellObj1",
+   "frame": 20,
+   "role": "torch",
+   "b3": 56,
+   "w": 36,
+   "h": 64,
+   "meta": [
+    -25,
+    61,
+    -3,
+    67,
+    263,
+    71
+   ],
+   "hotspot": [
+    -25,
+    -3
+   ],
+   "uvRect": [
+    263,
+    71,
+    299,
+    135
+   ]
+  },
+  "SpriteCellObj2_f12": {
+   "file": "SpriteCellObj2_f12.png",
+   "sheet": "SpriteCellObj2",
+   "frame": 12,
+   "role": "door",
+   "b3": 61,
+   "w": 9,
+   "h": 12,
+   "meta": [
+    -35,
+    44,
+    -74,
+    86,
+    368,
+    52
+   ],
+   "hotspot": [
+    -35,
+    -74
+   ],
+   "uvRect": [
+    368,
+    52,
+    377,
+    64
+   ]
+  },
+  "SpriteCellObj2_f13": {
+   "file": "SpriteCellObj2_f13.png",
+   "sheet": "SpriteCellObj2",
+   "frame": 13,
+   "role": "door",
+   "b3": 61,
+   "w": 11,
+   "h": 10,
+   "meta": [
+    -34,
+    45,
+    -76,
+    86,
+    368,
+    20
+   ],
+   "hotspot": [
+    -34,
+    -76
+   ],
+   "uvRect": [
+    368,
+    20,
+    379,
+    30
+   ]
+  },
+  "SpriteCellObj2_f14": {
+   "file": "SpriteCellObj2_f14.png",
+   "sheet": "SpriteCellObj2",
+   "frame": 14,
+   "role": "door",
+   "b3": 61,
+   "w": 11,
+   "h": 10,
+   "meta": [
+    -34,
+    45,
+    -76,
+    86,
+    368,
+    30
+   ],
+   "hotspot": [
+    -34,
+    -76
+   ],
+   "uvRect": [
+    368,
+    30,
+    379,
+    40
+   ]
+  },
+  "SpriteCellObj2_f15": {
+   "file": "SpriteCellObj2_f15.png",
+   "sheet": "SpriteCellObj2",
+   "frame": 15,
+   "role": "door",
+   "b3": 61,
+   "w": 13,
+   "h": 8,
+   "meta": [
+    -32,
+    45,
+    -79,
+    87,
+    361,
+    72
+   ],
+   "hotspot": [
+    -32,
+    -79
+   ],
+   "uvRect": [
+    361,
+    72,
+    374,
+    80
+   ]
+  },
+  "SpriteCellObj2_f16": {
+   "file": "SpriteCellObj2_f16.png",
+   "sheet": "SpriteCellObj2",
+   "frame": 16,
+   "role": "door",
+   "b3": 61,
+   "w": 32,
+   "h": 9,
+   "meta": [
+    -23,
+    55,
+    -75,
+    84,
+    329,
+    66
+   ],
+   "hotspot": [
+    -23,
+    -75
+   ],
+   "uvRect": [
+    329,
+    66,
+    361,
+    75
+   ]
+  },
+  "SpriteCellObj2_f17": {
+   "file": "SpriteCellObj2_f17.png",
+   "sheet": "SpriteCellObj2",
+   "frame": 17,
+   "role": "door",
+   "b3": 61,
+   "w": 49,
+   "h": 5,
+   "meta": [
+    -16,
+    65,
+    -77,
+    82,
+    192,
+    73
+   ],
+   "hotspot": [
+    -16,
+    -77
+   ],
+   "uvRect": [
+    192,
+    73,
+    241,
+    78
+   ]
+  },
+  "SpriteCellObj2_f18": {
+   "file": "SpriteCellObj2_f18.png",
+   "sheet": "SpriteCellObj2",
+   "frame": 18,
+   "role": "door",
+   "b3": 61,
+   "w": 71,
+   "h": 66,
+   "meta": [
+    -5,
+    76,
+    -7,
+    73,
+    297,
+    0
+   ],
+   "hotspot": [
+    -5,
+    -7
+   ],
+   "uvRect": [
+    297,
+    0,
+    368,
+    66
+   ]
+  },
+  "SpriteCellObj2_f19": {
+   "file": "SpriteCellObj2_f19.png",
+   "sheet": "SpriteCellObj2",
+   "frame": 19,
+   "role": "door",
+   "b3": 61,
+   "w": 77,
+   "h": 73,
+   "meta": [
+    -2,
+    79,
+    -7,
+    80,
+    143,
+    0
+   ],
+   "hotspot": [
+    -2,
+    -7
+   ],
+   "uvRect": [
+    143,
+    0,
+    220,
+    73
+   ]
+  },
+  "SpriteCellObj2_f20": {
+   "file": "SpriteCellObj2_f20.png",
+   "sheet": "SpriteCellObj2",
+   "frame": 20,
+   "role": "door",
+   "b3": 61,
+   "w": 77,
+   "h": 73,
+   "meta": [
+    -2,
+    79,
+    -7,
+    80,
+    220,
+    0
+   ],
+   "hotspot": [
+    -2,
+    -7
+   ],
+   "uvRect": [
+    220,
+    0,
+    297,
+    73
+   ]
+  },
+  "SpriteCellObj2_f21": {
+   "file": "SpriteCellObj2_f21.png",
+   "sheet": "SpriteCellObj2",
+   "frame": 21,
+   "role": "door",
+   "b3": 61,
+   "w": 71,
+   "h": 94,
+   "meta": [
+    -15,
+    86,
+    7,
+    87,
+    72,
+    0
+   ],
+   "hotspot": [
+    -15,
+    7
+   ],
+   "uvRect": [
+    72,
+    0,
+    143,
+    94
+   ]
+  },
+  "SpriteCellObj2_f22": {
+   "file": "SpriteCellObj2_f22.png",
+   "sheet": "SpriteCellObj2",
+   "frame": 22,
+   "role": "door",
+   "b3": 61,
+   "w": 72,
+   "h": 97,
+   "meta": [
+    -14,
+    86,
+    10,
+    87,
+    0,
+    0
+   ],
+   "hotspot": [
+    -14,
+    10
+   ],
+   "uvRect": [
+    0,
+    0,
+    72,
+    97
+   ]
+  }
+ },
+ "torchAnim": [
+  "SpriteCellObj1_f8",
+  "SpriteCellObj1_f9",
+  "SpriteCellObj1_f10",
+  "SpriteCellObj1_f11",
+  "SpriteCellObj1_f12",
+  "SpriteCellObj1_f13",
+  "SpriteCellObj1_f15",
+  "SpriteCellObj1_f16",
+  "SpriteCellObj1_f17",
+  "SpriteCellObj1_f18",
+  "SpriteCellObj1_f19",
+  "SpriteCellObj1_f20"
+ ],
+ "torchAnimAlt": [
+  "SpriteCellObj1_f8",
+  "SpriteCellObj1_f9",
+  "SpriteCellObj1_f10",
+  "SpriteCellObj1_f11",
+  "SpriteCellObj1_f12",
+  "SpriteCellObj1_f13",
+  "SpriteCellObj1_f14",
+  "SpriteCellObj1_f15",
+  "SpriteCellObj1_f16",
+  "SpriteCellObj1_f17",
+  "SpriteCellObj1_f18",
+  "SpriteCellObj1_f19",
+  "SpriteCellObj1_f20"
+ ]
+}

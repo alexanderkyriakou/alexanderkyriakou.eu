@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="90" viewBox="0 0 180 90">
+  <!-- Beetle Ju green-panel texture: darker-green topographic waves + dot clusters + bubbles.
+       Transparent background; layer over the yellow-green CSS gradient. -->
+  <g fill="none" stroke="#5c7a00" stroke-linecap="round">
+    <path d="M0 24 Q22 10 45 24 T90 24 T135 24 T180 24" stroke-width="5" opacity="0.40"/>
+    <path d="M0 62 Q22 48 45 62 T90 62 T135 62 T180 62" stroke-width="5" opacity="0.40"/>
+    <path d="M0 43 Q22 33 45 43 T90 43 T135 43 T180 43" stroke-width="3" opacity="0.55"/>
+    <path d="M0 80 Q22 72 45 80 T90 80 T135 80 T180 80" stroke-width="3" opacity="0.30"/>
+  </g>
+  <g fill="#5c7a00" opacity="0.45">
+    <circle cx="34" cy="36" r="2.4"/><circle cx="40" cy="31" r="2.4"/><circle cx="38" cy="41" r="2.4"/>
+    <circle cx="110" cy="72" r="2.4"/><circle cx="116" cy="67" r="2.4"/><circle cx="114" cy="77" r="2.4"/>
+    <circle cx="156" cy="14" r="2.4"/><circle cx="162" cy="19" r="2.4"/><circle cx="160" cy="9" r="2.4"/>
+    <circle cx="72" cy="58" r="2"/><circle cx="77" cy="54" r="2"/>
+  </g>
+  <circle cx="146" cy="40" r="17" fill="#cde34a" opacity="0.30"/>
+  <circle cx="146" cy="40" r="17" fill="none" stroke="#7a9410" stroke-width="2" opacity="0.45"/>
+  <circle cx="66" cy="74" r="10" fill="#cde34a" opacity="0.28"/>
+  <circle cx="66" cy="74" r="10" fill="none" stroke="#7a9410" stroke-width="1.5" opacity="0.4"/>
+  <circle cx="20" cy="60" r="7" fill="#cde34a" opacity="0.25"/>
+</svg>

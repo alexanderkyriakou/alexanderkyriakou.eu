@@ -1,0 +1,420 @@
+/*
+ * The contents of this file are subject to the Common Public Attribution License Version 1.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at https://alexanderkyriakou.eu/assets/licenses/CPAL-1-0.txt. The License is based on the Mozilla Public License Version 1.1 but Sections 14 and 15 have been added to cover use of software over a computer network and provide for limited attribution for the Original Developer. In addition, Exhibit A has been modified to be consistent with Exhibit B.
+ *
+ * Software distributed under the License is distributed on an "AS IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or implied. See the License for the specific language governing rights and limitations under the License.
+ *
+ * The Original Code is the original browser software for the unofficial Beetle Ju port by Alexander Kyriakou, including its JavaScript, CSS and dedicated HTML interface at https://alexanderkyriakou.eu/ak/beetle-ju and https://alexanderkyriakou.eu/ak/beetle-ju/dev. The Windows game and its assets are excluded.
+ *
+ * The Original Developer is not the Initial Developer and is __________. If left blank, the Original Developer is the Initial Developer.
+ *
+ * The Initial Developer of the Original Code is Alexander Kyriakou. All portions of the code written by Alexander Kyriakou are Copyright (c) 2026 Alexander Kyriakou. All Rights Reserved.
+ *
+ * Contributor ______________________.
+ *
+ * No alternative license is offered by the Initial Developer for the Original Code under this source notice.
+ */
+.touch-tip,
+.bj-page:has(.bj-touch) #bj-view > button {
+  display: none;
+}
+.bj-page:has(.bj-touch) #bj-view {
+  display: flex;
+  justify-content: center;
+}
+.bj-touch .touch-tip {
+  display: block;
+}
+#beetleju.bj-touch:not(.touch-open) {
+  position: relative;
+  aspect-ratio: 4/3;
+  max-height: 76svh;
+}
+.bj-touch:not(.touch-open) > :not(#touch-launch) {
+  display: none !important;
+}
+#touch-launch {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  position: absolute;
+  inset: 0;
+  padding: 0 0 5%;
+  border: 0;
+  background: #190e08 url(assets/ui/Intro.jpg) center/contain no-repeat;
+}
+#touch-launch span,
+#touch-actions button,
+#touch-result button,
+#touch-pad button,
+#beetleju.bj-touch #bj-exit-view {
+  border-radius: 12px;
+  font: 400 clamp(15px, 4.4dvh, 22px)/1 "Beetle Menu", sans-serif;
+  min-height: 44px;
+  padding: .4em .65em;
+  touch-action: none;
+}
+#touch-launch span,
+#touch-result button {
+  background: linear-gradient(#b20a08, #780000);
+  border: 2px solid #d6c578;
+  color: #fff9b2;
+  box-shadow: inset 0 -3px #520000, 0 3px 4px #0009;
+  text-shadow: 1px 2px #520000;
+}
+#touch-actions button,
+#touch-pad button,
+#beetleju.bj-touch #bj-exit-view {
+  background: rgb(32 21 17 / 72%);
+  border: 1px solid rgb(233 202 145 / 46%);
+  color: #e4d4b8;
+  text-shadow: 0 1px 2px #000;
+  box-shadow: 0 1px 3px #0006;
+}
+#touch-launch span {
+  padding: .6em 1.4em;
+  font-size: clamp(17px, 5vw, 25px);
+}
+#touch-launch:active span,
+#beetleju.bj-touch #bj-exit-view:is(:active, :focus-visible),
+#beetleju :is(#touch-controls, #touch-result) button:is(.pressed, :active, :focus-visible) {
+  background: #e1160c;
+  border-color: #fff996;
+  color: #fff;
+  transform: translateY(2px);
+}
+html:has(.touch-open),
+body:has(.touch-open) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+#beetleju.touch-open {
+  --stage:4/3;
+  --reserve:0px;
+  --rail:clamp(112px,min(20vw,40dvh),200px);
+  --inset:max(6px,env(safe-area-inset-left),env(safe-area-inset-right));
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  background: #120b06 url(assets/cave-bg.jpg) repeat;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#beetleju.touch-open .bj-cabinet-body,
+#beetleju.touch-open :is(#opening, #farewell) {
+  width: min(100% - 2 * var(--inset), 133.333dvh);
+  min-height: 0;
+  max-height: 100dvh;
+  aspect-ratio: 4/3;
+  padding: 0;
+}
+#beetleju.touch-open.bj-playing:not(:has(.bj-waiting)) .bj-cabinet-body {
+  width: min(100% - 2 * (var(--rail) + var(--inset)), 133.333dvh);
+}
+.touch-open .bj-playfield {
+  display: block;
+}
+.touch-open .bj-hud {
+  position: absolute;
+  inset: 0 auto 0 1%;
+  z-index: 1;
+  pointer-events: none;
+  padding: 26px 4px;
+  zoom: clamp(.36, 100cqw / 800px, 1);
+}
+.touch-open .bj-enemies {
+  left: auto;
+  right: 1%;
+}
+.touch-open #board {
+  touch-action: none;
+}
+#beetleju.touch-open #bj-exit-view {
+  top: max(6px, env(safe-area-inset-top));
+  right: var(--inset);
+  width: 44px;
+  height: 44px;
+  font: 400 25px/1 sans-serif;
+  padding: 0;
+  border-radius: 50%;
+}
+#touch-turn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  padding: 12%;
+  z-index: 4;
+  text-align: center;
+  background: #190e08 url(assets/cave-bg.jpg);
+  color: #fff9b2;
+  font: 400 23px/1.35 "Beetle Menu", sans-serif;
+}
+#touch-turn::before {
+  content: "";
+  justify-self: center;
+  width: 78px;
+  height: 42px;
+  border: 4px solid #d6c578;
+  border-right-width: 10px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  background: #840000;
+}
+#touch-controls {
+  touch-action: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#touch-pad,
+#touch-actions {
+  position: absolute;
+  pointer-events: auto;
+  bottom: max(7dvh, env(safe-area-inset-bottom));
+  width: var(--rail);
+  touch-action: none;
+}
+#touch-pad {
+  left: var(--inset);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template: repeat(3, 1fr)/repeat(3, 1fr);
+  gap: 2px;
+  isolation: isolate;
+}
+#touch-pad::before {
+  content: "";
+  position: absolute;
+  inset: -23%;
+  z-index: -1;
+}
+#touch-pad button {
+  padding: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+#touch-pad button::before {
+  content: "";
+  width: 40%;
+  aspect-ratio: 1;
+  clip-path: polygon(0 75%, 50% 10%, 100% 75%);
+  background: currentColor;
+  rotate: var(--turn,0deg);
+}
+#touch-pad [data-key=ArrowUp] {
+  grid-area: 1/2;
+}
+#touch-pad [data-key=ArrowLeft] {
+  grid-area: 2/1;
+  --turn:-90deg;
+}
+#touch-pad [data-key=ArrowRight] {
+  grid-area: 2/3;
+  --turn:90deg;
+}
+#touch-pad [data-key=ArrowDown] {
+  grid-area: 3/2;
+  --turn:180deg;
+}
+#touch-actions {
+  right: var(--inset);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 3dvh, 16px);
+}
+#touch-actions button {
+  width: 90%;
+  font-size: clamp(14px, 3.8dvh, 19px);
+}
+#touch-actions #touch-pause {
+  margin-bottom: 4dvh;
+}
+#touch-actions #touch-fire {
+  width: min(78%, 23dvh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: clamp(16px, 5dvh, 26px);
+  background: rgb(85 23 14 / 76%);
+}
+#touch-result {
+  position: absolute;
+  z-index: 3;
+  right: var(--inset);
+  bottom: 8dvh;
+  width: var(--rail);
+  display: grid;
+  gap: 12px;
+  justify-items: stretch;
+}
+#touch-result input {
+  min-width: 0;
+  width: 100%;
+  font-size: 16px;
+  min-height: 40px;
+  color: #351100;
+  background: #fff9b2;
+  border-radius: 8px;
+}
+#touch-result:has(input:not([hidden])) {
+  top: 10px;
+  bottom: auto;
+  left: var(--inset);
+  right: auto;
+}
+#touch-result button {
+  padding-inline: .25em;
+}
+.touch-open :is(#menu, .bj-intermission) {
+  aspect-ratio: 4/3;
+}
+.touch-open :is(.bj-corner-tr, .bj-corner-br, #menu-hint, .bj-intermission-hint) {
+  display: none;
+}
+#beetleju.touch-open :is(.bj-logo, .bj-pause-logo) {
+  width: 45%;
+  left: 5%;
+  top: 4%;
+  pointer-events: none;
+}
+.touch-open .bj-menu-art {
+  left: 52%;
+  width: 43%;
+  top: 15%;
+  height: 70%;
+}
+#beetleju.touch-open #main-options {
+  top: 25%;
+  left: 6%;
+  width: 88%;
+  grid-template-columns: 1fr 1fr;
+  gap: 3cqw 2cqw;
+}
+#beetleju.touch-open #main-options button {
+  margin: 0;
+  min-height: 9cqw;
+}
+#beetleju.touch-open #level-picker .bj-classic-buttons {
+  top: 32%;
+  left: 4%;
+  width: 43%;
+  gap: 2cqw;
+}
+#beetleju.touch-open #level-picker .bj-choice {
+  min-height: 9cqw;
+}
+#beetleju.touch-open #level-picker .bj-back {
+  margin: 3cqw 0 0;
+}
+#beetleju.touch-open #level-picker .bj-film {
+  top: 30%;
+  left: 54%;
+  width: 40%;
+}
+.touch-open #selected-number {
+  font-size: 2.4cqw;
+}
+#beetleju.touch-open #pause-menu .bj-classic-buttons {
+  top: 26%;
+  left: 7%;
+  width: 50%;
+  gap: 2cqw;
+}
+#beetleju.touch-open #pause-menu button {
+  margin: 0;
+  font-size: 3.6cqw;
+}
+#beetleju.touch-open .bj-target-card {
+  top: 16%;
+  height: 36.667%;
+  transform: none;
+}
+#beetleju.touch-open #intro-start {
+  width: 46%;
+  left: 27%;
+  top: 64%;
+  transform: none;
+}
+#beetleju.touch-open #level-intro .bj-target-card {
+  transform: scale(1.23);
+  top: 20%;
+}
+#beetleju.touch-open #story {
+  display: grid;
+  grid-template: 1fr auto / 37% 1fr;
+  gap: 2cqw;
+  padding: 4cqw 5cqw;
+}
+.touch-open #story-art {
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  grid-row: 1/3;
+  object-fit: cover;
+  object-position: 8% center;
+  clip-path: none;
+  transform: none;
+}
+.touch-open #story-text {
+  position: static;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  clip-path: none;
+  white-space: normal;
+  overflow: auto;
+  margin: 0;
+  color: #ffffbb;
+  font: 400 clamp(14px, 3.2cqw, 20px)/1.35 "Beetle Text", sans-serif;
+}
+#beetleju.touch-open #story-start {
+  position: static;
+  width: 85%;
+  margin: auto;
+}
+#beetleju.touch-open #menu :is(#menu-scores, #how-to) {
+  inset: 22% 5% auto;
+  max-height: 75%;
+}
+#beetleju.touch-open #menu .bj-panel .bj-back {
+  width: 48cqw;
+}
+#beetleju.touch-open #level-browser {
+  inset: 3% 3% auto;
+  height: 94%;
+  max-height: 94%;
+  gap: 1cqw;
+}
+#beetleju.touch-open :is(#hide-grid, #ency-back, .pack-tabs .bj-label) {
+  width: 36cqw;
+  font-size: 3cqw;
+  min-height: 34px;
+  flex-shrink: 0;
+}
+#beetleju.touch-open #levels-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.touch-open #grid-rules .expert-rules i {
+  zoom: .7;
+}
+.touch-open .bj-ency-stage {
+  inset: 13% 8% 3%;
+  gap: 1cqw;
+}
+.touch-open .bj-ency-card {
+  padding: 6cqw 6cqw 4cqw;
+}
+@media (max-height: 310px) {
+  #touch-actions {
+    gap: 4px;
+    bottom: 5px;
+  }
+  #touch-actions #touch-pause {
+    margin: 0;
+  }
+}

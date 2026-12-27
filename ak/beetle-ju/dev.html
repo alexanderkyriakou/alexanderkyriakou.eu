@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Inside the cave ~ Beetle Ju development notes</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How the 40 Beetle Ju maps, artwork and movement made their way from a Windows game into a browser.">
+  <meta name="author" content="Alexander Kyriakou">
+  <link rel="canonical" href="https://alexanderkyriakou.eu/ak/beetle-ju/dev">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/thoughts.css">
+  <link rel="stylesheet" href="/assets/games/beetleju/beetleju.css?v=42">
+  <link rel="stylesheet" href="/assets/games/beetleju/guide.css?v=44">
+  <link rel="stylesheet" href="/assets/games/beetleju/cave.css?v=43">
+
+  <!--og tags start-->
+  <meta property="og:title" content="Beetle Ju ~ Development notes">
+  <meta property="og:description" content="How the maps, artwork and movement of Beetle Ju made their way from Windows into a browser.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alexander Kyriakou">
+  <meta property="og:url" content="https://alexanderkyriakou.eu/ak/beetle-ju/dev">
+  <meta property="og:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/dev/og/beetle-ju-development-notes.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Beetle Ju · Play in your browser · Development notes. Ju grins inside a gold filmstrip wrapped in red ribbons.">
+  <!--og tags end-->
+
+  <!--twitter tags start-->
+  <meta name="twitter:image" content="https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/dev/og/beetle-ju-development-notes.jpg">
+  <meta name="twitter:image:alt" content="Beetle Ju · Play in your browser · Development notes">
+  <meta name="twitter:card" content="summary_large_image">
+  <!--twitter tags end-->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://alexanderkyriakou.eu/ak/beetle-ju/dev#webpage",
+        "url": "https://alexanderkyriakou.eu/ak/beetle-ju/dev",
+        "name": "Inside the cave ~ Beetle Ju development notes",
+        "description": "How the 40 Beetle Ju maps, artwork and movement made their way from a Windows game into a browser.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-27",
+        "author": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/#website"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju/dev#primaryimage"
+        },
+        "mainEntity": {
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju/dev#article"
+        },
+        "breadcrumb": {
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju/dev#breadcrumb"
+        },
+        "about": {
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#game"
+        }
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://alexanderkyriakou.eu/ak/beetle-ju/dev#article",
+        "url": "https://alexanderkyriakou.eu/ak/beetle-ju/dev",
+        "headline": "Inside the cave",
+        "name": "Inside the cave ~ Beetle Ju development notes",
+        "description": "How the 40 Beetle Ju maps, artwork and movement made their way from a Windows game into a browser.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-27",
+        "author": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "isAccessibleForFree": true,
+        "publisher": {
+          "@id": "https://alexanderkyriakou.eu/#person"
+        },
+        "mainEntityOfPage": {
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju/dev#webpage"
+        },
+        "isPartOf": {
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju/dev#webpage"
+        },
+        "about": {
+          "@type": [
+            "VideoGame",
+            "WebApplication"
+          ],
+          "@id": "https://alexanderkyriakou.eu/ak/beetle-ju#game",
+          "name": "Beetle Ju",
+          "url": "https://alexanderkyriakou.eu/ak/beetle-ju"
+        },
+        "image": [
+          {
+            "@id": "https://alexanderkyriakou.eu/ak/beetle-ju/dev#primaryimage"
+          },
+          "https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/dev/shaft.webp",
+          "https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/dev/blast.webp",
+          "https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/dev/after.webp"
+        ],
+        "articleSection": "Games",
+        "creditText": "Unofficial browser port by Alexander Kyriakou. OXXO Media developed the original Windows game and Alawar Entertainment published it in 2003. The original game and its assets belong to their respective owners."
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://alexanderkyriakou.eu/ak/beetle-ju/dev#primaryimage",
+        "contentUrl": "https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/dev/og/beetle-ju-development-notes.jpg",
+        "url": "https://alexanderkyriakou.eu/assets/images/thoughts/beetle-ju/dev/og/beetle-ju-development-notes.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "Beetle Ju · Play in your browser · Development notes"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://alexanderkyriakou.eu/#person",
+        "name": "Alexander Kyriakou",
+        "url": "https://alexanderkyriakou.eu/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://alexanderkyriakou.eu/ak/beetle-ju/dev#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://alexanderkyriakou.eu/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Thoughts",
+            "item": "https://alexanderkyriakou.eu/thoughts"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Games",
+            "item": "https://alexanderkyriakou.eu/thoughts/games"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Beetle Ju",
+            "item": "https://alexanderkyriakou.eu/ak/beetle-ju"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "Development notes",
+            "item": "https://alexanderkyriakou.eu/ak/beetle-ju/dev"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top" class="bj-site bj-notes">
+  <header class="bj-header">
+    <nav class="bj-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="https://alexanderkyriakou.eu/" title="The starting point">ak</a></li>
+        <li><a href="https://alexanderkyriakou.eu/about" title="Who am I and what this digital space is about">about</a></li>
+        <li><a href="https://alexanderkyriakou.eu/thoughts" title="Pixelated thoughts of mine">thoughts</a></li>
+      </ul>
+    </nav>
+  </header>
+<main class="bj-page">
+  <article class="bj-guide" id="article">
+    <div class="guide-head">
+      <div>
+        <span class="guide-strap">Beetle Ju &nbsp; / &nbsp; Development notes</span>
+        <h1>Inside the cave</h1>
+      </div>
+      <canvas id="bj-blob" width="324" height="324" aria-hidden="true"></canvas>
+    </div>
+    <nav aria-label="Development notes">
+      <a href="/ak/beetle-ju">← Play Beetle Ju</a>
+      <a href="#engine">The Windows game</a><a href="#maps">Maps</a><a href="#clock">Movement</a><a href="#cubic">Graphics</a><a href="#testing">Testing</a>
+    </nav>
+    <p class="guide-lead">When I copied Beetle Ju onto a USB stick, the idea was to have it handy in case I lost the disc. Twenty years on, I still have the files. I’d quite like my friends to be able to play it by opening a link.</p>
+    <section id="engine">
+      <h3>What was in the installation folder?</h3>
+      <p>On Windows, all I had to do was double-click <code>BeetleJu.exe</code>. Getting as far as the first cave in a browser was another matter. I had no source code or copy of the engine to work with. Somewhere in that Windows program were all the little rules I took for granted every time I played.</p>
+      <p>On 23 December 2026, we started with the file next to the executable, <code>BeetleJu.stg</code>. Inside was a directory with 367 entries. Each took up 44 bytes and told us the name of a file, where it started and how long it was. A short Python script read those entries and copied each stretch of bytes into a file of its own.</p>
+      <p>Out came all 40 levels, 54 PNG images and 42 animation files, among other things. We could see Ju in every stage of a push. How long do you have to hold the arrow key before the rock actually moves? For that we had to go back and play.</p>
+    </section>
+    <section id="maps">
+      <h3>How much of the cave can you see?</h3>
+      <p>Count the squares across the screen and you’ll get about ten. From top to bottom you get seven and a half. Level 21 alone is 45 squares across and 32 deep. As Ju moves, the camera follows him and a different part of the cave comes into view. The game has to load the whole map so a rock can fall or a monster can turn a corner well out of sight.</p>
+      <p>Each level file starts with <code>LVL2</code>. Once we knew the width and height, we could lay out the map five bytes at a time. Four bytes pick the pictures to layer in a square and the fifth holds an extra value. The objects come afterwards. Their positions count forward from the previous object. Get one distance wrong and every cactus after it ends up somewhere else.</p>
+      <p>We put a grid over screenshots of the Windows game to check the squares against the map. Then, starting at Ju’s entrance, we traced every route he might take, including dirt he could dig through, bricks he could break and gates he could use. That helped us tell a drink he could collect from one tucked away behind steel as decoration.</p>
+      <p>Level 5 caught us out. Look at the little red pack at the bottom left of the first picture. Ju can’t get to it. We’d counted it as decoration too. Drop a grenade down the shaft by the sign and watch what happens.</p>
+      <div class="map-examples">
+        <figure>
+          <a href="/assets/images/thoughts/beetle-ju/dev/shaft.webp">
+            <img src="/assets/images/thoughts/beetle-ju/dev/shaft.webp" width="1600" height="1200" alt="Beetle Ju, level 5. Ju hovers over a shaft. Two grenade crates sit left of the sign, with a red ammunition pack in a steel pocket diagonally below the left crate.">
+          </a>
+          <figcaption>Beetle Ju · Before the blast</figcaption>
+        </figure>
+        <figure>
+          <a href="/assets/images/thoughts/beetle-ju/dev/blast.webp">
+            <img src="/assets/images/thoughts/beetle-ju/dev/blast.webp" width="1600" height="1200" alt="Beetle Ju, level 5. Smoke fills the shaft and spreads left through the crates. The blue gem has gone. The green vial and the ammunition below it are still visible.">
+          </a>
+          <figcaption>Beetle Ju · Chain reaction</figcaption>
+        </figure>
+        <figure>
+          <a href="/assets/images/thoughts/beetle-ju/dev/after.webp">
+            <img src="/assets/images/thoughts/beetle-ju/dev/after.webp" width="1600" height="1200" alt="Beetle Ju, level 5. The pocket at the lower left is empty. The green vial and blue gem have vanished. The steel, both signs and the yellow and red gems remain.">
+          </a>
+          <figcaption>Beetle Ju · After the blast</figcaption>
+        </figure>
+      </div>
+      <p>The crates go off one after the other. The blast reaches diagonally into the pocket and sets off the pack. The green vial and blue gem disappear too. Both signs survive, along with the steel and the two gems on the right. All that for precisely zero points and one grenade less.</p>
+      <p>These are screenshots from the browser replay of the same move we tried on Windows. Open any of them to see it at full size. The unpacking and conversion happened once during development. Your browser reads the converted maps and runs the rules we wrote in JavaScript.</p>
+    </section>
+    <section id="clock">
+      <h3>When has Ju moved?</h3>
+      <p>At normal speed, a full step across an 80-pixel square takes 320 milliseconds. The game works through that step in 10-millisecond intervals. It tracks where Ju started, where he’s heading and how far he’s travelled. That leaves room to turn, commit a push or retreat before the next square.</p>
+      <p>The browser draws whenever the display requests a frame. A faster display can show more positions during a step. The speed slider changes how much game time passes between those drawings. That’s why slowing down to line up a shot also slows down your scoring bonus.</p>
+      <p>Take two kills worth 10 points each. The first leaves 1,000 milliseconds of bonus. A second kill 400 milliseconds later uses the remaining 600 plus another 1,000. Multiply 10 by 1.6 and you earn 16, bringing the total to 26.</p>
+    </section>
+    <section id="cubic">
+      <h3>Sharper edges on dense displays</h3>
+      <p>Open one of the PNG sheets we unpacked and you’ll see rows of little pictures. A single walk takes several of them. For each pose we needed the rectangle to cut out and the point where it belonged on screen. Centre every picture of Ju in its square and his feet start sliding as soon as a wing sticks out. Keeping the original offsets gave him a much steadier walk.</p>
+      <p>The playfield measures 800 by 600 pixels. A background worker uses the same lossless WebP download to prepare larger versions of the terrain, Ju and the creatures. Smooth HD draws at 1600 by 1200 and Smooth Ultra at 2400 by 1800. You still see the same stretch of cave.</p>
+      <p>Each sprite sits next to other frames in a sheet. When the filter reaches a boot or a wing at the edge, it stops sampling at that frame’s boundary. It also accounts for transparency so that dark pixels outside the outline don’t bleed into the colour.</p>
+      <p>The worker smooths edges using neighbouring pixels. It can’t restore detail missing from the original artwork. The larger sheets use about 71 MiB at 2× or 159 MiB at 3×, plus the drawing surface and temporary buffers. Both use cubic interpolation, even on smaller displays. Original is the default. Switching back releases the enlarged sheets and restores the smaller surface.</p>
+    </section>
+    <section id="testing">
+      <h3>Playing the same level, again and again</h3>
+      <p>What I cared about most was for the game to feel as close as possible to the one I’d played. I could finish a level and still feel that something was off. A quick tap to the left and back to the right would move Ju a whole square. A bit of dirt would reappear. Or he’d be hovering quite happily, with one hand out in front of him as if he were pushing an invisible rock.</p>
+      <p>So we played the Windows game, recorded short sequences, and repeated the same movements in the browser. Sometimes a few frames were enough. Other times it took following the values in the executable to work out what a monster was waiting for. Then came the slightly worrying part of checking what the change had done to the other 39 levels.</p>
+      <p>To check a level, a replay sends ordinary inputs, including how long to hold a key and when to wait. It has to reach the victory screen with Ju alive. Keeping the random choices repeatable makes it possible to spot a change in timing. On a normal playthrough a wandering monster can still surprise you.</p>
+      <p>One example came from Classic 20. A monster could move onto the square a falling vial had just vacated. By the time the blast spread, the game was checking the eight neighbours and missing the monster in the middle.</p>
+    </section>
+    <section id="expert">
+      <h3>One more trip through the caves</h3>
+      <p>For Expert, I wanted the old caves to catch you out again. The signs are gone and the arrow crates have plain wooden faces. Monsters move 50% faster. Ju loses health 50% faster and takes 25% more damage. Suddenly it’s worth remembering where you saw that last bit of food.</p>
+    </section>
+    <p class="guide-end"><a href="/ak/beetle-ju#guide">Read the player’s guide →</a>
+      <span>Unofficial browser port. Original game and artwork © 2003 OXXO Media and Alawar Entertainment. <a href="/assets/licenses/beetle-ju-LICENSE.md">Browser code and writing licenses</a>.</span></p>
+    <footer class="postfooter">
+      <span class="postfooter-mark">ak</span>
+      <div class="postfooter-top">
+        <div class="postfooter-topics">
+          <span class="postfooter-topics-label">Follow the 🐰 <span>›</span></span>
+          <nav class="postfooter-tags" aria-label="Related pages">
+            <a href="https://alexanderkyriakou.eu/thoughts/games">games</a>
+          </nav>
+        </div>
+      </div>
+      <div class="postfooter-bottom">
+        <div class="postfooter-info">
+          <p>Author is I, <a href="https://alexanderkyriakou.eu/">Alexander Kyriakou</a></p>
+          <p class="postfooter-assistants">
+            <span class="postfooter-proofreader">Assistants<button type="button" class="postfooter-info-trigger" aria-label="About the assistants" aria-describedby="assistant-tooltip">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.5v4"/><circle cx="8" cy="5" r=".55" fill="currentColor" stroke="none"/></svg>
+            </button><span class="postfooter-tooltip" id="assistant-tooltip" role="tooltip">I wrote the brief and played both versions to compare them. The LLM helped unpack the game files, build the browser version, auto-test the levels and write these pages.</span></span>, Mistral 5 Flash
+          </p>
+          <p class="postfooter-dates"><span><span>Published</span> <time datetime="2026-12-27">Dec 27, 2026</time></span></p>
+        </div>
+        <div class="postfooter-share">
+          <button type="button" title="Copy page URL"><span class="postfooter-share-label">Share me</span><span class="link-copied">Link copied ✓</span></button>
+          <span class="postfooter-share-status" role="status"></span>
+        </div>
+      </div>
+    </footer>
+  </article>
+</main>
+<footer class="bj-footer">
+  <div class="bj-patrol">
+    <canvas id="bj-walk" aria-hidden="true" width="1000" height="188"></canvas>
+  </div>
+  <div class="bj-credits">
+    <div>
+      <p>Handcrafted by <a href="https://alexanderkyriakou.eu/">Alexander Kyriakou</a> © <span id="copy-year"></span></p>
+      <nav aria-label="Footer">
+        <a href="https://github.com/alexanderkyriakou/alexanderkyriakou.eu" rel="noopener">Source on GitHub</a>
+        <a href="https://alexanderkyriakou.eu/licensing">Licensing</a>
+        <a href="/ak/beetle-ju">Play Beetle Ju</a>
+      </nav>
+    </div>
+    <ul class="bj-socials">
+        <li><a href="https://www.linkedin.com/in/alexanderkyriakou/" title="Alexander Kyriakou on Linkedin" target="_blank" rel="me noopener noreferrer"><svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path d="M12 9.55C12.917 8.613 14.111 8 15.5 8a5.5 5.5 0 0 1 5.5 5.5V21h-2v-7.5a3.5 3.5 0 0 0-7 0V21h-2V8.5h2v1.05zM5 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm-1 2h2V21H4V8.5z"/> </g> </svg></a></li>
+        <li><a href="https://www.facebook.com/kyriakoualexander/" title="Alexander Kyriakou on Facebook" target="_blank" rel="me noopener noreferrer"><svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path fill-rule="nonzero" d="M13 9h4.5l-.5 2h-4v9h-2v-9H7V9h4V7.128c0-1.783.186-2.43.534-3.082a3.635 3.635 0 0 1 1.512-1.512C13.698 2.186 14.345 2 16.128 2c.522 0 .98.05 1.372.15V4h-1.372c-1.324 0-1.727.078-2.138.298-.304.162-.53.388-.692.692-.22.411-.298.814-.298 2.138V9z"/> </g> </svg></a></li>
+        <li><a href="https://alexanderkyriakou.eu/contact" title="Contact Alexander Kyriakou"><svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g> <path fill="none" d="M0 0h24v24H0z"/> <path d="M5.455 15L1 18.5V3a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v12H5.455zm-.692-2H16V4H3v10.385L4.763 13zM8 17h10.237L20 18.385V8h1a1 1 0 0 1 1 1v13.5L17.545 19H9a1 1 0 0 1-1-1v-1z"/> </g> </svg></a></li>
+      </ul>
+    <a class="bj-top" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+<script defer src="/assets/js/main.js"></script>
+<script type="module" src="/assets/games/beetleju/src/patrol.js?v=43"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+/*
+ * The contents of this file are subject to the Common Public Attribution License Version 1.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at https://alexanderkyriakou.eu/assets/licenses/CPAL-1-0.txt. The License is based on the Mozilla Public License Version 1.1 but Sections 14 and 15 have been added to cover use of software over a computer network and provide for limited attribution for the Original Developer. In addition, Exhibit A has been modified to be consistent with Exhibit B.
+ *
+ * Software distributed under the License is distributed on an "AS IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or implied. See the License for the specific language governing rights and limitations under the License.
+ *
+ * The Original Code is the original browser software for the unofficial Beetle Ju port by Alexander Kyriakou, including its JavaScript, CSS and dedicated HTML interface at https://alexanderkyriakou.eu/ak/beetle-ju and https://alexanderkyriakou.eu/ak/beetle-ju/dev. The Windows game and its assets are excluded.
+ *
+ * The Original Developer is not the Initial Developer and is __________. If left blank, the Original Developer is the Initial Developer.
+ *
+ * The Initial Developer of the Original Code is Alexander Kyriakou. All portions of the code written by Alexander Kyriakou are Copyright (c) 2026 Alexander Kyriakou. All Rights Reserved.
+ *
+ * Contributor ______________________.
+ *
+ * No alternative license is offered by the Initial Developer for the Original Code under this source notice.
+ */
+.bj-site {
+  --bj-cursor:url(/assets/images/thoughts/beetle-ju/cursor-hand.png);
+  --bj-wall:url(/assets/images/thoughts/beetle-ju/cave-bg.jpg);
+  --bj-cavern:url(/assets/images/thoughts/beetle-ju/cave-bg2.jpg);
+  --bj-stone:url(/assets/images/thoughts/beetle-ju/SpriteCell6_f0.png);
+  --bj-blue:url(/assets/images/thoughts/beetle-ju/gem_blue_f00.png);
+  --bj-green:url(/assets/images/thoughts/beetle-ju/gem_green_f00.png);
+  --bj-gold:url(/assets/images/thoughts/beetle-ju/gem_gold_f00.png);
+}
+.bj-notes {
+  --bj-cursor:url(/assets/images/thoughts/beetle-ju/dev/cursor-hand.png);
+  --bj-wall:url(/assets/images/thoughts/beetle-ju/dev/cave-bg.jpg);
+  --bj-cavern:url(/assets/images/thoughts/beetle-ju/dev/cave-bg2.jpg);
+  --bj-stone:url(/assets/images/thoughts/beetle-ju/dev/SpriteCell6_f0.png);
+  --bj-blue:url(/assets/images/thoughts/beetle-ju/dev/gem_blue_f00.png);
+  --bj-green:url(/assets/images/thoughts/beetle-ju/dev/gem_green_f00.png);
+  --bj-gold:url(/assets/images/thoughts/beetle-ju/dev/gem_gold_f00.png);
+}
+.bj-site .bj-page {
+  cursor: var(--bj-cursor) 4 0, auto;
+}
+.bj-site {
+  background: #0d0b09;
+  color: #fff4c2;
+}
+.bj-header,
+.bj-footer {
+  font:
+    17px/1.35 "Beetle Menu",
+    system-ui,
+    sans-serif;
+  letter-spacing: normal;
+  cursor: var(--bj-cursor) 4 0, auto;
+}
+.bj-site :is(.bj-header, .bj-footer) :is(a, button) {
+  color: inherit;
+  cursor: inherit;
+  text-decoration: none;
+}
+.bj-site :is(.bj-header, .bj-footer) :is(a, button):focus-visible {
+  outline: 2px solid #fff9b4;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.bj-header {
+  background: linear-gradient(#3a0c06ba, #230900e8), var(--bj-wall) center 46%;
+  border-bottom: 2px solid #ac803e;
+  box-shadow: inset 0 -3px #1f0803, inset 0 -4px #ecb95573;
+}
+.bj-nav ul,
+.bj-socials {
+  list-style: none;
+  display: flex;
+  padding: 0;
+  margin: 0;
+}
+.bj-nav ul {
+  max-width: 846px;
+  justify-content: space-around;
+  margin: auto;
+}
+.bj-nav a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 11px 15px 13px;
+  font-size: clamp(16px, 2.4vw, 20px);
+  text-shadow: 0 2px 1px #230700, 0 0 6px #0f0604;
+}
+.bj-nav a::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: center/contain no-repeat var(--bj-green);
+  filter: drop-shadow(0 2px 2px #100604);
+}
+.bj-nav li:nth-child(2) a::before {
+  background-image: var(--bj-gold);
+}
+.bj-nav li:nth-child(3) a::before {
+  background-image: var(--bj-blue);
+}
+.bj-nav a:is(:hover, :focus-visible)::before {
+  filter: brightness(1.3) drop-shadow(0 0 6px #ffdf97);
+}
+.bj-site .bj-nav a:is(:hover, :focus-visible),
+.bj-site .bj-credits a:is(:hover, :focus-visible) {
+  color: white;
+  text-shadow: 0 0 9px #ffa03f;
+}
+.bj-footer {
+  background: #170d09;
+  border-top: 1px solid #765126;
+}
+.bj-patrol {
+  position: relative;
+  isolation: isolate;
+  padding: 30px 0;
+  background:
+    radial-gradient(
+      ellipse 180px 110px at 24% 85%,
+      #ff83212b,
+      transparent),
+    radial-gradient(
+      ellipse 180px 110px at 76% 85%,
+      #ff83212b,
+      transparent),
+    linear-gradient(
+      #0f0907d1,
+      #35170857 65%,
+      #13090480),
+    var(--bj-cavern) center;
+}
+.bj-patrol::after,
+.bj-patrol::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 30px;
+  background: linear-gradient(transparent 8%, #170d09 98%), var(--bj-stone) left top / 64px auto round no-repeat;
+}
+.bj-patrol::before {
+  top: 0;
+  bottom: auto;
+  transform: scaleY(-1);
+}
+#bj-walk {
+  display: block;
+  width: 100%;
+  height: 188px;
+  background: var(--bj-blue) left 62px bottom / 22px auto, var(--bj-gold) right 62px bottom / 27px auto;
+  background-repeat: no-repeat;
+}
+@media (max-width: 520px) {
+  #bj-walk {
+    background-size: 16px, 18px;
+  }
+}
+.bj-credits {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 22px 18px 34px;
+}
+.bj-credits p {
+  font: inherit;
+  margin: 0 0 9px;
+  color: #ffdf92;
+}
+.bj-credits nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font: 15px/1.5 "Segoe UI", sans-serif;
+  color: #d9e7a5;
+}
+.bj-socials {
+  gap: 12px;
+}
+.bj-socials a,
+.bj-site a.bj-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border: 2px solid #d6b66c;
+  border-radius: 30px;
+  background: linear-gradient(#a00906, #670804);
+  box-shadow:
+    inset 0 2px #ffdd983b,
+    inset 0 -3px #16000052,
+    0 3px 4px #0007;
+}
+.bj-socials a {
+  width: 40px;
+  fill: currentColor;
+}
+.bj-site a.bj-top {
+  padding: 0 18px;
+  background: linear-gradient(#76901c, #3a500b);
+  text-shadow: 0 2px 2px #283209;
+}
+.bj-socials a:is(:hover, :focus-visible),
+.bj-top:is(:hover, :focus-visible) {
+  filter: brightness(1.3);
+}
+@media (max-width: 820px) {
+  .bj-credits {
+    flex-direction: column;
+    text-align: center;
+    gap: 18px;
+  }
+  .bj-credits nav {
+    justify-content: center;
+  }
+}
+@media (max-width: 480px) {
+  .bj-nav a {
+    gap: 6px;
+    padding: 13px 5px;
+  }
+  .bj-nav a::before {
+    width: 18px;
+    height: 18px;
+  }
+  .bj-credits p {
+    font-size: 15px;
+  }
+}

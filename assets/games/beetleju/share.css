@@ -1,0 +1,106 @@
+/*
+ * The contents of this file are subject to the Common Public Attribution License Version 1.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at https://alexanderkyriakou.eu/assets/licenses/CPAL-1-0.txt. The License is based on the Mozilla Public License Version 1.1 but Sections 14 and 15 have been added to cover use of software over a computer network and provide for limited attribution for the Original Developer. In addition, Exhibit A has been modified to be consistent with Exhibit B.
+ *
+ * Software distributed under the License is distributed on an "AS IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or implied. See the License for the specific language governing rights and limitations under the License.
+ *
+ * The Original Code is the original browser software for the unofficial Beetle Ju port by Alexander Kyriakou, including its JavaScript, CSS and dedicated HTML interface at https://alexanderkyriakou.eu/ak/beetle-ju and https://alexanderkyriakou.eu/ak/beetle-ju/dev. The Windows game and its assets are excluded.
+ *
+ * The Original Developer is not the Initial Developer and is __________. If left blank, the Original Developer is the Initial Developer.
+ *
+ * The Initial Developer of the Original Code is Alexander Kyriakou. All portions of the code written by Alexander Kyriakou are Copyright (c) 2026 Alexander Kyriakou. All Rights Reserved.
+ *
+ * Contributor ______________________.
+ *
+ * No alternative license is offered by the Initial Developer for the Original Code under this source notice.
+ */
+#bj-share {
+  margin: auto;
+  padding: clamp(12px, 3vw, 22px);
+  width: min(94vw, 600px);
+  max-height: 94dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #ffffbb;
+  background: #690900;
+  border: 4px solid #d6c578;
+  border-radius: 24px;
+  box-shadow: 0 12px 40px #000b, inset 0 0 18px #3c0400;
+  font: 15px/1.35 system-ui, sans-serif;
+}
+#bj-share::backdrop {
+  background: #100300b8;
+}
+#bj-share header,
+#bj-share nav,
+.bj-share-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#bj-share header {
+  justify-content: space-between;
+}
+#bj-share h2 {
+  margin: 0;
+  font: 24px "Beetle Menu", sans-serif;
+}
+#bj-share canvas {
+  display: block;
+  width: 100%;
+  max-height: 40dvh;
+  object-fit: contain;
+  margin: 12px auto;
+  border-radius: 12px;
+}
+#bj-share p {
+  margin: 12px 0;
+  text-align: center;
+}
+#bj-share output {
+  display: block;
+  text-align: center;
+  margin-top: 8px;
+}
+#bj-share :is(a, button, select, input),
+#menu #bj-menu-share {
+  padding: 8px 13px;
+  border: 2px solid #d6c578;
+  border-radius: 18px;
+  background: #840000;
+  color: #ffffbb;
+  text-decoration: none;
+  font: 700 15px/1.2 system-ui, sans-serif;
+}
+#bj-share :is(select, input) {
+  width: 100%;
+  margin-top: 10px;
+}
+#bj-share :is(a, button, select, input):is(:hover, :focus-visible),
+#menu #bj-menu-share:is(:hover, :focus-visible) {
+  background: #cc0000;
+  color: #ffffbb;
+  border-color: #ffe672;
+}
+#menu #menu-scores:has(#bj-menu-share) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1cqw;
+  align-items: center;
+}
+#menu #menu-scores :is(h2, label, ol) {
+  grid-column: 1/-1;
+}
+#menu #menu-scores:has(#bj-menu-share) #score-list {
+  margin-block: 0;
+}
+#menu #bj-menu-share {
+  margin: 1.5cqw auto 0;
+  padding: .8cqw 2cqw;
+  width: min(100%, 32cqw);
+  aspect-ratio: 256/43;
+  padding: 0;
+  border-radius: 999px;
+  font: clamp(15px, 2cqw, 22px)/1.2 "Beetle Menu", sans-serif;
+}

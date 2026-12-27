@@ -1,0 +1,3269 @@
+{
+ "generated": "2026-12-24 treasures subagent",
+ "source": "work/extracted2/SpriteObjTreasure1.png+.spr, SpriteObjTreasure2.png+.spr (flip-aware .spr parse, pattern from work/ju_spr.py)",
+ "notes": "Frames alpha-trimmed and padded onto a sequence-common canvas (centered); draw bottom-aligned at the cell bottom, centered horizontally. Rotation = play frames in order on a shared timer (in-game captures show co-located treasures in the same rotation phase -> synced).",
+ "pitch": 80,
+ "sequences": {
+  "coin_silver_1": {
+   "type": 35,
+   "value": 5,
+   "valueStatus": "CONFIRMED",
+   "evidence": "S3.14 bag 30->35 at (11,17); '1' emblem x5=5",
+   "sheet": "SpriteObjTreasure1",
+   "srcFrames": [
+    9,
+    28
+   ],
+   "frameCount": 20,
+   "canvas": [
+    52,
+    52
+   ],
+   "frames": [
+    "coin_silver_1_f00.png",
+    "coin_silver_1_f01.png",
+    "coin_silver_1_f02.png",
+    "coin_silver_1_f03.png",
+    "coin_silver_1_f04.png",
+    "coin_silver_1_f05.png",
+    "coin_silver_1_f06.png",
+    "coin_silver_1_f07.png",
+    "coin_silver_1_f08.png",
+    "coin_silver_1_f09.png",
+    "coin_silver_1_f10.png",
+    "coin_silver_1_f11.png",
+    "coin_silver_1_f12.png",
+    "coin_silver_1_f13.png",
+    "coin_silver_1_f14.png",
+    "coin_silver_1_f15.png",
+    "coin_silver_1_f16.png",
+    "coin_silver_1_f17.png",
+    "coin_silver_1_f18.png",
+    "coin_silver_1_f19.png"
+   ],
+   "frameMeta": [
+    {
+     "srcFrame": 9,
+     "srcRect": [
+      188,
+      195,
+      238,
+      247
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 50,
+     "h": 52
+    },
+    {
+     "srcFrame": 10,
+     "srcRect": [
+      388,
+      195,
+      433,
+      247
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      3,
+      0
+     ],
+     "w": 45,
+     "h": 52
+    },
+    {
+     "srcFrame": 11,
+     "srcRect": [
+      174,
+      247,
+      209,
+      299
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      8,
+      0
+     ],
+     "w": 35,
+     "h": 52
+    },
+    {
+     "srcFrame": 12,
+     "srcRect": [
+      43,
+      260,
+      64,
+      311
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      15,
+      0
+     ],
+     "w": 21,
+     "h": 51
+    },
+    {
+     "srcFrame": 13,
+     "srcRect": [
+      504,
+      65,
+      511,
+      116
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      22,
+      0
+     ],
+     "w": 7,
+     "h": 51
+    },
+    {
+     "srcFrame": 14,
+     "srcRect": [
+      0,
+      260,
+      22,
+      311
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      15,
+      0
+     ],
+     "w": 22,
+     "h": 51
+    },
+    {
+     "srcFrame": 15,
+     "srcRect": [
+      209,
+      247,
+      244,
+      299
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      8,
+      0
+     ],
+     "w": 35,
+     "h": 52
+    },
+    {
+     "srcFrame": 16,
+     "srcRect": [
+      84,
+      247,
+      129,
+      299
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      3,
+      0
+     ],
+     "w": 45,
+     "h": 52
+    },
+    {
+     "srcFrame": 17,
+     "srcRect": [
+      288,
+      195,
+      338,
+      247
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 50,
+     "h": 52
+    },
+    {
+     "srcFrame": 18,
+     "srcRect": [
+      84,
+      195,
+      136,
+      247
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 52,
+     "h": 52
+    },
+    {
+     "srcFrame": 19,
+     "srcRect": [
+      338,
+      195,
+      388,
+      247
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 50,
+     "h": 52
+    },
+    {
+     "srcFrame": 20,
+     "srcRect": [
+      129,
+      247,
+      174,
+      299
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      3,
+      0
+     ],
+     "w": 45,
+     "h": 52
+    },
+    {
+     "srcFrame": 21,
+     "srcRect": [
+      244,
+      247,
+      279,
+      299
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      8,
+      0
+     ],
+     "w": 35,
+     "h": 52
+    },
+    {
+     "srcFrame": 22,
+     "srcRect": [
+      22,
+      260,
+      43,
+      311
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      15,
+      0
+     ],
+     "w": 21,
+     "h": 51
+    },
+    {
+     "srcFrame": 23,
+     "srcRect": [
+      504,
+      116,
+      511,
+      167
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      22,
+      0
+     ],
+     "w": 7,
+     "h": 51
+    },
+    {
+     "srcFrame": 24,
+     "srcRect": [
+      446,
+      247,
+      468,
+      298
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      15,
+      0
+     ],
+     "w": 22,
+     "h": 51
+    },
+    {
+     "srcFrame": 25,
+     "srcRect": [
+      279,
+      247,
+      314,
+      299
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      8,
+      0
+     ],
+     "w": 35,
+     "h": 52
+    },
+    {
+     "srcFrame": 26,
+     "srcRect": [
+      433,
+      195,
+      478,
+      247
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      3,
+      0
+     ],
+     "w": 45,
+     "h": 52
+    },
+    {
+     "srcFrame": 27,
+     "srcRect": [
+      238,
+      195,
+      288,
+      247
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 50,
+     "h": 52
+    },
+    {
+     "srcFrame": 28,
+     "srcRect": [
+      136,
+      195,
+      188,
+      247
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 52,
+     "h": 52
+    }
+   ],
+   "loop": true,
+   "frameMs": 100
+  },
+  "coin_bronze_3": {
+   "type": 36,
+   "value": 15,
+   "valueStatus": "CONFIRMED",
+   "evidence": "mech2_361_vcoin_02 floating '15' at vault coin (13,15); '3' emblem x5=15",
+   "sheet": "SpriteObjTreasure1",
+   "srcFrames": [
+    29,
+    48
+   ],
+   "frameCount": 20,
+   "canvas": [
+    65,
+    65
+   ],
+   "frames": [
+    "coin_bronze_3_f00.png",
+    "coin_bronze_3_f01.png",
+    "coin_bronze_3_f02.png",
+    "coin_bronze_3_f03.png",
+    "coin_bronze_3_f04.png",
+    "coin_bronze_3_f05.png",
+    "coin_bronze_3_f06.png",
+    "coin_bronze_3_f07.png",
+    "coin_bronze_3_f08.png",
+    "coin_bronze_3_f09.png",
+    "coin_bronze_3_f10.png",
+    "coin_bronze_3_f11.png",
+    "coin_bronze_3_f12.png",
+    "coin_bronze_3_f13.png",
+    "coin_bronze_3_f14.png",
+    "coin_bronze_3_f15.png",
+    "coin_bronze_3_f16.png",
+    "coin_bronze_3_f17.png",
+    "coin_bronze_3_f18.png",
+    "coin_bronze_3_f19.png"
+   ],
+   "frameMeta": [
+    {
+     "srcFrame": 29,
+     "srcRect": [
+      189,
+      65,
+      252,
+      130
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 63,
+     "h": 65
+    },
+    {
+     "srcFrame": 30,
+     "srcRect": [
+      0,
+      130,
+      55,
+      195
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      5,
+      0
+     ],
+     "w": 55,
+     "h": 65
+    },
+    {
+     "srcFrame": 31,
+     "srcRect": [
+      42,
+      195,
+      84,
+      260
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      11,
+      0
+     ],
+     "w": 42,
+     "h": 65
+    },
+    {
+     "srcFrame": 32,
+     "srcRect": [
+      342,
+      247,
+      368,
+      312
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      19,
+      0
+     ],
+     "w": 26,
+     "h": 65
+    },
+    {
+     "srcFrame": 33,
+     "srcRect": [
+      468,
+      247,
+      477,
+      312
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      28,
+      0
+     ],
+     "w": 9,
+     "h": 65
+    },
+    {
+     "srcFrame": 34,
+     "srcRect": [
+      314,
+      247,
+      342,
+      312
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      18,
+      0
+     ],
+     "w": 28,
+     "h": 65
+    },
+    {
+     "srcFrame": 35,
+     "srcRect": [
+      265,
+      130,
+      310,
+      195
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      10,
+      0
+     ],
+     "w": 45,
+     "h": 65
+    },
+    {
+     "srcFrame": 36,
+     "srcRect": [
+      364,
+      65,
+      420,
+      130
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      4,
+      0
+     ],
+     "w": 56,
+     "h": 65
+    },
+    {
+     "srcFrame": 37,
+     "srcRect": [
+      449,
+      0,
+      512,
+      65
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 63,
+     "h": 65
+    },
+    {
+     "srcFrame": 38,
+     "srcRect": [
+      130,
+      0,
+      195,
+      65
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 65,
+     "h": 65
+    },
+    {
+     "srcFrame": 39,
+     "srcRect": [
+      386,
+      0,
+      449,
+      65
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 63,
+     "h": 65
+    },
+    {
+     "srcFrame": 40,
+     "srcRect": [
+      55,
+      130,
+      110,
+      195
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      5,
+      0
+     ],
+     "w": 55,
+     "h": 65
+    },
+    {
+     "srcFrame": 41,
+     "srcRect": [
+      0,
+      195,
+      42,
+      260
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      11,
+      0
+     ],
+     "w": 42,
+     "h": 65
+    },
+    {
+     "srcFrame": 42,
+     "srcRect": [
+      368,
+      247,
+      394,
+      312
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      19,
+      0
+     ],
+     "w": 26,
+     "h": 65
+    },
+    {
+     "srcFrame": 43,
+     "srcRect": [
+      64,
+      260,
+      73,
+      325
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      28,
+      0
+     ],
+     "w": 9,
+     "h": 65
+    },
+    {
+     "srcFrame": 44,
+     "srcRect": [
+      476,
+      65,
+      504,
+      130
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      18,
+      0
+     ],
+     "w": 28,
+     "h": 65
+    },
+    {
+     "srcFrame": 45,
+     "srcRect": [
+      310,
+      130,
+      355,
+      195
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      10,
+      0
+     ],
+     "w": 45,
+     "h": 65
+    },
+    {
+     "srcFrame": 46,
+     "srcRect": [
+      252,
+      65,
+      308,
+      130
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      4,
+      0
+     ],
+     "w": 56,
+     "h": 65
+    },
+    {
+     "srcFrame": 47,
+     "srcRect": [
+      63,
+      65,
+      126,
+      130
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 63,
+     "h": 65
+    },
+    {
+     "srcFrame": 48,
+     "srcRect": [
+      65,
+      0,
+      130,
+      65
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 65,
+     "h": 65
+    }
+   ],
+   "loop": true,
+   "frameMs": 100
+  },
+  "coin_gold_5": {
+   "type": 37,
+   "value": 25,
+   "valueStatus": "CONFIRMED",
+   "evidence": "mech2_320_coin_01 floating '25' at (7,11) + mech2_364_vcoin2 '25' at (16,15); '5' emblem x5=25",
+   "sheet": "SpriteObjTreasure1",
+   "srcFrames": [
+    49,
+    68
+   ],
+   "frameCount": 20,
+   "canvas": [
+    65,
+    65
+   ],
+   "frames": [
+    "coin_gold_5_f00.png",
+    "coin_gold_5_f01.png",
+    "coin_gold_5_f02.png",
+    "coin_gold_5_f03.png",
+    "coin_gold_5_f04.png",
+    "coin_gold_5_f05.png",
+    "coin_gold_5_f06.png",
+    "coin_gold_5_f07.png",
+    "coin_gold_5_f08.png",
+    "coin_gold_5_f09.png",
+    "coin_gold_5_f10.png",
+    "coin_gold_5_f11.png",
+    "coin_gold_5_f12.png",
+    "coin_gold_5_f13.png",
+    "coin_gold_5_f14.png",
+    "coin_gold_5_f15.png",
+    "coin_gold_5_f16.png",
+    "coin_gold_5_f17.png",
+    "coin_gold_5_f18.png",
+    "coin_gold_5_f19.png"
+   ],
+   "frameMeta": [
+    {
+     "srcFrame": 49,
+     "srcRect": [
+      323,
+      0,
+      386,
+      65
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 63,
+     "h": 65
+    },
+    {
+     "srcFrame": 50,
+     "srcRect": [
+      110,
+      130,
+      165,
+      195
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      5,
+      0
+     ],
+     "w": 55,
+     "h": 65
+    },
+    {
+     "srcFrame": 51,
+     "srcRect": [
+      442,
+      130,
+      484,
+      195
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      11,
+      0
+     ],
+     "w": 42,
+     "h": 65
+    },
+    {
+     "srcFrame": 52,
+     "srcRect": [
+      394,
+      247,
+      420,
+      312
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      19,
+      0
+     ],
+     "w": 26,
+     "h": 65
+    },
+    {
+     "srcFrame": 53,
+     "srcRect": [
+      73,
+      260,
+      82,
+      325
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      28,
+      0
+     ],
+     "w": 9,
+     "h": 65
+    },
+    {
+     "srcFrame": 54,
+     "srcRect": [
+      484,
+      167,
+      512,
+      232
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      18,
+      0
+     ],
+     "w": 28,
+     "h": 65
+    },
+    {
+     "srcFrame": 55,
+     "srcRect": [
+      355,
+      130,
+      400,
+      195
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      10,
+      0
+     ],
+     "w": 45,
+     "h": 65
+    },
+    {
+     "srcFrame": 56,
+     "srcRect": [
+      308,
+      65,
+      364,
+      130
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      4,
+      0
+     ],
+     "w": 56,
+     "h": 65
+    },
+    {
+     "srcFrame": 57,
+     "srcRect": [
+      126,
+      65,
+      189,
+      130
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 63,
+     "h": 65
+    },
+    {
+     "srcFrame": 58,
+     "srcRect": [
+      195,
+      0,
+      260,
+      65
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 65,
+     "h": 65
+    },
+    {
+     "srcFrame": 59,
+     "srcRect": [
+      0,
+      65,
+      63,
+      130
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 63,
+     "h": 65
+    },
+    {
+     "srcFrame": 60,
+     "srcRect": [
+      165,
+      130,
+      220,
+      195
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      5,
+      0
+     ],
+     "w": 55,
+     "h": 65
+    },
+    {
+     "srcFrame": 61,
+     "srcRect": [
+      400,
+      130,
+      442,
+      195
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      11,
+      0
+     ],
+     "w": 42,
+     "h": 65
+    },
+    {
+     "srcFrame": 62,
+     "srcRect": [
+      420,
+      247,
+      446,
+      312
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      19,
+      0
+     ],
+     "w": 26,
+     "h": 65
+    },
+    {
+     "srcFrame": 63,
+     "srcRect": [
+      477,
+      297,
+      486,
+      362
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      28,
+      0
+     ],
+     "w": 9,
+     "h": 65
+    },
+    {
+     "srcFrame": 64,
+     "srcRect": [
+      478,
+      232,
+      506,
+      297
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      18,
+      0
+     ],
+     "w": 28,
+     "h": 65
+    },
+    {
+     "srcFrame": 65,
+     "srcRect": [
+      220,
+      130,
+      265,
+      195
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      10,
+      0
+     ],
+     "w": 45,
+     "h": 65
+    },
+    {
+     "srcFrame": 66,
+     "srcRect": [
+      420,
+      65,
+      476,
+      130
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      4,
+      0
+     ],
+     "w": 56,
+     "h": 65
+    },
+    {
+     "srcFrame": 67,
+     "srcRect": [
+      260,
+      0,
+      323,
+      65
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 63,
+     "h": 65
+    },
+    {
+     "srcFrame": 68,
+     "srcRect": [
+      0,
+      0,
+      65,
+      65
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 65,
+     "h": 65
+    }
+   ],
+   "loop": true,
+   "frameMs": 100
+  },
+  "gem_red": {
+   "type": 31,
+   "value": 15,
+   "valueStatus": "CONFIRMED",
+   "evidence": "mech2_322_gem2_02/04 floating '15' at red gem (6,10)",
+   "sheet": "SpriteObjTreasure2",
+   "srcFrames": [
+    3,
+    17
+   ],
+   "frameCount": 15,
+   "canvas": [
+    71,
+    63
+   ],
+   "frames": [
+    "gem_red_f00.png",
+    "gem_red_f01.png",
+    "gem_red_f02.png",
+    "gem_red_f03.png",
+    "gem_red_f04.png",
+    "gem_red_f05.png",
+    "gem_red_f06.png",
+    "gem_red_f07.png",
+    "gem_red_f08.png",
+    "gem_red_f09.png",
+    "gem_red_f10.png",
+    "gem_red_f11.png",
+    "gem_red_f12.png",
+    "gem_red_f13.png",
+    "gem_red_f14.png"
+   ],
+   "frameMeta": [
+    {
+     "srcFrame": 3,
+     "srcRect": [
+      409,
+      349,
+      479,
+      412
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 70,
+     "h": 63
+    },
+    {
+     "srcFrame": 4,
+     "srcRect": [
+      68,
+      385,
+      138,
+      448
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 70,
+     "h": 63
+    },
+    {
+     "srcFrame": 5,
+     "srcRect": [
+      199,
+      395,
+      268,
+      458
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 69,
+     "h": 63
+    },
+    {
+     "srcFrame": 6,
+     "srcRect": [
+      339,
+      390,
+      409,
+      453
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 70,
+     "h": 63
+    },
+    {
+     "srcFrame": 7,
+     "srcRect": [
+      409,
+      412,
+      478,
+      475
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 69,
+     "h": 63
+    },
+    {
+     "srcFrame": 8,
+     "srcRect": [
+      65,
+      448,
+      134,
+      511
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 69,
+     "h": 63
+    },
+    {
+     "srcFrame": 9,
+     "srcRect": [
+      268,
+      452,
+      337,
+      515
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 69,
+     "h": 63
+    },
+    {
+     "srcFrame": 10,
+     "srcRect": [
+      68,
+      322,
+      139,
+      385
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 71,
+     "h": 63
+    },
+    {
+     "srcFrame": 11,
+     "srcRect": [
+      269,
+      389,
+      339,
+      452
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 70,
+     "h": 63
+    },
+    {
+     "srcFrame": 12,
+     "srcRect": [
+      57,
+      511,
+      126,
+      574
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 69,
+     "h": 63
+    },
+    {
+     "srcFrame": 13,
+     "srcRect": [
+      406,
+      475,
+      475,
+      538
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 69,
+     "h": 63
+    },
+    {
+     "srcFrame": 14,
+     "srcRect": [
+      339,
+      327,
+      409,
+      390
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 70,
+     "h": 63
+    },
+    {
+     "srcFrame": 15,
+     "srcRect": [
+      199,
+      458,
+      268,
+      521
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 69,
+     "h": 63
+    },
+    {
+     "srcFrame": 16,
+     "srcRect": [
+      337,
+      453,
+      406,
+      516
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 69,
+     "h": 63
+    },
+    {
+     "srcFrame": 17,
+     "srcRect": [
+      269,
+      326,
+      339,
+      389
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 70,
+     "h": 63
+    }
+   ],
+   "loop": true,
+   "frameMs": 100
+  },
+  "gem_green": {
+   "type": 32,
+   "value": 15,
+   "valueStatus": "CONFIRMED",
+   "evidence": "mech2_362_vgem1_01/02 floating '15' at green gem (14,15)",
+   "sheet": "SpriteObjTreasure2",
+   "srcFrames": [
+    21,
+    35
+   ],
+   "frameCount": 15,
+   "canvas": [
+    70,
+    67
+   ],
+   "frames": [
+    "gem_green_f00.png",
+    "gem_green_f01.png",
+    "gem_green_f02.png",
+    "gem_green_f03.png",
+    "gem_green_f04.png",
+    "gem_green_f05.png",
+    "gem_green_f06.png",
+    "gem_green_f07.png",
+    "gem_green_f08.png",
+    "gem_green_f09.png",
+    "gem_green_f10.png",
+    "gem_green_f11.png",
+    "gem_green_f12.png",
+    "gem_green_f13.png",
+    "gem_green_f14.png"
+   ],
+   "frameMeta": [
+    {
+     "srcFrame": 21,
+     "srcRect": [
+      441,
+      149,
+      511,
+      216
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 70,
+     "h": 67
+    },
+    {
+     "srcFrame": 22,
+     "srcRect": [
+      371,
+      126,
+      441,
+      193
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 70,
+     "h": 67
+    },
+    {
+     "srcFrame": 23,
+     "srcRect": [
+      415,
+      216,
+      484,
+      283
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 69,
+     "h": 67
+    },
+    {
+     "srcFrame": 24,
+     "srcRect": [
+      0,
+      322,
+      68,
+      388
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 68,
+     "h": 66
+    },
+    {
+     "srcFrame": 25,
+     "srcRect": [
+      0,
+      256,
+      70,
+      322
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 70,
+     "h": 66
+    },
+    {
+     "srcFrame": 26,
+     "srcRect": [
+      70,
+      256,
+      140,
+      322
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 70,
+     "h": 66
+    },
+    {
+     "srcFrame": 27,
+     "srcRect": [
+      70,
+      189,
+      139,
+      256
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 69,
+     "h": 67
+    },
+    {
+     "srcFrame": 28,
+     "srcRect": [
+      140,
+      256,
+      208,
+      323
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      0
+     ],
+     "w": 68,
+     "h": 67
+    },
+    {
+     "srcFrame": 29,
+     "srcRect": [
+      301,
+      126,
+      371,
+      193
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 70,
+     "h": 67
+    },
+    {
+     "srcFrame": 30,
+     "srcRect": [
+      0,
+      189,
+      70,
+      256
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 70,
+     "h": 67
+    },
+    {
+     "srcFrame": 31,
+     "srcRect": [
+      139,
+      189,
+      208,
+      256
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 69,
+     "h": 67
+    },
+    {
+     "srcFrame": 32,
+     "srcRect": [
+      278,
+      260,
+      348,
+      326
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 70,
+     "h": 66
+    },
+    {
+     "srcFrame": 33,
+     "srcRect": [
+      208,
+      260,
+      278,
+      326
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 70,
+     "h": 66
+    },
+    {
+     "srcFrame": 34,
+     "srcRect": [
+      415,
+      283,
+      484,
+      349
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 69,
+     "h": 66
+    },
+    {
+     "srcFrame": 35,
+     "srcRect": [
+      208,
+      193,
+      277,
+      260
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 69,
+     "h": 67
+    }
+   ],
+   "loop": true,
+   "frameMs": 100
+  },
+  "gem_blue": {
+   "type": 33,
+   "value": 5,
+   "valueStatus": "CONFIRMED",
+   "evidence": "mech2_323_gem3_00..05 floating '5' when blue gem (5,10) vanishes",
+   "sheet": "SpriteObjTreasure2",
+   "srcFrames": [
+    39,
+    58
+   ],
+   "frameCount": 20,
+   "canvas": [
+    64,
+    66
+   ],
+   "frames": [
+    "gem_blue_f00.png",
+    "gem_blue_f01.png",
+    "gem_blue_f02.png",
+    "gem_blue_f03.png",
+    "gem_blue_f04.png",
+    "gem_blue_f05.png",
+    "gem_blue_f06.png",
+    "gem_blue_f07.png",
+    "gem_blue_f08.png",
+    "gem_blue_f09.png",
+    "gem_blue_f10.png",
+    "gem_blue_f11.png",
+    "gem_blue_f12.png",
+    "gem_blue_f13.png",
+    "gem_blue_f14.png",
+    "gem_blue_f15.png",
+    "gem_blue_f16.png",
+    "gem_blue_f17.png",
+    "gem_blue_f18.png",
+    "gem_blue_f19.png"
+   ],
+   "frameMeta": [
+    {
+     "srcFrame": 39,
+     "srcRect": [
+      319,
+      583,
+      377,
+      646
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      3,
+      1
+     ],
+     "w": 58,
+     "h": 63
+    },
+    {
+     "srcFrame": 40,
+     "srcRect": [
+      183,
+      584,
+      238,
+      647
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      4,
+      1
+     ],
+     "w": 55,
+     "h": 63
+    },
+    {
+     "srcFrame": 41,
+     "srcRect": [
+      377,
+      601,
+      428,
+      665
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      6,
+      1
+     ],
+     "w": 51,
+     "h": 64
+    },
+    {
+     "srcFrame": 42,
+     "srcRect": [
+      287,
+      646,
+      335,
+      711
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      8,
+      0
+     ],
+     "w": 48,
+     "h": 65
+    },
+    {
+     "srcFrame": 43,
+     "srcRect": [
+      167,
+      647,
+      211,
+      713
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      10,
+      0
+     ],
+     "w": 44,
+     "h": 66
+    },
+    {
+     "srcFrame": 44,
+     "srcRect": [
+      97,
+      656,
+      139,
+      722
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      11,
+      0
+     ],
+     "w": 42,
+     "h": 66
+    },
+    {
+     "srcFrame": 45,
+     "srcRect": [
+      0,
+      674,
+      39,
+      740
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      12,
+      0
+     ],
+     "w": 39,
+     "h": 66
+    },
+    {
+     "srcFrame": 46,
+     "srcRect": [
+      39,
+      700,
+      76,
+      766
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      13,
+      0
+     ],
+     "w": 37,
+     "h": 66
+    },
+    {
+     "srcFrame": 47,
+     "srcRect": [
+      474,
+      646,
+      512,
+      712
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      13,
+      0
+     ],
+     "w": 38,
+     "h": 66
+    },
+    {
+     "srcFrame": 48,
+     "srcRect": [
+      374,
+      665,
+      416,
+      731
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      11,
+      0
+     ],
+     "w": 42,
+     "h": 66
+    },
+    {
+     "srcFrame": 49,
+     "srcRect": [
+      428,
+      646,
+      474,
+      711
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      9,
+      0
+     ],
+     "w": 46,
+     "h": 65
+    },
+    {
+     "srcFrame": 50,
+     "srcRect": [
+      238,
+      641,
+      287,
+      705
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      7,
+      1
+     ],
+     "w": 49,
+     "h": 64
+    },
+    {
+     "srcFrame": 51,
+     "srcRect": [
+      46,
+      637,
+      97,
+      700
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      6,
+      1
+     ],
+     "w": 51,
+     "h": 63
+    },
+    {
+     "srcFrame": 52,
+     "srcRect": [
+      113,
+      593,
+      167,
+      656
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      5,
+      1
+     ],
+     "w": 54,
+     "h": 63
+    },
+    {
+     "srcFrame": 53,
+     "srcRect": [
+      261,
+      578,
+      319,
+      641
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      3,
+      1
+     ],
+     "w": 58,
+     "h": 63
+    },
+    {
+     "srcFrame": 54,
+     "srcRect": [
+      392,
+      538,
+      454,
+      601
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      1
+     ],
+     "w": 62,
+     "h": 63
+    },
+    {
+     "srcFrame": 55,
+     "srcRect": [
+      198,
+      521,
+      261,
+      584
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      1
+     ],
+     "w": 63,
+     "h": 63
+    },
+    {
+     "srcFrame": 56,
+     "srcRect": [
+      134,
+      461,
+      198,
+      524
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      1
+     ],
+     "w": 64,
+     "h": 63
+    },
+    {
+     "srcFrame": 57,
+     "srcRect": [
+      268,
+      515,
+      332,
+      578
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      1
+     ],
+     "w": 64,
+     "h": 63
+    },
+    {
+     "srcFrame": 58,
+     "srcRect": [
+      52,
+      574,
+      113,
+      637
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      1
+     ],
+     "w": 61,
+     "h": 63
+    }
+   ],
+   "loop": true,
+   "frameMs": 100
+  },
+  "gem_orange": {
+   "type": 34,
+   "value": 5,
+   "valueStatus": "CONFIRMED",
+   "evidence": "mech2_321_gem1_01 floating '5' at orange gem (8,10)",
+   "sheet": "SpriteObjTreasure2",
+   "srcFrames": [
+    62,
+    81
+   ],
+   "frameCount": 20,
+   "canvas": [
+    70,
+    76
+   ],
+   "frames": [
+    "gem_orange_f00.png",
+    "gem_orange_f01.png",
+    "gem_orange_f02.png",
+    "gem_orange_f03.png",
+    "gem_orange_f04.png",
+    "gem_orange_f05.png",
+    "gem_orange_f06.png",
+    "gem_orange_f07.png",
+    "gem_orange_f08.png",
+    "gem_orange_f09.png",
+    "gem_orange_f10.png",
+    "gem_orange_f11.png",
+    "gem_orange_f12.png",
+    "gem_orange_f13.png",
+    "gem_orange_f14.png",
+    "gem_orange_f15.png",
+    "gem_orange_f16.png",
+    "gem_orange_f17.png",
+    "gem_orange_f18.png",
+    "gem_orange_f19.png"
+   ],
+   "frameMeta": [
+    {
+     "srcFrame": 62,
+     "srcRect": [
+      231,
+      126,
+      301,
+      193
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      4
+     ],
+     "w": 70,
+     "h": 67
+    },
+    {
+     "srcFrame": 63,
+     "srcRect": [
+      277,
+      193,
+      346,
+      260
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      4
+     ],
+     "w": 69,
+     "h": 67
+    },
+    {
+     "srcFrame": 64,
+     "srcRect": [
+      348,
+      260,
+      415,
+      327
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      1,
+      4
+     ],
+     "w": 67,
+     "h": 67
+    },
+    {
+     "srcFrame": 65,
+     "srcRect": [
+      0,
+      388,
+      65,
+      455
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      2,
+      4
+     ],
+     "w": 65,
+     "h": 67
+    },
+    {
+     "srcFrame": 66,
+     "srcRect": [
+      332,
+      516,
+      392,
+      583
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      5,
+      4
+     ],
+     "w": 60,
+     "h": 67
+    },
+    {
+     "srcFrame": 67,
+     "srcRect": [
+      126,
+      524,
+      183,
+      593
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      6,
+      3
+     ],
+     "w": 57,
+     "h": 69
+    },
+    {
+     "srcFrame": 68,
+     "srcRect": [
+      454,
+      575,
+      506,
+      646
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      9,
+      2
+     ],
+     "w": 52,
+     "h": 71
+    },
+    {
+     "srcFrame": 69,
+     "srcRect": [
+      0,
+      601,
+      46,
+      674
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      12,
+      1
+     ],
+     "w": 46,
+     "h": 73
+    },
+    {
+     "srcFrame": 70,
+     "srcRect": [
+      468,
+      0,
+      508,
+      74
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      15,
+      1
+     ],
+     "w": 40,
+     "h": 74
+    },
+    {
+     "srcFrame": 71,
+     "srcRect": [
+      478,
+      425,
+      512,
+      500
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      18,
+      0
+     ],
+     "w": 34,
+     "h": 75
+    },
+    {
+     "srcFrame": 72,
+     "srcRect": [
+      479,
+      349,
+      511,
+      425
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      19,
+      0
+     ],
+     "w": 32,
+     "h": 76
+    },
+    {
+     "srcFrame": 73,
+     "srcRect": [
+      475,
+      500,
+      509,
+      575
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      18,
+      0
+     ],
+     "w": 34,
+     "h": 75
+    },
+    {
+     "srcFrame": 74,
+     "srcRect": [
+      335,
+      646,
+      374,
+      721
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      15,
+      0
+     ],
+     "w": 39,
+     "h": 75
+    },
+    {
+     "srcFrame": 75,
+     "srcRect": [
+      466,
+      74,
+      511,
+      149
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      12,
+      0
+     ],
+     "w": 45,
+     "h": 75
+    },
+    {
+     "srcFrame": 76,
+     "srcRect": [
+      0,
+      527,
+      52,
+      601
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      9,
+      1
+     ],
+     "w": 52,
+     "h": 74
+    },
+    {
+     "srcFrame": 77,
+     "srcRect": [
+      0,
+      455,
+      57,
+      527
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      6,
+      2
+     ],
+     "w": 57,
+     "h": 72
+    },
+    {
+     "srcFrame": 78,
+     "srcRect": [
+      138,
+      390,
+      199,
+      461
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      4,
+      2
+     ],
+     "w": 61,
+     "h": 71
+    },
+    {
+     "srcFrame": 79,
+     "srcRect": [
+      205,
+      326,
+      269,
+      395
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      3,
+      3
+     ],
+     "w": 64,
+     "h": 69
+    },
+    {
+     "srcFrame": 80,
+     "srcRect": [
+      139,
+      323,
+      205,
+      390
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      2,
+      4
+     ],
+     "w": 66,
+     "h": 67
+    },
+    {
+     "srcFrame": 81,
+     "srcRect": [
+      346,
+      193,
+      415,
+      260
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      4
+     ],
+     "w": 69,
+     "h": 67
+    }
+   ],
+   "loop": true,
+   "frameMs": 100
+  },
+  "gem_gold": {
+   "type": 39,
+   "value": 25,
+   "valueStatus": "CONFIRMED",
+   "evidence": "mech2_363_vgem2_01/02 floating '25' at gold gem (15,15)",
+   "sheet": "SpriteObjTreasure2",
+   "srcFrames": [
+    85,
+    99
+   ],
+   "frameCount": 15,
+   "canvas": [
+    78,
+    63
+   ],
+   "frames": [
+    "gem_gold_f00.png",
+    "gem_gold_f01.png",
+    "gem_gold_f02.png",
+    "gem_gold_f03.png",
+    "gem_gold_f04.png",
+    "gem_gold_f05.png",
+    "gem_gold_f06.png",
+    "gem_gold_f07.png",
+    "gem_gold_f08.png",
+    "gem_gold_f09.png",
+    "gem_gold_f10.png",
+    "gem_gold_f11.png",
+    "gem_gold_f12.png",
+    "gem_gold_f13.png",
+    "gem_gold_f14.png"
+   ],
+   "frameMeta": [
+    {
+     "srcFrame": 85,
+     "srcRect": [
+      0,
+      63,
+      78,
+      126
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 78,
+     "h": 63
+    },
+    {
+     "srcFrame": 86,
+     "srcRect": [
+      312,
+      63,
+      389,
+      126
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 77,
+     "h": 63
+    },
+    {
+     "srcFrame": 87,
+     "srcRect": [
+      389,
+      63,
+      466,
+      126
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 77,
+     "h": 63
+    },
+    {
+     "srcFrame": 88,
+     "srcRect": [
+      390,
+      0,
+      468,
+      63
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 78,
+     "h": 63
+    },
+    {
+     "srcFrame": 89,
+     "srcRect": [
+      312,
+      0,
+      390,
+      63
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 78,
+     "h": 63
+    },
+    {
+     "srcFrame": 90,
+     "srcRect": [
+      234,
+      0,
+      312,
+      63
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 78,
+     "h": 63
+    },
+    {
+     "srcFrame": 91,
+     "srcRect": [
+      156,
+      0,
+      234,
+      63
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 78,
+     "h": 63
+    },
+    {
+     "srcFrame": 92,
+     "srcRect": [
+      78,
+      0,
+      156,
+      63
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 78,
+     "h": 63
+    },
+    {
+     "srcFrame": 93,
+     "srcRect": [
+      0,
+      126,
+      77,
+      189
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 77,
+     "h": 63
+    },
+    {
+     "srcFrame": 94,
+     "srcRect": [
+      154,
+      126,
+      231,
+      189
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 77,
+     "h": 63
+    },
+    {
+     "srcFrame": 95,
+     "srcRect": [
+      77,
+      126,
+      154,
+      189
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 77,
+     "h": 63
+    },
+    {
+     "srcFrame": 96,
+     "srcRect": [
+      0,
+      0,
+      78,
+      63
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 78,
+     "h": 63
+    },
+    {
+     "srcFrame": 97,
+     "srcRect": [
+      78,
+      63,
+      156,
+      126
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 78,
+     "h": 63
+    },
+    {
+     "srcFrame": 98,
+     "srcRect": [
+      156,
+      63,
+      234,
+      126
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 78,
+     "h": 63
+    },
+    {
+     "srcFrame": 99,
+     "srcRect": [
+      234,
+      63,
+      312,
+      126
+     ],
+     "trimOffset": [
+      0,
+      0
+     ],
+     "padOffset": [
+      0,
+      0
+     ],
+     "w": 78,
+     "h": 63
+    }
+   ],
+   "loop": true,
+   "frameMs": 100
+  }
+ },
+ "debris": {
+  "debris_coin": {
+   "sheet": "SpriteObjTreasure1",
+   "srcFrames": [
+    0,
+    8
+   ],
+   "frameCount": 9,
+   "canvas": [
+    28,
+    21
+   ],
+   "frames": [
+    "debris_coin_f00.png",
+    "debris_coin_f01.png",
+    "debris_coin_f02.png",
+    "debris_coin_f03.png",
+    "debris_coin_f04.png",
+    "debris_coin_f05.png",
+    "debris_coin_f06.png",
+    "debris_coin_f07.png",
+    "debris_coin_f08.png"
+   ],
+   "frameMs": 70,
+   "loop": false
+  },
+  "debris_gem_red": {
+   "sheet": "SpriteObjTreasure2",
+   "srcFrames": [
+    0,
+    2
+   ],
+   "frameCount": 3,
+   "canvas": [
+    22,
+    20
+   ],
+   "frames": [
+    "debris_gem_red_f00.png",
+    "debris_gem_red_f01.png",
+    "debris_gem_red_f02.png"
+   ],
+   "frameMs": 70,
+   "loop": false
+  },
+  "debris_gem_green": {
+   "sheet": "SpriteObjTreasure2",
+   "srcFrames": [
+    18,
+    20
+   ],
+   "frameCount": 3,
+   "canvas": [
+    16,
+    16
+   ],
+   "frames": [
+    "debris_gem_green_f00.png",
+    "debris_gem_green_f01.png",
+    "debris_gem_green_f02.png"
+   ],
+   "frameMs": 70,
+   "loop": false
+  },
+  "debris_gem_blue": {
+   "sheet": "SpriteObjTreasure2",
+   "srcFrames": [
+    36,
+    38
+   ],
+   "frameCount": 3,
+   "canvas": [
+    15,
+    13
+   ],
+   "frames": [
+    "debris_gem_blue_f00.png",
+    "debris_gem_blue_f01.png",
+    "debris_gem_blue_f02.png"
+   ],
+   "frameMs": 70,
+   "loop": false
+  },
+  "debris_gem_orange": {
+   "sheet": "SpriteObjTreasure2",
+   "srcFrames": [
+    59,
+    61
+   ],
+   "frameCount": 3,
+   "canvas": [
+    12,
+    15
+   ],
+   "frames": [
+    "debris_gem_orange_f00.png",
+    "debris_gem_orange_f01.png",
+    "debris_gem_orange_f02.png"
+   ],
+   "frameMs": 70,
+   "loop": false
+  },
+  "debris_gem_gold": {
+   "sheet": "SpriteObjTreasure2",
+   "srcFrames": [
+    82,
+    84
+   ],
+   "frameCount": 3,
+   "canvas": [
+    15,
+    14
+   ],
+   "frames": [
+    "debris_gem_gold_f00.png",
+    "debris_gem_gold_f01.png",
+    "debris_gem_gold_f02.png"
+   ],
+   "frameMs": 70,
+   "loop": false
+  }
+ },
+ "types": {
+  "35": {
+   "seq": "coin_silver_1",
+   "value": 5,
+   "status": "CONFIRMED",
+   "evidence": "S3.14 bag 30->35 at (11,17); '1' emblem x5=5"
+  },
+  "36": {
+   "seq": "coin_bronze_3",
+   "value": 15,
+   "status": "CONFIRMED",
+   "evidence": "mech2_361_vcoin_02 floating '15' at vault coin (13,15); '3' emblem x5=15"
+  },
+  "37": {
+   "seq": "coin_gold_5",
+   "value": 25,
+   "status": "CONFIRMED",
+   "evidence": "mech2_320_coin_01 floating '25' at (7,11) + mech2_364_vcoin2 '25' at (16,15); '5' emblem x5=25"
+  },
+  "31": {
+   "seq": "gem_red",
+   "value": 15,
+   "status": "CONFIRMED",
+   "evidence": "mech2_322_gem2_02/04 floating '15' at red gem (6,10)"
+  },
+  "32": {
+   "seq": "gem_green",
+   "value": 15,
+   "status": "CONFIRMED",
+   "evidence": "mech2_362_vgem1_01/02 floating '15' at green gem (14,15)"
+  },
+  "33": {
+   "seq": "gem_blue",
+   "value": 5,
+   "status": "CONFIRMED",
+   "evidence": "mech2_323_gem3_00..05 floating '5' when blue gem (5,10) vanishes"
+  },
+  "34": {
+   "seq": "gem_orange",
+   "value": 5,
+   "status": "CONFIRMED",
+   "evidence": "mech2_321_gem1_01 floating '5' at orange gem (8,10)"
+  },
+  "39": {
+   "seq": "gem_gold",
+   "value": 25,
+   "status": "CONFIRMED",
+   "evidence": "mech2_363_vgem2_01/02 floating '25' at gold gem (15,15)"
+  }
+ },
+ "unknownTypes": [
+  38
+ ],
+ "seqDebris": {
+  "coin_silver_1": "debris_coin",
+  "coin_bronze_3": "debris_coin",
+  "coin_gold_5": "debris_coin",
+  "gem_red": "debris_gem_red",
+  "gem_green": "debris_gem_green",
+  "gem_blue": "debris_gem_blue",
+  "gem_orange": "debris_gem_orange",
+  "gem_gold": "debris_gem_gold"
+ }
+}

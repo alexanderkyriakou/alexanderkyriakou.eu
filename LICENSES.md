@@ -13,6 +13,8 @@ Project-specific scope, exclusions and completed CPAL attribution notices are pr
 
 Include the full CPAL text and applicable project notices when redistributing covered source code, and retain required source-file notices.
 
+The [Beetle Ju browser port and development notes](assets/licenses/beetle-ju-LICENSE.md) have a separate notice. The grants cover original browser code, writing and design by Alexander Kyriakou. The original game and its assets are excluded.
+
 ## Other website material
 
 Personal photographs and portraits are excluded from CC BY 4.0 unless explicitly stated otherwise. Where owned by Alexander Kyriakou, all rights are reserved.

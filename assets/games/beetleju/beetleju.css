@@ -1,0 +1,2187 @@
+/*
+ * The contents of this file are subject to the Common Public Attribution License Version 1.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at https://alexanderkyriakou.eu/assets/licenses/CPAL-1-0.txt. The License is based on the Mozilla Public License Version 1.1 but Sections 14 and 15 have been added to cover use of software over a computer network and provide for limited attribution for the Original Developer. In addition, Exhibit A has been modified to be consistent with Exhibit B.
+ *
+ * Software distributed under the License is distributed on an "AS IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or implied. See the License for the specific language governing rights and limitations under the License.
+ *
+ * The Original Code is the original browser software for the unofficial Beetle Ju port by Alexander Kyriakou, including its JavaScript, CSS and dedicated HTML interface at https://alexanderkyriakou.eu/ak/beetle-ju and https://alexanderkyriakou.eu/ak/beetle-ju/dev. The Windows game and its assets are excluded.
+ *
+ * The Original Developer is not the Initial Developer and is __________. If left blank, the Original Developer is the Initial Developer.
+ *
+ * The Initial Developer of the Original Code is Alexander Kyriakou. All portions of the code written by Alexander Kyriakou are Copyright (c) 2026 Alexander Kyriakou. All Rights Reserved.
+ *
+ * Contributor ______________________.
+ *
+ * No alternative license is offered by the Initial Developer for the Original Code under this source notice.
+ */
+@font-face {
+  font-family: "Beetle Menu";
+  src: url(assets/ui/beetle-menu.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Beetle Text";
+  src: url(assets/ui/beetle-text.woff2) format("woff2");
+  font-display: swap;
+}
+#opening,
+#farewell {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #000;
+  aspect-ratio: 4 / 3;
+}
+#opening img,
+#farewell img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#opening:not([hidden]) + .bj-cabinet-body {
+  display: none;
+}
+#farewell:not([hidden]) ~ .bj-cabinet-body {
+  display: none;
+}
+#farewell:focus-visible {
+  outline: 2px solid #d6c578;
+  outline-offset: -2px;
+}
+#opening:focus-visible {
+  outline: none;
+  filter: brightness(1.14);
+}
+.bj-page {
+  font-synthesis: none;
+  font-family:
+    "Beetle Text",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  padding: 26px 12px 40px;
+  background: #0d0b09;
+  color: #FFFFBB;
+  cursor: url(/assets/games/beetleju/assets/ui/cursor-hand.png) 4 0, auto;
+}
+.bj-page * {
+  box-sizing: border-box;
+}
+.bj-page [hidden] {
+  display: none !important;
+}
+#bj-view {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: -12px auto 26px;
+  font: 16px "Beetle Menu", sans-serif;
+}
+#bj-view button {
+  background: #441c10;
+  color: #ffffbb;
+  font: inherit;
+  padding: 6px 16px;
+  border: 2px solid #aa874b;
+  border-radius: 999px;
+}
+#bj-view button[aria-pressed=true] {
+  border-color: #ffe478;
+  background: #a00;
+}
+#bj-view button:is(:hover, :focus-visible) {
+  background: #cf1913;
+  border-color: #ffffbb;
+  outline: none;
+}
+#bj-sound {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: -12px auto 28px;
+  font: 16px "Beetle Menu", sans-serif;
+  color: #ffffbb;
+}
+#bj-sound button {
+  background: #740000;
+  color: #ffffbb;
+  font: inherit;
+  padding: 6px 12px;
+  border: 2px solid #d6c578;
+  border-radius: 999px;
+  min-width: 9em;
+}
+#bj-sound button:is(:hover, :focus-visible, [aria-pressed=true]) {
+  background: #c00;
+  outline: none;
+}
+#bj-sound label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#bj-sound input {
+  accent-color: #e5ce60;
+  width: clamp(80px, 16vw, 150px);
+}
+#bj-rate {
+  min-width: 3.4em;
+  text-align: right;
+  color: #ffe478;
+}
+#bj-fps {
+  align-self: center;
+  min-width: 5em;
+  color: #ffe478;
+}
+#bj-sound label:focus-within {
+  color: white;
+  text-shadow: 0 0 6px #e5ce60;
+}
+#bj-sound input:focus-visible {
+  outline: none;
+  filter: brightness(1.3);
+}
+.bj-page :is(a, button, canvas, input, [role=button]) {
+  cursor: inherit;
+}
+.bj-cabinet {
+  --target: 1600px;
+  --native: min(800px, (100svh - 66px) * 4 / 3);
+  --view: min(var(--target), max(360px, var(--native), (100svh - 194px) * 4 / 3));
+  width: min(100%, var(--view) + 4px);
+  margin: 0 auto 26px;
+  background: #000 url(/assets/games/beetleju/assets/cave-bg.jpg) repeat;
+  background-size: 250px 200px;
+  border: 2px solid #241a10;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #000, 0 16px 48px rgba(0, 0, 0, .65);
+  overflow: hidden;
+  --bj-drift: 40s;
+}
+@keyframes bj-bg-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -250px 200px;
+  }
+}
+.bj-cabinet.bj-at-menu {
+  animation: bj-bg-drift var(--bj-drift, 60s) linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bj-cabinet.bj-at-menu {
+    animation: none;
+  }
+}
+.bj-cabinet-body {
+  position: relative;
+  padding: 0 26px 46px;
+  min-height: 540px;
+}
+.bj-playing .bj-cabinet-body {
+  padding: 0;
+  min-height: 0;
+}
+.bj-playing :is(.notice:empty, .mobile-notfriendly-notice) {
+  display: none;
+}
+.bj-logo {
+  margin: 0;
+  padding: 20px 0 4px 6px;
+  line-height: 0;
+  text-align: left;
+}
+.bj-logo img {
+  width: min(340px, 62vw);
+  height: auto;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .65));
+}
+.bj-playing .bj-logo {
+  display: none;
+}
+.bj-corner-tr,
+.bj-corner-br {
+  position: absolute;
+  margin: 0;
+  color: #FFFFBB;
+  font-weight: 800;
+  text-shadow: 1px 2px 0 rgba(0, 0, 0, .75);
+  user-select: none;
+  pointer-events: none;
+}
+.bj-corner-tr {
+  top: 30px;
+  right: 28px;
+  font-size: 15px;
+}
+.bj-corner-br {
+  bottom: 14px;
+  right: 24px;
+  font-size: 14px;
+}
+.bj-playing .bj-corner-tr,
+.bj-playing .bj-corner-br {
+  display: none;
+}
+.bj-page b {
+  color: #FFFFBB;
+}
+.bj-dim {
+  color: #d8c98a !important;
+  font-size: 12px !important;
+  font-style: italic;
+}
+.bj-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  min-width: 240px;
+  padding: 13px 22px;
+  font:
+    800 20px/1.1 "Beetle Menu",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #FFFFBB;
+  text-transform: lowercase;
+  text-align: left;
+  text-shadow: 1px 2px 0 rgba(62, 0, 0, .85);
+  background:
+    linear-gradient(
+      180deg,
+      #D62424 0%,
+      #CC0000 45%,
+      #A80000 100%);
+  border: 2px solid #D6C578;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .28),
+    inset 0 -3px 0 rgba(0, 0, 0, .28),
+    0 3px 7px rgba(0, 0, 0, .45);
+  transition: filter .1s ease, transform .05s ease;
+}
+.bj-pill:hover {
+  filter: brightness(1.12);
+}
+.bj-pill:active {
+  transform: translateY(1px);
+}
+.bj-pill:focus-visible {
+  outline: none;
+  filter: brightness(1.35);
+}
+.bj-pill-small {
+  min-width: 0;
+  width: auto;
+  font-size: 14px;
+  padding: 8px 16px;
+  gap: 8px;
+}
+.bj-tri {
+  flex: 0 0 auto;
+  width: 0;
+  height: 0;
+  border-left: 11px solid #FFFFBB;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  filter: drop-shadow(1px 1px 0 rgba(62, 0, 0, .85));
+}
+.bj-tab {
+  position: absolute;
+  top: -26px;
+  right: 44px;
+  z-index: 3;
+  padding: 12px 30px 14px;
+  font:
+    800 21px/1 "Beetle Menu",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #FFFFBB;
+  text-transform: lowercase;
+  text-shadow: 1px 2px 0 rgba(51, 74, 0, .9);
+  background-image:
+    url(/assets/games/beetleju/assets/ui/wavy.svg),
+    linear-gradient(
+      180deg,
+      #B7D229 0%,
+      #A7C325 45%,
+      #98B021 75%,
+      #849B17 100%);
+  background-size: 180px 90px, cover;
+  background-repeat: repeat, no-repeat;
+  border: 3px solid #D6C578;
+  border-bottom-width: 2px;
+  border-radius: 18px 18px 10px 10px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3), 0 3px 6px rgba(0, 0, 0, .4);
+  user-select: none;
+}
+.bj-tab-beetle {
+  position: absolute;
+  left: 30%;
+  bottom: -13px;
+  width: 13px;
+  height: 11px;
+  image-rendering: pixelated;
+}
+.bj-tab-beetle::before {
+  content: "";
+}
+.bj-bottombar {
+  display: block;
+  width: min(760px, 92%);
+  margin: 22px auto 0;
+  padding: 15px 30px;
+  font:
+    800 18px/1.2 "Beetle Menu",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #FFFFBB;
+  text-align: left;
+  text-transform: lowercase;
+  text-shadow: 1px 2px 0 rgba(51, 74, 0, .9);
+  background-image:
+    url(/assets/games/beetleju/assets/ui/wavy.svg),
+    linear-gradient(
+      180deg,
+      #9EB238 0%,
+      #769900 50%,
+      #608100 100%);
+  background-size: 180px 90px, cover;
+  background-repeat: repeat, no-repeat;
+  border: 3px solid #D6C578;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .28),
+    inset 0 -3px 0 rgba(0, 0, 0, .25),
+    0 3px 7px rgba(0, 0, 0, .45);
+}
+.bj-screen {
+  position: relative;
+}
+.bj-message-bar {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  pointer-events: none;
+  white-space: pre-line;
+  text-align: center;
+  font: italic 900 20px/25px Arial, sans-serif;
+  color: white;
+  text-shadow:
+    -1px -1px #b34816,
+    1px 1px #b34816,
+    2px 2px 2px #000;
+}
+.bj-message-bar.bj-bitmap {
+  font-size: 0;
+  line-height: 0;
+}
+.bj-message-bar canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (forced-colors: active) {
+  .bj-message-bar.bj-bitmap {
+    font-size: 18px;
+    line-height: 1.15;
+  }
+  .bj-message-bar canvas {
+    display: none;
+  }
+}
+#menu {
+  padding-top: 30px;
+}
+.bj-menu-wrap {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  max-width: 1020px;
+  margin: 26px auto 0;
+}
+.bj-menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-content: center;
+  padding: 30px 0;
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  width: min(340px, 90%);
+}
+.bj-menu-panel {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 300px;
+  min-height: 380px;
+  margin-left: -30px;
+  background-image:
+    url(/assets/games/beetleju/assets/ui/wavy.svg),
+    linear-gradient(
+      180deg,
+      #B7D229 0%,
+      #A7C325 45%,
+      #98B021 75%,
+      #849B17 100%);
+  background-size: 180px 90px, cover;
+  background-repeat: repeat, no-repeat;
+  border: 3px solid #D6C578;
+  border-radius: 24px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .3),
+    inset 0 -4px 0 rgba(0, 0, 0, .18),
+    0 4px 10px rgba(0, 0, 0, .4);
+}
+.bj-tab-menu {
+  top: -24px;
+  right: 36px;
+}
+.bj-bubble {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(255, 255, 255, .5),
+      rgba(205, 227, 74, .35) 55%,
+      rgba(122, 148, 16, .35));
+  border: 2px solid rgba(122, 148, 16, .55);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, .4);
+}
+.bj-bubble img {
+  max-width: 74px;
+  max-height: 80px;
+  image-rendering: auto;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35));
+}
+.bj-bubble-1 {
+  left: 12%;
+  top: 16%;
+}
+.bj-bubble-2 {
+  right: 14%;
+  top: 12%;
+  width: 110px;
+  height: 110px;
+}
+.bj-bubble-3 {
+  left: 20%;
+  bottom: 10%;
+}
+.bj-bubble-4 {
+  right: 18%;
+  bottom: 14%;
+  width: 88px;
+  height: 88px;
+}
+.bj-panel {
+  position: relative;
+  max-width: 780px;
+  margin: 34px auto 6px;
+  padding: 26px 26px 22px;
+  background: #CC0000;
+  border: 3px solid #D6C578;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 4px #660000, 0 6px 16px rgba(0, 0, 0, .5);
+  color: #FFFFBB;
+}
+.bj-panel-title {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  font:
+    800 20px/1.2 "Beetle Menu",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #FFFFBB;
+  text-transform: lowercase;
+  text-shadow: 1px 2px 0 rgba(62, 0, 0, .85);
+  border-bottom: 2px solid rgba(214, 197, 120, .55);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.bj-panel-title span {
+  font-size: 13px;
+  color: #F0DFA0;
+}
+.bj-how p {
+  color: #FFFFBB;
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 9px 0;
+  text-shadow: 1px 1px 0 rgba(62, 0, 0, .7);
+}
+.bj-how b {
+  color: #FFFFFF;
+}
+#levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+}
+#levels-grid button {
+  font:
+    700 12px/1.2 "Beetle Text",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #FFFFBB;
+  text-align: center;
+  background:
+    linear-gradient(
+      180deg,
+      #D62424,
+      #A80000);
+  border: 2px solid #D6C578;
+  border-radius: 10px;
+  padding: 7px 5px;
+  text-shadow: 1px 1px 0 rgba(62, 0, 0, .85);
+}
+#levels-grid button:hover {
+  filter: brightness(1.14);
+}
+#levels-grid button:focus {
+  background: #e62419;
+  border-color: #ffffbb;
+  filter: brightness(1.22);
+}
+#levels-grid .lv-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 217/186;
+  margin-bottom: 6px;
+  background: #000 center/cover no-repeat;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, .5);
+}
+#game {
+  padding-top: 8px;
+}
+.bj-gamebar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 10px 8px;
+  flex-wrap: wrap;
+}
+.bj-levelname {
+  color: #FFFFBB;
+  font:
+    800 15px "Beetle Menu",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  text-shadow: 1px 2px 0 rgba(0, 0, 0, .75);
+  background: rgba(102, 0, 0, .85);
+  padding: 8px 18px;
+  border: 2px solid #D6C578;
+  border-radius: 999px;
+}
+.bj-cabinet.bj-playing {
+  --rails: 226px;
+  width: min(100%, var(--view) + var(--rails) + 4px);
+}
+.bj-cabinet.bj-playing:has(.bj-waiting) {
+  width: min(100%, var(--view) + 4px);
+}
+.bj-playfield {
+  display: grid;
+  position: relative;
+  container-type: inline-size;
+  grid-template-columns: 113px minmax(0, 1fr) 113px;
+}
+.bj-ending .bj-hud {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s .35s;
+}
+.bj-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 28px 4px 15px;
+}
+.bj-enemies {
+  align-items: flex-end;
+}
+.bj-meter {
+  display: block;
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 39px;
+  background: url(assets/ui/hud.png) no-repeat;
+  filter: drop-shadow(0 2px 2px #000b);
+}
+.bj-meter > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.bj-meter b,
+.bj-disabled::after {
+  position: absolute;
+  display: flex;
+  top: -8px;
+  left: calc(100% - 13px);
+}
+.bj-meter b i,
+.bj-disabled::after {
+  flex: none;
+  height: 26px;
+  background: url(assets/ui/hud-digits.png) no-repeat;
+  color: transparent;
+  font-size: 0;
+}
+.bj-meter b i + i {
+  margin-left: -2px;
+}
+.bj-enemies .bj-meter b,
+.bj-enemies .bj-disabled::after {
+  left: auto;
+  right: calc(100% - 10px);
+}
+.bj-meter.bj-bag,
+.bj-meter.bj-heart {
+  width: 60px;
+  height: 49px;
+}
+.bj-bag {
+  background-position: -165px 0;
+}
+.bj-bag b:has(i:nth-child(4)) {
+  left: auto;
+  right: -40px;
+}
+.bj-bag b:has(i:nth-child(6)) {
+  transform-origin: right center;
+  transform: scale(.8);
+}
+.bj-heart {
+  background-position: -165px -147px;
+}
+.bj-meter.bj-selected {
+  width: 47px;
+}
+.bj-meter.bj-selected b {
+  left: calc(100% - 6px);
+}
+.bj-can {
+  background-position: -64px -266px;
+}
+.bj-can.bj-stocked {
+  background-position: -96px -266px;
+}
+.bj-can.bj-selected {
+  background-position: -94px -227px;
+}
+.bj-purple {
+  background-position: 0 -353px;
+}
+.bj-cactus {
+  background-position: -32px -383px;
+}
+.bj-disabled::after {
+  content: "";
+  width: 19px;
+  background-position: -57px -26px;
+}
+.bj-bomb {
+  margin-top: auto;
+  background-position: -160px -274px;
+}
+.bj-bomb.bj-stocked {
+  background-position: -192px -274px;
+}
+.bj-bomb.bj-selected {
+  background-position: -156px -196px;
+}
+.bj-missile {
+  background-position: 0 -236px;
+}
+.bj-missile.bj-stocked {
+  background-position: -220px -235px;
+}
+.bj-missile.bj-selected {
+  background-position: 0 -197px;
+}
+.bj-antigravity {
+  margin-top: auto;
+  background-position: -32px -305px;
+}
+.bj-freezer {
+  background-position: -224px -313px;
+}
+.bj-cola {
+  background-position: -128px -313px;
+}
+.bj-antigravity:not(.bj-disabled) {
+  background-position: -64px -305px;
+}
+.bj-freezer:not(.bj-disabled) {
+  background-position: 0 -314px;
+}
+.bj-cola:not(.bj-disabled) {
+  background-position: -160px -313px;
+}
+.bj-screen {
+  width: 100%;
+  margin: auto;
+  background: #000;
+}
+@media (max-width: 1068px), (max-height: 650px) {
+  .bj-cabinet.bj-playing {
+    --rails: 0px;
+  }
+  .bj-playfield {
+    display: block;
+  }
+  .bj-hud {
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto 0 1.5%;
+    width: 113px;
+    pointer-events: none;
+    padding-block: 34px 20px;
+    zoom: .75;
+    zoom: clamp(.4, calc(100cqw / 800px), 1);
+  }
+  .bj-enemies {
+    left: auto;
+    right: 1.5%;
+  }
+  .bj-message-bar {
+    left: 15%;
+    right: 15%;
+  }
+}
+@media (max-width: 470px) {
+  .bj-hud {
+    zoom: .45;
+    zoom: clamp(.36, calc(100cqw / 800px), .56);
+  }
+}
+@media (forced-colors: active) {
+  .bj-meter b i {
+    color: CanvasText;
+    background: Canvas;
+    font: bold 20px/26px sans-serif;
+  }
+}
+#board {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800/600;
+  background: #140f0a;
+  border-radius: 5px;
+}
+@container (min-width: 800px) {
+  .bj-crisp #board {
+    image-rendering: pixelated;
+  }
+}
+#board:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px #FFFFBB;
+}
+#game-message {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.bj-cabinet[data-size="100"] {
+  --target: 800px;
+}
+body:has(.bj-tab-view) {
+  overflow: hidden;
+}
+.bj-cabinet.bj-tab-view {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  width: 100% !important;
+  height: 100dvh;
+}
+#bj-exit-view {
+  position: absolute;
+  z-index: 5;
+  top: 4px;
+  right: 4px;
+  border: 0;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  background: #210900a8;
+  font: 20px/1 sans-serif;
+  color: #ffffbb;
+}
+#bj-exit-view:is(:hover, :focus) {
+  background: #a00;
+}
+.bj-cabinet:is(:fullscreen, .bj-tab-view) {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  background: #000;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  overflow-y: auto;
+}
+.bj-cabinet:is(:fullscreen, .bj-tab-view) .bj-cabinet-body {
+  width: min(100%, 100dvh * 4 / 3);
+  background: #000 url(assets/cave-bg.jpg) repeat;
+}
+.bj-cabinet.bj-at-menu:is(:fullscreen, .bj-tab-view) .bj-cabinet-body {
+  background-size: 250px 200px;
+  background-position: inherit;
+}
+.bj-cabinet.bj-playing:is(:fullscreen, .bj-tab-view):not(:has(.bj-waiting)) .bj-cabinet-body {
+  width: min(100%, 100dvh * 4 / 3 + var(--rails));
+}
+.bj-cabinet:is(:fullscreen, .bj-tab-view) #game {
+  padding: 0;
+}
+.bj-cabinet:is(:fullscreen, .bj-tab-view) .bj-gamebar {
+  display: none;
+}
+.bj-cabinet:is(:fullscreen, .bj-tab-view) :is(#opening, #farewell) {
+  max-width: calc(100dvh * 4 / 3);
+}
+.notice {
+  color: #FFB59A;
+  min-height: 20px;
+  margin: 12px 0 0;
+  font:
+    700 13px "Beetle Text",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  text-align: center;
+}
+#encyclopedia {
+  padding-top: 44px;
+}
+.bj-ency-stage {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.bj-ency-card {
+  position: relative;
+  margin: 30px 40px 0;
+  padding: 30px 34px 40px;
+  background: #CC0000;
+  border: 3px solid #D6C578;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 4px #660000, 0 8px 22px rgba(0, 0, 0, .55);
+  min-height: 300px;
+}
+.bj-tab-ency {
+  right: 60px;
+}
+.bj-ency-body {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+.bj-ency-icons {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  min-width: 90px;
+  padding-top: 4px;
+}
+.bj-ency-icon {
+  display: block;
+  max-width: 92px;
+  height: auto;
+  image-rendering: auto;
+}
+.bj-ency-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.bj-ency-title {
+  margin: 0 0 12px;
+  font:
+    800 27px/1.15 "Beetle Menu",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #FFFFBB;
+  text-shadow: 2px 2px 0 rgba(62, 0, 0, .9);
+}
+.bj-ency-content {
+  font:
+    400 16px/1.5 "Beetle Text",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #FFFFBB;
+  text-shadow: 1px 1px 0 rgba(62, 0, 0, .8);
+}
+.bj-ency-content p {
+  margin: 0 0 12px;
+}
+.bj-ency-content ul {
+  margin: 6px 0 12px;
+  padding-left: 22px;
+  list-style: none;
+}
+.bj-ency-content li {
+  margin: 3px 0;
+}
+.bj-ency-content li::before {
+  content: "- ";
+}
+.bj-scrollbar {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 12px;
+  height: 14px;
+  background: #CC0000;
+  border: 2px solid #D6C578;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .5);
+}
+.bj-scroll-thumb {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 0;
+  width: 26px;
+  background:
+    linear-gradient(
+      180deg,
+      #E8D38A,
+      #D6C578 60%,
+      #B89B4E);
+  border: 1px solid #8a7434;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+}
+.bj-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 52px;
+  height: 76px;
+  padding: 0;
+  background: none;
+  border: none;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .5));
+  transition: filter .1s ease;
+}
+.bj-arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.bj-arrow-left {
+  left: -30px;
+}
+.bj-arrow-right {
+  right: -30px;
+}
+.bj-arrow:hover {
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .5)) brightness(1.15);
+}
+.bj-arrow:focus-visible {
+  outline: none;
+  filter: brightness(1.45);
+}
+.bj-backmain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px auto 0;
+  padding: 12px 30px;
+  font:
+    800 18px/1 "Beetle Menu",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #FFFFBB;
+  text-transform: lowercase;
+  text-shadow: 1px 2px 0 rgba(62, 0, 0, .85);
+  background:
+    linear-gradient(
+      180deg,
+      #980000,
+      #840000 55%,
+      #6E0000);
+  border: 2px solid #D6C578;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .22),
+    inset 0 -3px 0 rgba(0, 0, 0, .3),
+    0 3px 7px rgba(0, 0, 0, .45);
+}
+.bj-backmain:hover {
+  filter: brightness(1.14);
+}
+.bj-backmain:focus-visible {
+  outline: none;
+  filter: brightness(1.45);
+}
+.bj-about {
+  width: min(1180px, 96vw);
+  margin: 0 auto;
+  padding: 20px 26px;
+  background: rgba(204, 0, 0, .92);
+  border: 3px solid #D6C578;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 4px #660000, 0 8px 22px rgba(0, 0, 0, .5);
+  color: #FFFFBB;
+}
+.bj-about-title {
+  margin: 0 0 10px;
+  font:
+    800 20px "Beetle Menu",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #FFFFBB;
+  text-transform: lowercase;
+  text-shadow: 1px 2px 0 rgba(62, 0, 0, .85);
+}
+.bj-about p {
+  color: #FFFFBB;
+  font:
+    600 14px/1.6 "Beetle Text",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  margin: 7px 0;
+  text-shadow: 1px 1px 0 rgba(62, 0, 0, .7);
+}
+.bj-about b {
+  color: #FFFFFF;
+}
+.mobile-notfriendly-notice {
+  display: none;
+  text-align: center;
+  color: #FFFFBB;
+  font:
+    700 12px "Beetle Text",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  background: rgba(102, 0, 0, .85);
+  padding: 9px;
+  margin: 14px 0 0;
+  border-radius: 999px;
+  border: 2px solid #D6C578;
+}
+@media (max-width: 920px) {
+  .bj-cabinet,
+  .bj-about {
+    width: 100%;
+  }
+  .bj-cabinet-body {
+    padding: 0 14px 40px;
+    min-height: 0;
+  }
+  .bj-corner-tr {
+    display: none;
+  }
+  .bj-menu-wrap {
+    flex-direction: column;
+    align-items: center;
+  }
+  .bj-menu-buttons {
+    width: min(340px, 92%);
+    padding: 22px 0 26px;
+  }
+  .bj-menu-panel {
+    margin-left: 0;
+    margin-top: 30px;
+    width: 100%;
+    min-height: 300px;
+  }
+  .bj-pill {
+    min-width: 0;
+    font-size: 18px;
+  }
+  .bj-ency-card {
+    margin: 30px 10px 0;
+    padding: 24px 46px 40px;
+  }
+  .bj-arrow-left {
+    left: -12px;
+  }
+  .bj-arrow-right {
+    right: -12px;
+  }
+  .bj-arrow {
+    width: 36px;
+    height: 56px;
+  }
+  .bj-ency-body {
+    flex-direction: column;
+  }
+  .bj-ency-icons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .bj-ency-icon {
+    max-width: 64px;
+  }
+  .bj-tab {
+    right: 18px;
+    font-size: 17px;
+    padding: 10px 20px 12px;
+  }
+  .mobile-notfriendly-notice {
+    display: block;
+  }
+  .bj-gamebar {
+    justify-content: center;
+  }
+  .bj-levelname {
+    order: 3;
+    width: 100%;
+    text-align: center;
+  }
+}
+.bj-cabinet.bj-at-menu {
+  width: min(100%, var(--view) + 4px);
+}
+.bj-at-menu .bj-cabinet-body {
+  padding: 0;
+  min-height: 0;
+  container-type: inline-size;
+}
+.bj-at-menu .bj-logo {
+  position: absolute;
+  z-index: 1;
+  left: 3.875%;
+  top: 4.33%;
+  width: 44.375%;
+  padding: 0;
+}
+.bj-at-menu .bj-logo img {
+  content: url(assets/ui/menu/logo.webp);
+  width: 100%;
+  filter: none;
+}
+.bj-at-menu .bj-corner-tr,
+.bj-at-menu .bj-corner-br {
+  right: 1%;
+  font-size: clamp(11px, 1.65cqw, 18px);
+  z-index: 2;
+}
+.bj-at-menu .bj-corner-tr {
+  top: .8%;
+}
+.bj-at-menu .bj-corner-br {
+  bottom: .45%;
+}
+.bj-at-menu .notice:empty {
+  display: none;
+}
+.bj-at-menu .mobile-notfriendly-notice {
+  display: none;
+}
+#menu {
+  position: relative;
+  aspect-ratio: 4/3;
+  padding: 0;
+  isolation: isolate;
+  --menu-font:
+    "Beetle Menu",
+    "Segoe UI",
+    sans-serif;
+}
+.bj-menu-art {
+  position: absolute;
+  left: 37.125%;
+  top: 15.5%;
+  width: 42.625%;
+  height: 67.1667%;
+  background: url(assets/ui/menu/panel.webp) center / contain no-repeat;
+}
+.bj-menu-art::before {
+  content: "";
+  position: absolute;
+  top: 6.2%;
+  left: 48.5%;
+  width: 15.8%;
+  height: 5.46%;
+  background: url(assets/ui/menu/main-label.png) left center / contain no-repeat;
+}
+#menu:has(#level-select:not([hidden])) .bj-menu-art::before {
+  background-image: url(assets/ui/menu/start-game-label.png);
+  width: 35.2%;
+}
+#menu:has(:is(#level-select, #menu-scores, #how-to):not([hidden])) #main-options,
+#menu:has(#level-select:not([hidden]) #level-browser:not([hidden]), #menu-scores:not([hidden]), #how-to:not([hidden])) .bj-menu-art {
+  display: none;
+}
+.bj-classic-buttons {
+  position: absolute;
+  left: 21.875%;
+  top: 31.65%;
+  width: 32%;
+  display: grid;
+  gap: .875cqw;
+  z-index: 1;
+}
+:is(#menu, .bj-intermission) .bj-choice {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 256/43;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: transparent var(--choice) center top / 100% 200% no-repeat;
+  color: transparent;
+  font-size: 2.2cqw;
+  text-align: left;
+  text-indent: 10%;
+}
+:is(#menu, .bj-intermission) .bj-choice:is(:hover, :focus),
+#menu .bj-step:is(:hover, :focus) {
+  background-position: center bottom;
+}
+#menu :is(button, input):focus,
+#encyclopedia:focus {
+  outline: none;
+}
+#level-preview:is(:hover, :focus),
+#level-slider:is(:hover, :focus) {
+  filter: brightness(1.4);
+}
+#menu .bj-choice:active,
+#menu .bj-step:active {
+  transform: translateY(1px);
+}
+#btn-start {
+  --choice: url(assets/ui/menu/start-game.png);
+}
+#btn-levels {
+  --choice: url(assets/ui/menu/level-select.png);
+}
+#btn-how {
+  --choice: url(assets/ui/menu/how-to-play.png);
+}
+#btn-scores {
+  --choice: url(assets/ui/menu/high-scores.png);
+}
+#btn-encyclopedia {
+  --choice: url(assets/ui/menu/encyclopedia.png);
+}
+#play-selected {
+  --choice: url(assets/ui/menu/start-level.png);
+}
+#show-grid {
+  --choice: url(assets/ui/menu/all-levels.png);
+}
+#menu .bj-back {
+  --choice: url(assets/ui/menu/back-to-main.png);
+}
+#menu #btn-scores,
+#menu #btn-how {
+  margin-top: 1cqw;
+}
+#menu #level-picker .bj-back {
+  margin-top: 15.625cqw;
+}
+#menu-hint,
+.bj-intermission-hint {
+  position: absolute;
+  left: 20.875%;
+  bottom: 0;
+  width: 60.25%;
+  height: 9.333%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  padding: .6% 3% 0;
+  color: #ffffbb;
+  font: 900 2.2cqw/1.1 var(--menu-font);
+  text-transform: lowercase;
+  text-align: left;
+  text-shadow: -1px 1px #343800;
+  background: url(assets/ui/menu/hint.webp) center / 100% 100% no-repeat;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.bj-film {
+  position: absolute;
+  left: 59%;
+  top: 33.25%;
+  width: 34.125%;
+  aspect-ratio: 273/201;
+  background: url(assets/ui/menu/film.png) center / contain no-repeat;
+}
+.bj-film::before {
+  content: "";
+  position: absolute;
+  left: 5%;
+  top: -13%;
+  width: 24.9%;
+  height: 30.35%;
+  background: url(assets/ui/menu/door.png) center / contain no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+.bj-film[data-status=open]::before {
+  background-image: url(assets/ui/menu/door-closed.png);
+}
+.bj-film[data-status=locked]::before {
+  background-image: url(assets/ui/menu/door-locked.png);
+  width: 26.74%;
+  height: 36.32%;
+  left: 2%;
+}
+#levels-grid [data-status=locked] .lv-thumb {
+  filter: grayscale(1);
+}
+#menu #levels-grid button {
+  white-space: pre-line;
+  font-size: clamp(11px, 1.53cqw, 14px);
+}
+#levels-grid [data-status=passed] {
+  color: #daffa8;
+}
+#level-preview {
+  position: absolute;
+  inset: 3.5% 9.52% 4.48% 10.63%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #ffffbb;
+  background: #171109 center / cover no-repeat;
+}
+#level-preview[aria-disabled=true] {
+  background-color: #888;
+  background-blend-mode: luminosity;
+}
+#selected-number {
+  white-space: pre-line;
+  text-align: right;
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+  text-shadow: 1px 2px #160a03, 0 0 4px #000;
+  font: 400 1.75cqw/1.25 "Beetle Text", sans-serif;
+}
+.bj-step {
+  position: absolute;
+  top: 29%;
+  padding: 0;
+  width: 19.78%;
+  aspect-ratio: 54/75;
+  border: none;
+  background: transparent var(--step) center top / 100% 200% no-repeat;
+}
+#level-prev {
+  --step: url(assets/ui/menu/step.svg);
+  scale: -1 1;
+  left: -10.99%;
+}
+#level-next {
+  --step: url(assets/ui/menu/step.svg);
+  right: -10.62%;
+}
+.bj-pack {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  width: 67%;
+  height: 23%;
+  left: 16.5%;
+  top: 96.5%;
+  border: .4cqw solid #d6c578;
+  border-radius: 0 0 3cqw 3cqw;
+  background: #c00 url(assets/ui/menu/classic-pack-label.png) center 62% / 73% auto no-repeat;
+  color: transparent;
+  box-shadow: 0 .4cqw .5cqw #0008;
+}
+#level-slider {
+  position: absolute;
+  z-index: 1;
+  top: 91.25%;
+  height: 12%;
+  left: 10.6%;
+  width: 79.9%;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+}
+#level-slider::-webkit-slider-runnable-track {
+  height: 1.3cqw;
+  border-radius: 10px;
+  background: #b90000;
+  border: .32cqw solid #d6c578;
+}
+#level-slider::-webkit-slider-thumb {
+  appearance: none;
+  height: 1cqw;
+  width: 3cqw;
+  border-radius: .5cqw;
+  margin-top: -.16cqw;
+  background: #fff2a1;
+}
+#level-slider::-moz-range-track {
+  height: .7cqw;
+  border-radius: 10px;
+  background: #b90000;
+  border: .32cqw solid #d6c578;
+}
+#level-slider::-moz-range-thumb {
+  width: 3cqw;
+  height: 1cqw;
+  border-radius: .5cqw;
+  background: #fff2a1;
+  border: 0;
+}
+#menu .bj-panel {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 23%;
+  max-width: none;
+  margin: 0;
+  max-height: 66%;
+  padding: 2.5cqw 3cqw;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #e2d688 #840000;
+}
+#menu #menu-scores {
+  left: 18%;
+  right: 18%;
+  top: 27%;
+}
+#menu .bj-panel .bj-back {
+  width: min(100%, 32cqw);
+  margin: 1.5cqw auto 0;
+}
+#menu .bj-panel-title {
+  font-family: var(--menu-font);
+  font-size: clamp(16px, 2.6cqw, 25px);
+}
+#score-list {
+  padding: 0 0 0 2em;
+  font: 800 2.3cqw/1.55 var(--menu-font);
+}
+#score-list li {
+  padding: .2em .5em;
+  border-bottom: 1px solid #e8cf744d;
+  overflow-wrap: anywhere;
+}
+#score-list b {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+#score-list .bj-empty {
+  list-style: none;
+  margin-left: -2em;
+  text-align: center;
+  padding: 1em;
+}
+#menu #levels-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+#menu #levels-grid button {
+  scroll-margin-block: .6rem;
+}
+#menu .bj-how p {
+  font-size: clamp(13px, 1.9cqw, 18px);
+}
+.bj-cabinet:has(.bj-waiting:not([hidden])) {
+  width: min(100%, var(--view) + 4px);
+}
+.bj-playing .bj-cabinet-body:has(.bj-waiting) {
+  padding: 0;
+}
+.bj-playing .bj-cabinet-body:has(.bj-waiting) :is(.notice:empty, .mobile-notfriendly-notice),
+#game.bj-waiting > :not(.bj-intermission) {
+  display: none;
+}
+#game.bj-waiting {
+  position: relative;
+  padding: 0;
+  container-type: inline-size;
+}
+.bj-intermission {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  isolation: isolate;
+  --menu-font:
+    "Beetle Menu",
+    "Segoe UI",
+    sans-serif;
+}
+#level-intro,
+#pause-menu {
+  z-index: 1;
+  background: rgb(0 0 0 / 12%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='19'%3E%3Cpath d='M.5 .5H16.5V15.5H2.5V4.5H12.5V11.5H6.5V8.5H8.5V9.5H10.5V6.5H4.5V13.5H14.5V2.5H.5V17.5H16.5' fill='none' stroke='black' stroke-linecap='square' shape-rendering='crispEdges'/%3E%3C/svg%3E") repeat;
+}
+#game.bj-waiting .bj-intermission:not([hidden]) ~ .bj-playfield {
+  position: absolute;
+  inset: 0;
+  display: block;
+  max-width: none;
+  margin: 0;
+  pointer-events: none;
+}
+.bj-waiting .bj-hud {
+  display: none;
+}
+.bj-waiting .bj-screen {
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.bj-waiting #board {
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+.bj-intermission:focus,
+.bj-intermission button:focus {
+  outline: none;
+}
+.bj-target-card {
+  position: absolute;
+  inset: 20.5% 18.125% auto;
+  height: 36.667%;
+  background: #c00;
+  border: .375cqw solid #d6c578;
+  border-radius: 4cqw;
+  box-shadow: 0 .45cqw .65cqw #0008;
+}
+#intro-title,
+.bj-targets,
+.bj-targets span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: transparent;
+  margin: 0;
+  font-size: 0;
+}
+#intro-title {
+  margin-top: 3cqw;
+}
+#intro-title span {
+  width: 26.125cqw;
+  height: 2.75cqw;
+  margin-right: 1cqw;
+  background: url(assets/ui/menu/pack-level.png) center / contain no-repeat;
+}
+.bj-target-card i {
+  width: 2cqw;
+  height: 2.75cqw;
+  margin-right: -.2cqw;
+  background: url(assets/ui/menu/digits.png) no-repeat center top / 100% 1000%;
+}
+.bj-target-card p {
+  margin: 1cqw auto 0;
+  width: 43.5cqw;
+  height: 2.75cqw;
+  font-size: 0;
+  color: transparent;
+  background: url(assets/ui/menu/target-prompt.png) center / contain no-repeat;
+}
+.bj-targets {
+  margin-top: 3.25cqw;
+  gap: 14.5cqw;
+}
+.bj-targets img {
+  width: 7.5cqw;
+  height: 9.5cqw;
+  object-fit: contain;
+}
+.bj-targets img + i::before {
+  content: "";
+  display: block;
+  position: relative;
+  left: -2.6cqw;
+  width: 1.875cqw;
+  height: 2.75cqw;
+  background: url(assets/ui/menu/times.png) center / contain no-repeat;
+}
+.bj-targets img + i {
+  margin-left: 3cqw;
+}
+#game #intro-start {
+  position: absolute;
+  left: 36.25%;
+  width: 28.25%;
+  top: 63.65%;
+  aspect-ratio: 226/43;
+  --choice: url(assets/ui/menu/start.png);
+}
+#story {
+  z-index: 1;
+  overflow: hidden;
+  background: #000 url(assets/cave-bg.jpg) repeat;
+  background-size: 31.25% auto;
+}
+#story-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#story-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#game #story-start {
+  position: absolute;
+  width: 28.25%;
+  left: 57.75%;
+  top: 90.16%;
+  aspect-ratio: 226/43;
+  --choice: url(assets/ui/menu/start.png);
+}
+@media (max-width: 640px), (forced-colors: active) {
+  #story {
+    aspect-ratio: auto;
+    padding: 5%;
+    text-align: center;
+  }
+  #story-art {
+    width: 100%;
+    height: 42cqw;
+    object-fit: cover;
+    object-position: 0 40%;
+    clip-path: inset(0 56% 0 0);
+    transform: translateX(28%);
+  }
+  #story-text {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    overflow: visible;
+    white-space: pre-line;
+    font: 400 clamp(12px, 3cqw, 18px)/1.35 "Beetle Text", sans-serif;
+    color: #ffffbb;
+    text-shadow: -1px 1px #000;
+  }
+  #game #story-start {
+    position: static;
+    width: min(226px, 84%);
+    margin: 0 auto;
+  }
+}
+.bj-pause-logo {
+  position: absolute;
+  left: 3.875%;
+  top: 4.33%;
+  width: 44.375%;
+}
+#pause-menu .bj-menu-art::before {
+  width: 37%;
+  background-image: url(assets/ui/menu/pause-title.png);
+}
+#pause-menu .bj-classic-buttons {
+  top: 41%;
+  gap: 2cqw;
+}
+#pause-menu .bj-label {
+  box-sizing: border-box;
+  min-width: 0;
+}
+#btn-exit {
+  --choice: url(assets/ui/menu/exit-game.png);
+}
+#pause-exit {
+  margin-top: 2cqw;
+}
+#level-intro .bj-intermission-hint {
+  color: transparent;
+  font-size: 0;
+  text-shadow: none;
+}
+#level-intro .bj-intermission-hint::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2.75cqw;
+  background: url(assets/ui/menu/start-now.png) left center / auto 100% no-repeat;
+}
+@media (max-width: 640px) {
+  .bj-at-menu .bj-cabinet-body {
+    padding-top: 0;
+  }
+  .bj-at-menu .bj-logo {
+    left: 5%;
+    top: 3%;
+    width: 62%;
+  }
+  .bj-at-menu .mobile-notfriendly-notice {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    padding: 6px;
+    border-radius: 0;
+    background: #0e0a07;
+    z-index: 2;
+  }
+  .bj-at-menu .bj-corner-br {
+    display: none;
+  }
+  #menu {
+    aspect-ratio: 4/5;
+  }
+  .bj-menu-art {
+    left: 32%;
+    width: 65%;
+    top: 12%;
+    height: auto;
+    aspect-ratio: 341/403;
+  }
+  .bj-classic-buttons {
+    left: 6%;
+    width: 64%;
+    top: 23%;
+    gap: 1cqw;
+  }
+  #menu .bj-choice {
+    font-size: 4cqw;
+  }
+  #menu-hint {
+    bottom: 8%;
+    left: 5%;
+    width: 90%;
+    height: 11cqw;
+    font-size: 3.5cqw;
+    padding-inline: 5%;
+  }
+  #menu:has(#level-select:not([hidden])) .bj-menu-art {
+    display: none;
+  }
+  .bj-film {
+    left: 26%;
+    width: 48%;
+    top: 19%;
+  }
+  #selected-number {
+    font-size: 3cqw;
+  }
+  #level-picker .bj-classic-buttons {
+    top: 53%;
+    left: 18%;
+  }
+  #menu #level-picker .bj-back {
+    margin-top: 0;
+  }
+  #menu .bj-panel,
+  #menu #menu-scores {
+    inset: 18% 4% auto;
+    max-height: 63%;
+  }
+  #menu .bj-panel .bj-back {
+    width: min(100%, 240px);
+  }
+  #menu #levels-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #score-list {
+    font-size: 16px;
+  }
+  .bj-intermission {
+    aspect-ratio: 4/5;
+  }
+  #pause-menu .bj-classic-buttons {
+    top: 36%;
+  }
+  .bj-pause-logo {
+    top: 4%;
+    width: 66%;
+  }
+  .bj-target-card {
+    transform: scale(1.48);
+    top: 32%;
+    height: 27.5cqw;
+  }
+  #game #intro-start {
+    transform: scale(1.75);
+    top: 69%;
+  }
+  .bj-intermission-hint {
+    transform: scale(1.5);
+    transform-origin: bottom;
+    height: 7cqw;
+  }
+}
+@media (forced-colors: active) {
+  .bj-page :is(button, input):focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 1px;
+  }
+  #menu .bj-choice,
+  .bj-pack {
+    color: ButtonText;
+    background: ButtonFace;
+    border: 1px solid ButtonText;
+  }
+  #menu .bj-step {
+    color: ButtonText;
+    background: ButtonFace;
+  }
+  #level-prev::after {
+    content: "◀";
+  }
+  #level-next::after {
+    content: "▶";
+  }
+  #game .bj-choice,
+  .bj-intermission-hint,
+  #intro-title,
+  .bj-target-card p,
+  .bj-targets span {
+    font: bold 2.4cqw/1.1 sans-serif;
+    color: ButtonText;
+    background: ButtonFace;
+  }
+  .bj-intermission-hint::before,
+  .bj-targets img + i::before {
+    display: none !important;
+  }
+  #intro-title span,
+  .bj-target-card i {
+    background: none;
+  }
+}
+.bj-cabinet {
+  --stage:4/3;
+  --reserve:0px;
+}
+@media (min-width: 1069px) and (min-height: 651px) {
+  .bj-cabinet {
+    --reserve:226px;
+  }
+}
+.bj-cabinet:not(:fullscreen, .bj-tab-view):is(:not(.bj-playing), :has(.bj-waiting)) {
+  width: min(100% - var(--reserve), var(--view) + 4px);
+}
+.bj-cabinet:is(:fullscreen, .bj-tab-view):is(:not(.bj-playing), :has(.bj-waiting)) :is(.bj-cabinet-body, #opening, #farewell) {
+  width: min(100% - var(--reserve), 100dvh * 4 / 3);
+}
+.bj-cabinet:has(#encyclopedia:not([hidden])) .bj-cabinet-body {
+  padding: 0;
+  min-height: 0;
+  container-type: inline-size;
+}
+.bj-cabinet:has(#encyclopedia:not([hidden])) :is(.bj-logo, .bj-corner-tr, .bj-corner-br, .mobile-notfriendly-notice, .notice:empty) {
+  display: none;
+}
+#encyclopedia {
+  position: relative;
+  aspect-ratio: var(--stage);
+  padding: 0;
+}
+.bj-ency-stage {
+  position: absolute;
+  inset: 12% 9% 6%;
+  max-width: none;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 3cqw;
+}
+.bj-ency-card {
+  margin: 0;
+  min-height: 0;
+  padding: 5cqw 4cqw 6cqw;
+}
+.bj-ency-body {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #d6c578 #840000;
+}
+.bj-ency-body:focus-visible {
+  outline: 1px dotted #ffe672;
+}
+.bj-ency-content {
+  font-size: clamp(15px, 2.2cqw, 26px);
+}
+.bj-ency-content p {
+  font: inherit;
+}
+.bj-ency-title {
+  font-size: clamp(19px, 3.3cqw, 40px);
+}
+.bj-ency-icon {
+  max-width: clamp(60px, 11cqw, 134px);
+}
+@media (max-width: 640px) {
+  .bj-cabinet {
+    --stage:4/5;
+  }
+  .bj-cabinet:is(:fullscreen, .bj-tab-view):is(:not(.bj-playing), :has(.bj-waiting)) :is(.bj-cabinet-body, #opening, #farewell) {
+    width: min(100%, 80dvh);
+  }
+  #opening,
+  #farewell {
+    aspect-ratio: var(--stage);
+  }
+  #story {
+    aspect-ratio: var(--stage);
+    display: flex;
+    flex-direction: column;
+    gap: 2cqw;
+  }
+  #story-art {
+    flex: none;
+    height: 35cqw;
+  }
+  #story-text {
+    min-height: 0;
+    overflow: auto;
+    flex: 1;
+    margin: 0;
+  }
+  #story-start {
+    flex: none;
+  }
+  .bj-ency-stage {
+    inset: 12% 6% 6%;
+  }
+  .bj-ency-card {
+    padding: 10cqw 8.5cqw 35px;
+  }
+  .bj-ency-content,
+  .bj-ency-content p {
+    font: 400 14px/1.35 "Beetle Text", sans-serif;
+  }
+  #bj-view {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    max-width: 480px;
+  }
+  #bj-view button {
+    font-size: clamp(11px, 3.55vw, 16px);
+    min-height: 36px;
+    padding: 4px 1px;
+  }
+  .bj-ency-body {
+    gap: 10px;
+  }
+  .bj-ency-icons {
+    flex-wrap: nowrap;
+  }
+  .bj-ency-icon {
+    max-width: 14cqw;
+    max-height: 17cqw;
+    object-fit: contain;
+  }
+  #menu #main-options {
+    width: 61%;
+  }
+}
+@media (forced-colors: none) {
+  #beetleju :is(.bj-backmain, #levels-grid button, #bj-menu-share) {
+    color: #fff9b2;
+    background: #840000;
+    border-color: #d6c578;
+    filter: none;
+  }
+  #beetleju :is(.bj-backmain, #levels-grid button, #bj-menu-share):is(:hover, :focus-visible) {
+    color: #ffffbb;
+    background: #c00;
+    border-color: #ffe672;
+    outline: none;
+  }
+  #encyclopedia .bj-arrow {
+    filter: none;
+  }
+  #encyclopedia .bj-arrow path {
+    fill: #840000;
+    stroke: #d6c578;
+  }
+  #encyclopedia .bj-arrow:is(:hover, :focus-visible) path {
+    fill: #c00;
+    stroke: #ffe672;
+  }
+  #bj-view button:not(:disabled):is(:hover, :focus-visible),
+  #bj-sound button:is(:hover, :focus-visible) {
+    background: #c00;
+    color: #ffffbb;
+    border-color: #ffe672;
+  }
+}
+#beetleju .bj-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-inline: auto;
+  padding: 0 6% 0 10%;
+  aspect-ratio: 256/43;
+  border: max(2px, .34cqw) solid #d6c578;
+  border-radius: 1.75cqw;
+  background: #840000;
+  color: #d6c578;
+  text-shadow: 1px 1px #440000;
+  font: 400 2.45cqw/1 "Beetle Menu", sans-serif;
+  white-space: nowrap;
+}
+#beetleju .bj-label::after {
+  content: "";
+  width: 1.9cqw;
+  height: 2.4cqw;
+  border-radius: .5cqw;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+#beetleju .bj-label:is(:hover, :focus, [aria-selected=true]) {
+  color: #ffffbb;
+  background: #c00;
+  border-color: #ffe672;
+  outline: none;
+}
+#beetleju :is(#ency-back, #hide-grid) {
+  width: 32cqw;
+  padding: 0 1.8cqw 0 3cqw;
+}
+#beetleju #level-browser {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3cqw;
+  top: 3%;
+  height: 86%;
+  max-height: 86%;
+  padding: 1.7cqw 2.4cqw;
+  overflow: hidden;
+}
+#level-browser .pack-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 2cqw;
+}
+#beetleju .pack-tabs .bj-label {
+  margin: 0;
+  width: 26cqw;
+  padding: 0 2cqw;
+  font-size: 2.15cqw;
+}
+#beetleju .pack-tabs .bj-label[aria-selected=false]::after {
+  visibility: hidden;
+}
+#beetleju .pack-tabs .bj-label:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+#menu #levels-grid {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  gap: 1.1cqw;
+  padding-right: .6cqw;
+}
+#beetleju .expert-grid #levels-grid button {
+  border-color: #ca9ef4;
+  box-shadow: inset 0 0 0 2px #5e244d;
+}
+#beetleju .expert-grid #levels-grid button:is(:hover, :focus) {
+  border-color: #fff5be;
+}
+#beetleju #hide-grid {
+  flex: none;
+}
+.bj-graphics {
+  display: flex;
+  gap: .55em;
+  align-items: center;
+  justify-content: center;
+  color: #ffdf91;
+  font: 18px "Beetle Text", sans-serif;
+}
+#bj-graphics {
+  padding: .25em .5em;
+  background: #36150c;
+  color: #ffe6a4;
+  border: 1px solid #caac5c;
+  border-radius: 7px;
+  font: inherit;
+}
+#bj-graphics:is(:focus-visible, :hover) {
+  border-color: #ffe672;
+  background: #840000;
+}
+@media (max-width: 640px) {
+  .bj-graphics {
+    grid-column: 1/-1;
+    font-size: 16px;
+  }
+  #beetleju :is(#ency-back, #hide-grid) {
+    width: 52cqw;
+    padding-inline: 4cqw;
+    font-size: 4cqw;
+  }
+  #beetleju .pack-tabs .bj-label {
+    width: 36cqw;
+    font-size: 3.5cqw;
+    min-height: 30px;
+  }
+  #beetleju #level-browser {
+    left: 3%;
+    right: 3%;
+  }
+  #beetleju #pause-menu .bj-label {
+    font-size: 4cqw;
+  }
+}
+.bj-cabinet-body:has(#level-select:not([hidden]) #level-browser:not([hidden])) :is(.bj-logo, .bj-corner-tr) {
+  display: none;
+}
+@media (max-width: 640px) {
+  #beetleju #level-browser {
+    height: 77%;
+    max-height: 77%;
+  }
+}
