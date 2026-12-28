@@ -440,7 +440,7 @@
       splashes.push(source);
     }
   }
-  function insideMine(m, origin) {
+  function insideBlast(m, origin) {
     const left = remainingStride(m);
     const x = m.x + (left ? left * (m.tween.x - m.x) : 0);
     const y = m.y + (left ? left * (m.tween.y - m.y) : 0);
@@ -464,7 +464,8 @@
         y: b.y,
         crush,
         impact: b.struck || b.type === MINE,
-        mineTargets: b.type === MINE ? monsters.filter((m) => insideMine(m, b)) : null,
+        mine: b.type === MINE,
+        targets: b.type === MINE || b.type === GRENADE ? monsters.filter((m) => (b.type === MINE || m.type === PURPLE) && insideBlast(m, b)) : null,
         vialImpact: b.type === BOTTLE && b.falling,
         hit: false,
         contact: b.type === GRENADE ? contact : null
@@ -478,17 +479,16 @@
     splashes = splashes.filter((s) => s.next > clock);
     for (const s of due) {
       if (s.impact) window.BJRocks?.shatter(s);
-      const occupant = (s.mineTargets || s.vialImpact) && monsterAt(s.x, s.y);
+      const occupant = (s.mine || s.vialImpact) && monsterAt(s.x, s.y);
       if (occupant) kill(occupant);
       for (let y = s.y - 1; y <= s.y + 1; y++) {
         for (let x = s.x - 1; x <= s.x + 1; x++) {
           if (x !== s.x || y !== s.y) hitCell(x, y, s, false);
         }
       }
-      if (s.mineTargets) {
-        for (const m of monsters) {
-          if (m.alive && (s.mineTargets.includes(m) || insideMine(m, s))) kill(m);
-        }
+      for (const m of monsters) {
+        if (!m.alive || !s.mine && m.type !== PURPLE) continue;
+        if (s.targets?.includes(m) || insideBlast(m, s)) kill(m);
       }
       if (s.contact?.alive) kill(s.contact);
     }

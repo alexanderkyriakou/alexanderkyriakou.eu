@@ -18,7 +18,7 @@
   const base = "/assets/games/beetleju/assets/sprites/terrain/";
   const pitch = 80;
   const layers = ["b0", "b1", "b2", "b3"];
-  let tiles, sources;
+  let tiles, sources, scaledCave;
   async function load() {
     const res = await fetch(base + "index.json?v=1");
     if (!res.ok) throw new Error("Terrain index failed to load (" + res.status + ")");
@@ -51,10 +51,21 @@
     const bg = state.images.get("spr:cave");
     const farX = Math.round(cam.x * 0.35) - 1, farY = Math.round(cam.y * 0.35) - 1;
     if (bg?.width && bg.height) {
+      const scale = ctx.bjCubic?.scale || 1;
+      if (scale === 1) scaledCave = null;
+      else if (scaledCave?.width !== bg.width * scale) {
+        scaledCave = document.createElement("canvas");
+        scaledCave.width = bg.width * scale;
+        scaledCave.height = bg.height * scale;
+        scaledCave.getContext("2d").drawImage(bg, 0, 0, scaledCave.width, scaledCave.height);
+      }
       const startX = -(farX % bg.width + bg.width) % bg.width;
       const startY = -(farY % bg.height + bg.height) % bg.height;
       for (let y = startY; y < height; y += bg.height) {
-        for (let x = startX; x < width; x += bg.width) ctx.drawImage(bg, x, y);
+        for (let x = startX; x < width; x += bg.width) {
+          if (scaledCave) ctx.drawImage(scaledCave, x, y, bg.width, bg.height);
+          else ctx.drawImage(bg, x, y);
+        }
       }
     } else {
       ctx.save();
