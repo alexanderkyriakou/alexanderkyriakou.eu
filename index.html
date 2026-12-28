@@ -663,6 +663,142 @@
     .hp-tool-figure { height: clamp(76px, 27vw, 104px); }
     .hp-tool-name { font-size: 0.98rem; }
   }
+
+  @media (min-width: 641px) {
+    .hp-tools-grid > :last-child:nth-child(3n+1) { grid-column: 2; }
+  }
+
+  @media (max-width: 640px) {
+    .hp-tools-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; width: 48%; justify-self: center; }
+  }
+
+  .hp-games {
+    max-width: 1000px;
+    margin: clamp(54px, 7.5vw, 96px) auto 48px;
+    padding-inline: 15px;
+  }
+
+  .hp-games > .hp-band-title {
+    text-align: center;
+    margin-bottom: clamp(20px, 3vw, 36px);
+  }
+
+  .hp-games-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: clamp(16px, 2vw, 24px);
+  }
+
+  .hp-game {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    display: grid;
+    align-items: center;
+    overflow: clip;
+    border-radius: 16px;
+  }
+
+  .hp-game:hover { text-decoration: none; }
+  .hp-game:focus-visible { outline: 3px solid #1e90ff; outline-offset: 4px; }
+
+  .hp-game-copy {
+    padding: 8cqi 0 8cqi 7cqi;
+    width: 40%;
+    box-sizing: content-box;
+  }
+
+  .hp-game h3 {
+    margin: 0 0 .35em;
+    font-weight: 600;
+    font-size: clamp(1.6rem, 8cqi, 2.5rem);
+    line-height: 1.05;
+  }
+
+  .hp-game p {
+    margin: 0;
+    max-width: 8.8em;
+    font-size: clamp(1rem, 4cqi, 1.2rem);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .hp-game-play {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    aspect-ratio: 1;
+    margin-top: 5cqi;
+    border: 1.5px solid;
+    border-radius: 50%;
+  }
+
+  .hp-game-play::before {
+    content: "";
+    margin-left: .15rem;
+    border: solid transparent;
+    border-width: .39rem 0 .39rem .61rem;
+    border-left-color: currentColor;
+  }
+
+  .hp-game-ju {
+    background: linear-gradient(100deg, #2c100b 5%, #501d10bd 48%, #9a401535),
+                url("assets/images/thoughts/beetle-ju/cave-bg.jpg") center;
+    color: #fff3da;
+  }
+
+  .hp-game-ju h3 { color: #ffce63; }
+
+  .hp-game-art {
+    position: absolute;
+    z-index: -1;
+    object-fit: contain;
+    height: 85%;
+    width: 53%;
+    right: 2%;
+  }
+
+  .hp-game-n {
+    color: #17191c;
+    background-color: #dedfdd;
+    background-image: linear-gradient(90deg, #e6e7e5 20%, transparent 85%),
+                      linear-gradient(#0000000a 1px, transparent 1px),
+                      linear-gradient(90deg, #0000000a 1px, transparent 1px);
+    background-size: auto, 24px 24px, 24px 24px;
+  }
+
+  .hp-game-n .hp-game-art { width: 21%; right: 22%; height: 55%; top: 16%; }
+
+  .hp-game-n::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 56% 0 0 48%;
+    background: #505255;
+    clip-path: polygon(0 100%, 27% 36%, 45% 36%, 45% 100%, 79% 100%, 79% 0, 100% 0, 100% 100%);
+  }
+
+  .hp-game-n::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: 5%;
+    top: 16%;
+    width: 12%;
+    aspect-ratio: 1;
+    background: url("assets/images/thoughts/ngame/gold.svg") 0 100% / 25% 25% no-repeat,
+                url("assets/images/thoughts/ngame/gold.svg") 50% 50% / 25% 25% no-repeat,
+                url("assets/images/thoughts/ngame/gold.svg") 100% 0 / 25% 25% no-repeat;
+  }
+
+  .hp-games > .hp-band-more { margin-top: 12px; }
+  .hp-games .hp-band-more a { min-height: 44px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hp-game-art { transition: transform .25s ease; }
+    .hp-game-ju:is(:hover, :focus-visible) .hp-game-art { transform: scale(1.06) rotate(3deg); }
+    .hp-game-n:is(:hover, :focus-visible) .hp-game-art { transform: translate(15%, -12%) rotate(9deg); }
+  }
   </style>
 </head>
   
@@ -857,10 +993,6 @@
 <section class="hp-tools hp-band">
   <h2 class="hp-band-title">Things I've built</h2>
   <div class="hp-tools-grid">
-      <a class="hp-tool" href="https://alexanderkyriakou.eu/ak/beetle-ju">
-        <span class="hp-tool-figure"><img class="hp-visual" src="assets/images/thoughts/beetle-ju/intro-emblem.webp" width="600" height="417" alt="" loading="lazy" decoding="async"></span>
-        <h3 class="hp-tool-name">Beetle Ju</h3>
-      </a>
       <a class="hp-tool" href="https://alexanderkyriakou.eu/ak/epub-reader">
         <span class="hp-tool-figure"><img style="width: 85%; height: 85%;" class="hp-visual" src="assets/images/thoughts/epub-reader/app-icons/epub-reader-logo.svg" width="300" height="300" alt="" loading="lazy" decoding="async"></span>
         <h3 class="hp-tool-name">EPUB reader</h3>
@@ -881,10 +1013,6 @@
         <span class="hp-tool-figure"><img class="hp-visual" src="assets/images/thoughts/image-optimization-aspect-ratio-editor/hero-image.svg" width="100" height="100" alt="" loading="lazy" decoding="async"></span>
         <h3 class="hp-tool-name">Image optimizer and aspect ratio editor</h3>
       </a>
-      <a class="hp-tool" href="https://alexanderkyriakou.eu/ak/ngame">
-        <span class="hp-tool-figure"><img class="hp-visual" src="assets/images/thoughts/ngame/ninja.svg" width="237" height="400" alt="" loading="lazy" decoding="async"></span>
-        <h3 class="hp-tool-name">N v2.0</h3>
-      </a>
       <a class="hp-tool" href="https://alexanderkyriakou.eu/ak/google-knowledge-graph-explorer">
         <span class="hp-tool-figure"><img class="hp-visual" src="assets/images/thoughts/google-knowledge-graph-explorer/knowledge-graph-visual.svg" width="300" height="300" alt="" loading="lazy" decoding="async"></span>
         <h3 class="hp-tool-name">Google Knowledge Graph Explorer</h3>
@@ -897,6 +1025,31 @@
 
   <div class="hp-band-more">
     <a href="https://alexanderkyriakou.eu/thoughts/tools">all the tools<svg class="hp-arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
+  </div>
+</section>
+
+<section class="hp-games hp-band" aria-labelledby="games">
+  <h2 class="hp-band-title" id="games">Fancy a game?</h2>
+  <div class="hp-games-list">
+    <a class="hp-game hp-game-ju" href="https://alexanderkyriakou.eu/ak/beetle-ju">
+      <div class="hp-game-copy">
+        <h3>Beetle Ju</h3>
+        <p>Dig, dodge and blow things up.</p>
+        <span class="hp-game-play" aria-hidden="true"></span>
+      </div>
+      <img class="hp-game-art" src="assets/images/thoughts/beetle-ju/intro-emblem.webp" width="600" height="417" alt="" loading="lazy" decoding="async">
+    </a>
+    <a class="hp-game hp-game-n" href="https://alexanderkyriakou.eu/ak/ngame">
+      <div class="hp-game-copy">
+        <h3>N v2.0</h3>
+        <p>Run. Jump. Die. Repeat.</p>
+        <span class="hp-game-play" aria-hidden="true"></span>
+      </div>
+      <img class="hp-game-art" src="assets/images/thoughts/ngame/ninja.svg" width="337" height="400" alt="" loading="lazy" decoding="async">
+    </a>
+  </div>
+  <div class="hp-band-more">
+    <a href="https://alexanderkyriakou.eu/thoughts/games">all the games<svg class="hp-arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
   </div>
 </section>
 </main>
