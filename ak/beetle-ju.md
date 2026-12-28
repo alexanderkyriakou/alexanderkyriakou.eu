@@ -5,7 +5,7 @@ author: "Alexander Kyriakou"
 canonical_url: "https://alexanderkyriakou.eu/ak/beetle-ju"
 markdown_url: "https://alexanderkyriakou.eu/ak/beetle-ju.md"
 date_published: "2026-12-27"
-date_modified: "2026-12-27"
+date_modified: "2026-12-28"
 language: "en"
 ---
 
@@ -137,7 +137,7 @@ For a public score, start at the [Top 20](https://alexanderkyriakou.eu/ak/beetle
 
 The browser sends your inputs for verification at the end of each level. Only the score entry is saved online. Your cleared levels stay in the browser.
 
-Each board keeps up to 20 entries, with one best score per player. A cookie identifies the browser. The same person playing on another device or in a different browser can appear twice. The four digits beside a name help tell players with the same nickname apart.
+Each board keeps up to 20 entries, with one best score per player. A cookie identifies the browser. The same person playing on another device or in a different browser can appear twice. If three players use the same nickname, you’ll see `abc`, `abc (#2)` and `abc (#3)` in score order. The numbers can change as players move up or down the board.
 
 ## Taking your progress to another browser
 

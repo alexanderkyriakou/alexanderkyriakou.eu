@@ -106,17 +106,23 @@
   color: #ffffbb;
 }
 #bj-sound button {
-  background: #740000;
-  color: #ffffbb;
-  font: inherit;
-  padding: 6px 12px;
-  border: 2px solid #d6c578;
-  border-radius: 999px;
-  min-width: 9em;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  color: #e5ce60;
+  border: 2px solid transparent;
+  border-radius: 50%;
 }
-#bj-sound button:is(:hover, :focus-visible, [aria-pressed=true]) {
-  background: #c00;
-  outline: none;
+#bj-mute[aria-pressed=false] .sound-off,
+#bj-mute[aria-pressed=true] .sound-waves {
+  display: none;
+}
+#bj-mute:focus-visible {
+  outline: 2px solid #ffffbb;
+  outline-offset: 2px;
 }
 #bj-sound label {
   display: flex;
@@ -144,6 +150,18 @@
 #bj-sound input:focus-visible {
   outline: none;
   filter: brightness(1.3);
+}
+@media (max-width: 460px) {
+  #bj-sound {
+    gap: 6px 10px;
+    font-size: 14px;
+  }
+  #bj-sound label {
+    gap: 5px;
+  }
+  #bj-sound input {
+    margin-inline: 0;
+  }
 }
 .bj-page :is(a, button, canvas, input, [role=button]) {
   cursor: inherit;

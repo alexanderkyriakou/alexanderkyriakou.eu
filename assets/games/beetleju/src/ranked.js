@@ -19,15 +19,18 @@ const start = $("rank-start"), originalRandom = window.BJRandom;
 const keys = ["", "arrowup", "arrowright", "arrowdown", "arrowleft", "w", "d", "s", "a", " ", "enter", "1", "2", "3"];
 let game, run, attempt, widget, challenge = "", generation = 0;
 const note = (...parts) => status.replaceChildren(...parts);
-function playerLabel(name) {
-  const parts = /^(.+) (\d{4})$/.exec(name);
+function playerLabel(name, counts) {
+  const nickname2 = name.replace(/ \d{4}$/, "");
   const label = document.createElement("bdi");
-  label.textContent = parts?.[1] ?? name;
-  if (parts) {
+  label.textContent = nickname2;
+  if (!counts) return label;
+  const occurrence = (counts.get(nickname2) ?? 0) + 1;
+  counts.set(nickname2, occurrence);
+  if (occurrence > 1) {
     const id = document.createElement("small");
     id.className = "rank-id";
     id.dir = "ltr";
-    id.textContent = "#" + parts[2];
+    id.textContent = "(#" + occurrence + ")";
     label.append(" ", id);
   }
   return label;
@@ -95,12 +98,13 @@ async function load() {
       cell.colSpan = 3;
       cell.textContent = "No verified scores yet.";
     }
+    const counts = new Map();
     data.scores.forEach((entry, i) => {
       const row = rows.insertRow();
       row.insertCell().textContent = i + 1;
       const name = document.createElement("th");
       name.scope = "row";
-      name.append(playerLabel(entry.name));
+      name.append(playerLabel(entry.name, counts));
       if (entry.you) name.append(" (you)");
       row.append(name);
       row.insertCell().textContent = entry.score.toLocaleString("en-US");

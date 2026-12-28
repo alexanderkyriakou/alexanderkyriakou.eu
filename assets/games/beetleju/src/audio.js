@@ -170,7 +170,7 @@
   }
   function sync() {
     button.setAttribute("aria-pressed", String(muted));
-    button.textContent = muted ? "unmute (M)" : "mute (M)";
+    button.title = muted ? "Unmute (M)" : "Mute (M)";
     track.volume = musicGain();
     for (const voice of voices) {
       setVolume(voice);
