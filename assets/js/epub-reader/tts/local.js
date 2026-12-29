@@ -42,7 +42,8 @@ function replyWithTick(reply, onProgress, tick, everyMs = 4000) {
   return reply;
 }
 
-function quantise(result) {  const samples = result.samples;
+function quantise(result) {
+  const samples = result.samples;
   const ints = new Int16Array(samples.length);
   let peak = 0;
   for (let i = 0; i < samples.length; i += 1) {
@@ -56,6 +57,10 @@ function quantise(result) {  const samples = result.samples;
 
 function sentenceKey(text, voice) {
   return `${voice}|${text}`;
+}
+
+function blockKey(sentences, voice) {
+  return `block:${voice}:${JSON.stringify(sentences)}`;
 }
 
 function clampRate(value) {
@@ -104,9 +109,8 @@ class LocalEngine {
     this.info = null;
 
     this.modelSource = "";
-    this.loadId = 0;
+    this.requestId = 0;
     this.loadWaiters = new Map();
-    this.sayId = 0;
     this.sayWaiters = new Map();
 
     this.audio = new Map();
@@ -115,6 +119,7 @@ class LocalEngine {
     this.sources = new Set();
     this.cursor = 0;
     this.startTimer = 0;
+    this.queueTimer = 0;
     this.paused = false;
 
     this.stats = {
@@ -151,6 +156,7 @@ class LocalEngine {
       this.audio.clear();
       this.order = [];
       this.making.clear();
+      this.wanted.clear();
       this.token += 1;
       this.voice = options.voice;
     }
@@ -164,7 +170,7 @@ class LocalEngine {
   prepare({ onProgress, signal } = {}) {
     if (this.ready) return Promise.resolve(this.info);
     if (this.preparing) return this.preparing;
-    this.preparing = (async () => {
+    const preparing = (async () => {
       const { files, source } = await packBuffers(this.pack, {
         cacheName: this.cacheName,
         signal,
@@ -173,10 +179,10 @@ class LocalEngine {
           onProgress?.(info);
         },
       });
+      if (this.preparing !== preparing) throw new Error("Voice closed");
       this.modelSource = source;
       const worker = this.createWorker();
-      const id = ++this.loadId;
-      const reply = new Promise((resolve, reject) => this.loadWaiters.set(id, { resolve, reject }));
+      const id = ++this.requestId;
 
       worker.postMessage(
         {
@@ -184,24 +190,29 @@ class LocalEngine {
           id,
           engine: this.engine,
           files,
-          pack: { voices: this.pack.voices ?? [], sampleRate: this.pack.sampleRate },
+
+          pack: { voices: this.pack.voices ?? [], sampleRate: this.pack.sampleRate, scales: this.pack.scales },
         },
         files.map((file) => file.buffer),
       );
+      const reply = new Promise((resolve, reject) => this.loadWaiters.set(id, { resolve, reject }));
       const info = await replyWithTick(
         reply,
 
         onProgress,
         () => ({ keeping: true, loaded: 1, total: 1, cached: true, file: "", index: 0, files: 1 }),
       );
+      if (this.preparing !== preparing) throw new Error("Voice closed");
       this.ready = true;
       this.info = info;
       return info;
     })();
-    this.preparing.catch(() => {
+    this.preparing = preparing;
+    preparing.catch(() => {
 
-      this.preparing = null;
-    });    return this.preparing;
+      if (this.preparing === preparing) this.preparing = null;
+    });
+    return preparing;
   }
 
   createWorker() {
@@ -214,14 +225,11 @@ class LocalEngine {
       name: "oer-voice",
     });
     worker.onmessage = (event) => this.receive(event.data ?? {});
-    worker.onerror = (event) => {
-      const message = event?.message || "the local voice could not start";
-      for (const { reject } of this.loadWaiters.values()) reject(new Error(message));
-      this.loadWaiters.clear();
-      for (const { reject } of this.sayWaiters.values()) reject(new Error(message));
-      this.sayWaiters.clear();
+    worker.onerror = worker.onmessageerror = (event) => {
+      if (this.worker !== worker) return;
       this.worker = null;
-      this.ready = false;
+      worker.terminate();
+      this.failPending(new Error(event?.message || "the local voice could not start"));
     };
     this.worker = worker;
     return worker;
@@ -231,7 +239,7 @@ class LocalEngine {
     if (data.type === "ready") {
       const waiter = this.loadWaiters.get(data.id);
       this.loadWaiters.delete(data.id);
-      waiter?.resolve({ sampleRate: data.sampleRate, voices: data.voices, loadMs: data.loadMs });
+      waiter?.resolve({ sampleRate: data.sampleRate, voices: data.voices, loadMs: data.loadMs, threads: data.threads });
       return;
     }
     if (data.type === "failed") {
@@ -272,67 +280,67 @@ class LocalEngine {
   }
 
   make(text) {
-    const key = sentenceKey(text, this.voice);
+    return this.requestSpeech(sentenceKey(text, this.voice), { text });
+  }
+
+  makeBlock(sentences) {
+    const list = (sentences ?? []).map((entry) => String(entry ?? "").trim());
+    return this.requestSpeech(blockKey(list, this.voice), { sentences: list });
+  }
+
+  hasAudio(next) {
+    if (!next) return false;
+    const key = typeof next === "string" ? sentenceKey(next, this.voice)
+      : blockKey(next.sentences.map((line) => line.trim()), this.voice);
+    return Boolean(this.audio.get(key)?.ints.length);
+  }
+
+  requestSpeech(key, input) {
     const made = this.audio.get(key);
     if (made) return Promise.resolve(made);
+    this.wanted.add(key);
     const running = this.making.get(key);
     if (running) return running;
 
-    this.wanted.add(key);
-    const id = ++this.sayId;
+    const id = ++this.requestId;
     const promise = new Promise((resolve, reject) => {
       this.sayWaiters.set(id, { resolve, reject });
       this.worker.postMessage({
         type: "say",
         id,
-        text,
+        ...input,
         voice: this.voice,
         noise: this.character.noise,
         noiseW: this.character.noiseW,
       });
     }).then((result) => {
-      this.making.delete(key);
-
-      if (result.silent) return { silent: true, ints: new Int16Array(0), sampleRate: result.sampleRate };
+      if (result.silent || this.making.get(key) !== promise) {
+        return { silent: true, ints: new Int16Array(0), sampleRate: result.sampleRate };
+      }
       const entry = quantise(result);
+      if (input.sentences) entry.boundaries = result.boundaries ?? null;
       if (this.wanted.has(key)) this.remember(key, entry);
       return entry;
+    }).finally(() => {
+      this.sayWaiters.delete(id);
+
+      if (this.making.get(key) === promise) {
+        this.making.delete(key);
+        this.wanted.delete(key);
+      }
     });
     this.making.set(key, promise);
     return promise;
   }
 
-  makeBlock(sentences) {
-    const list = (sentences ?? []).map((entry) => String(entry ?? "").trim());
-
-    const key = `block:${this.voice}:${JSON.stringify(list)}`;
-    const made = this.audio.get(key);
-    if (made) return Promise.resolve(made);
-    const running = this.making.get(key);
-    if (running) return running;
-
-    this.wanted.add(key);
-    const id = ++this.sayId;
-    const promise = new Promise((resolve, reject) => {
-      this.sayWaiters.set(id, { resolve, reject });
-      this.worker.postMessage({
-        type: "say",
-        id,
-        sentences: list,
-        voice: this.voice,
-        noise: this.character.noise,
-        noiseW: this.character.noiseW,
-      });
-    }).then((result) => {
-      this.making.delete(key);
-      if (result.silent) return { silent: true, ints: new Int16Array(0), sampleRate: result.sampleRate };
-      const entry = quantise(result);
-      entry.boundaries = result.boundaries ?? null;
-      if (this.wanted.has(key)) this.remember(key, entry);
-      return entry;
-    });
-    this.making.set(key, promise);
-    return promise;
+  failPending(error) {
+    this.preparing = null;
+    this.ready = false;
+    this.info = null;
+    for (const waiters of [this.loadWaiters, this.sayWaiters]) {
+      for (const { reject } of waiters.values()) reject(error);
+      waiters.clear();
+    }
   }
 
   remember(key, entry) {
@@ -439,7 +447,7 @@ class LocalEngine {
     this.token += 1;
     const token = this.token;
 
-    const key = `block:${this.voice}:${JSON.stringify(sentences)}`;
+    const key = blockKey(sentences, this.voice);
     const here = this.audio.get(key);
     if (here) {
       this.stats.hits += 1;
@@ -508,7 +516,10 @@ class LocalEngine {
     this.sources.add(source);
     source.onended = () => {
       this.sources.delete(source);
-      if (token === this.token) handlers.onend?.();
+      if (token !== this.token) return;
+      if (this.queueTimer) window.clearTimeout(this.queueTimer);
+      this.queueTimer = 0;
+      handlers.onend?.();
     };
     if (this.startTimer) window.clearTimeout(this.startTimer);
     this.startTimer = window.setTimeout(
@@ -524,6 +535,16 @@ class LocalEngine {
       this.sources.delete(source);
       handlers.onerror?.(localErrorText(error));
       return;
+    }
+
+    if (handlers.onqueue && buffer.duration > 0.12) {
+      this.queueTimer = window.setTimeout(() => {
+        this.queueTimer = 0;
+        const remaining = this.cursor - context.currentTime;
+        if (token === this.token && context.state === "running" && remaining > 0.02 && remaining <= 0.12) {
+          handlers.onqueue();
+        }
+      }, Math.max(0, (this.cursor - context.currentTime - 0.08) * 1000));
     }
 
     const boundaries = result.boundaries;
@@ -551,6 +572,8 @@ class LocalEngine {
   cancel() {
     this.token += 1;
     this.freshRun = true;
+    if (this.queueTimer) window.clearTimeout(this.queueTimer);
+    this.queueTimer = 0;
     for (const timer of this.sentenceTimers) window.clearTimeout(timer);
     this.sentenceTimers.length = 0;
     if (this.startTimer) {
@@ -569,6 +592,12 @@ class LocalEngine {
     this.paused = false;
 
     this.wanted.clear();
+    if (this.engine === "neutts" && this.sayWaiters.size) {
+      this.worker?.terminate();
+      this.worker = null;
+      this.making.clear();
+      this.failPending(new Error("Reading stopped"));
+    }
   }
 
   pause() {
@@ -598,14 +627,13 @@ class LocalEngine {
     this.audio.clear();
     this.order = [];
     this.making.clear();
+    this.failPending(new Error("Voice closed"));
     try {
       this.worker?.terminate();
     } catch {
 
     }
     this.worker = null;
-    this.ready = false;
-    this.info = null;
   }
 }
 

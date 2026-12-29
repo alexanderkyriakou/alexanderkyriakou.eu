@@ -1,4 +1,4 @@
-const BUILD_ID = "202612231312";
+const BUILD_ID = "202612291142";
 const SHELL_CACHE = `oer-shell-${BUILD_ID}`;
 const BOOK_CACHE = `oer-books-${BUILD_ID}`;
 
@@ -41,6 +41,8 @@ const SHELL = [
   "/assets/js/epub-reader/dictionary.min.js",
 
   READER_WORKER,
+  "/assets/js/epub-reader/tts/neutts.js",
+  "/assets/js/epub-reader/tts/packs/neutts-runtime.js",
 
   "/assets/images/thoughts/epub-reader/icons/matita-sprite.svg",
 
@@ -72,6 +74,7 @@ const SITE_PREFIXES = ["/assets/fonts/", "/assets/images/"];
 const SITE_EXACT = ["/assets/js/main.js", "/assets/js/balloon-pop.js", "/favicon.ico"];
 
 const EXACT_ONLY = [".gguf"];
+const SAMPLE_PREFIX = "/assets/data/epub-reader/samples/";
 
 const BOOK_PREFIXES = [
   "/assets/data/epub-reader/",
@@ -134,7 +137,8 @@ self.addEventListener("activate", (event) => {
         for (const name of oldBooks) {
           const source = await caches.open(name);
           for (const request of await source.keys()) {
-            if (await target.match(request, { ignoreSearch: true })) continue;
+            const sample = new URL(request.url).pathname.startsWith(SAMPLE_PREFIX);
+            if (await target.match(request, { ignoreSearch: !sample })) continue;
             const hit = await source.match(request);
             if (hit) await target.put(request, hit);
           }
@@ -336,7 +340,10 @@ async function shellReply(request, { fill }) {
   const hit = await cache.match(request, { ignoreSearch: !fill && !pack });
   if (hit) return hit;
   try {
-    const response = await fetch(request);
+
+    const { pathname } = new URL(request.url);
+    const voiceModule = pathname.startsWith("/assets/js/epub-reader/tts/") && pathname.endsWith(".js");
+    const response = await fetch(request, voiceModule ? { cache: "no-cache" } : undefined);
     if (fill && !pack && response.ok) await cache.put(request, response.clone());
     return response;
   } catch {
@@ -366,9 +373,9 @@ async function bookReply(event, request) {
   const exact =
     isPackRequest(request) ||
     EXACT_ONLY.some((suffix) => new URL(request.url).pathname.endsWith(suffix));
-  const hit = exact
-    ? await cache.match(request)
-    : await cache.match(request, { ignoreSearch: true });
+
+  const sample = new URL(request.url).pathname.startsWith(SAMPLE_PREFIX);
+  const hit = await cache.match(request, { ignoreSearch: !exact && !sample });
   if (hit) {
     event.waitUntil(remember(request.url));
     return hit;

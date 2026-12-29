@@ -17,12 +17,12 @@
 
   <meta name="twitter:dnt" content="on">
 
-  <!--favicon svg setup-->
+  
   <link rel="icon" href="assets/images/favicon/favicon.svg">
   <link rel="icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="512x512" href="assets/images/favicon/apple-touch-icon.png">
 
-  <!--schema json-->
+  
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,11 +40,11 @@
     ]
   }
   </script>
-  <!--end of schema json-->
+  
 
-  <!--og tags start-->
+  
 
-  <!--og tags end-->
+  
 
 </head>
   
@@ -68,7 +68,7 @@
     <h2>Software and web tools</h2>
     <p>The original software in the projects listed below is licensed under the <a href="/assets/licenses/CPAL-1-0.txt" rel="license">Common Public Attribution License 1.0 (CPAL-1.0)</a>. Their original writing, copyrightable visual design and diagrams are separately licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener external">CC BY 4.0</a>, unless otherwise noted. Each project's license file defines its scope, exclusions and attribution requirements.</p>
 
-    <!-- update this list with every new licensing sentence at the end -->
+    
     <ul style="font-size: 1.2rem;">
       <li><a href="/ak/robots-txt-checker">Robots.txt Checker</a> - <a href="/assets/licenses/robots-txt-checker-LICENSE.md">license and attribution</a>.</li>
       <li><a href="/ak/crawler-ip-verifier">Crawler IP Verifier</a> - <a href="/assets/licenses/crawler-ip-verifier-LICENSE.md">license and attribution</a>.</li>
@@ -124,7 +124,11 @@
     <p>Twenty covers are <a href="https://www.epubbooks.com/" target="_blank" rel="noopener external">epubBooks</a>' own artwork, used beside the editions they belong to and not licensed by me. Three were extracted from the EPUBs themselves and carry whatever rights those files carry. The twenty-fourth is an invention: Emerson's <cite>Nature</cite> has no cover anywhere on the web, so that tile shows <cite>Forest</cite> by Lajos Csordák, a public-domain painting taken from <a href="https://www.rawpixel.com/image/16229960/image-scenery-plant-tree" target="_blank" rel="noopener external">Rawpixel's free collection</a>. Each cover's source page is recorded in <code>covers/sources.json</code> beside the images.</p>
 
     <h3>The voices</h3>
-    <p>Forty-one voices in nine packs, each with its own licence, printed in the reader beside the download and carried in the pack's own registry entry. Six packs are Apache-2.0: tiny-voca, with its phonemizer and the full license text at <a href="/assets/js/epub-reader/tts/LICENSE"><code>tts/LICENSE</code></a>; Kitten pico and Kitten nano, from KittenML; Chotu v0.3, from <a href="https://huggingface.co/KingNish/Chotu-TTS-v0.3" target="_blank" rel="noopener external">KingNish</a>; Kokoro 82M, from hexgrad; and <a href="https://huggingface.co/mesmertech/mesm-tts" target="_blank" rel="noopener external">mesm</a>, ten voices from mesmertech — Heart distilled from Kokoro-82M, nine from Phonon-31m-en. <a href="https://huggingface.co/kyutai/pocket-tts" target="_blank" rel="noopener external">Pocket TTS</a> is Kyutai's model and voices under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener external">CC BY 4.0</a>, with its ONNX export Apache-2.0. The two Piper packs are the exception. The software there is <a href="https://github.com/rhasspy/piper" target="_blank" rel="noopener external">Piper</a>, MIT, and the licensed part is the voice data: Alba was trained on Hi-Fi TTS read by Cori Samuel, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener external">CC BY 4.0</a>, and Cori on LibriVox, public domain. The speech runtime is the ONNX Runtime, MIT, with its <a href="/assets/js/epub-reader/tts/ONNXRUNTIME-LICENSE.txt">notice beside it</a>. The samples on the page were generated at build time and are covered by the CC BY 4.0 grant above. The device's own voice is not mine at all: the browser speaks.</p>
+    <p>Forty-three voices in ten packs. The <a href="/ak/epub-reader/voices#packs">voices page</a> compares them and lists each licence.</p>
+    <p>Six packs use Apache-2.0. They are tiny-voca, with its phonemizer and the full licence at <a href="/assets/js/epub-reader/tts/LICENSE"><code>tts/LICENSE</code></a>, Kitten pico and Kitten nano from KittenML, <a href="https://huggingface.co/KingNish/Chotu-TTS-v0.3" target="_blank" rel="noopener external">Chotu v0.3</a> from KingNish, Kokoro 82M from hexgrad and <a href="https://huggingface.co/mesmertech/mesm-tts" target="_blank" rel="noopener external">mesm</a> from mesmertech. Of mesm's ten voices, Heart was distilled from Kokoro-82M and the other nine from Phonon-31m-en.</p>
+    <p><a href="https://huggingface.co/neuphonic/neutts-mini-1" target="_blank" rel="noopener external">NeuTTS Mini 1</a> is Neuphonic's model, under the <a href="https://github.com/neuphonic/neutts/blob/main/LICENSE" target="_blank" rel="license noopener external">NeuTTS Open License v1.1</a>. Amelia and Oscar use recordings from <a href="https://github.com/neuphonic/neutts/blob/508ae30ef672c0c523365d1671fbbd29851ada4d/neutts/voices/VOICES.md" target="_blank" rel="noopener external">Mozilla Common Voice 17.0</a>, released under CC0. The pack includes the licence and notices for the model and the browser build. Section 5 covers commercial use, including generated audio.</p>
+    <p><a href="https://huggingface.co/kyutai/pocket-tts" target="_blank" rel="noopener external">Pocket TTS</a> is Kyutai's model and voices under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener external">CC BY 4.0</a>, with its ONNX export under Apache-2.0. The two Piper packs use <a href="https://github.com/rhasspy/piper" target="_blank" rel="noopener external">Piper</a> under MIT. Alba was trained on Hi-Fi TTS read by Cori Samuel, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener external">CC BY 4.0</a>, and Cori on LibriVox, public domain.</p>
+    <p>Eight packs use ONNX Runtime under MIT, with its <a href="/assets/js/epub-reader/tts/ONNXRUNTIME-LICENSE.txt">notice beside it</a>. The samples were generated when the page was built. The CC BY 4.0 grant above covers my contribution to them. The terms of the individual models still apply. The browser supplies the device voice.</p>
 
     <h3>The dictionary</h3>
     <p>Open English WordNet 2026 Plus, gzipped, fetched once on a first lookup and offline afterwards. It is the <a href="https://en-word.net/" target="_blank" rel="noopener external">Open English WordNet team</a>'s work under CC BY 4.0, derived from Princeton WordNet under the WordNet license. Both notices ship beside the data, as <a href="/assets/data/epub-reader/dictionary/LICENSE.md">LICENSE.md</a> and <a href="/assets/data/epub-reader/dictionary/WNDB_License.txt">WNDB_License.txt</a>.</p>
@@ -171,11 +175,11 @@
   </section>
 </article>
 
-<!-- TODO JS date auto-update on commit -->
-<p class="updated-date"><time datetime="2026-12-27">Updated on December 27, 2026</time></p>
+
+<p class="updated-date"><time datetime="2026-12-29">Updated on December 29, 2026</time></p>
 </main>
 
-<!-- work on footer only from /index -->
+
 <footer>
   <div class="footer">
       <div class="f-container">

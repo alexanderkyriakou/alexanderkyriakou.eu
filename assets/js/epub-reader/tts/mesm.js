@@ -1,4 +1,4 @@
-import { loadRuntime, withStopPause, QUIET } from "./kitten.js";
+import { loadRuntime, pauseFor, withStopPause, QUIET } from "./kitten.js";
 import { createPhonemizer } from "./g2p-en.js";
 
 const START_TOKEN = 0;
@@ -9,6 +9,13 @@ const MAX_PHON = 500;
 const GAP_S = 0.15;
 
 const LEAD_SILENCE_S = 0.06;
+
+export function mesmPauseMs(text) {
+  const end = text.trimEnd().replace(/["'”’»›)\]}]+$/u, "").trimEnd();
+  if (/(?:…|\.{3})$/u.test(end)) return 500;
+  if (/[.!?]$/u.test(end)) return 400;
+  return pauseFor(end);
+}
 
 const SPEAKABLE = /[^\s;:,.!?—…"“”()]/;
 
@@ -171,17 +178,45 @@ export class MesmVoice {
         break;
       }
     }
-    let from = start;
     let to = joined.length;
-    while (to > from && Math.abs(joined[to - 1]) < QUIET) to -= 1;
-    const voice = from < to ? joined.subarray(from, to) : joined.subarray(0, 0);
+    while (to > start && Math.abs(joined[to - 1]) < QUIET) to -= 1;
+    if (start >= to) return new Float32Array(0);
+    return withStopPause(this.opening(joined, start, to, phonemes), sentence, rate, mesmPauseMs(sentence));
+  }
 
-    if (!voice.length) return new Float32Array(0);
+  opening(joined, start, to, phonemes) {
+    const ms = this.sampleRate / 1000;
+    const lead = Math.round(this.sampleRate * LEAD_SILENCE_S);
+    const back = phonemes.startsWith("f") ? Math.min(start, Math.round(30 * ms)) : 0;
+    const samples = new Float32Array(lead + back + to - start);
+    samples.set(joined.subarray(start - back, to), lead);
+    if (!back) {
+      if (Math.abs(samples[lead]) > 10 ** (-50 / 20)) {
+        const rise = Math.min(samples.length - lead, Math.round(2 * ms));
+        for (let i = 0; i < rise; i++) {
+          samples[lead + i] *= 0.5 - 0.5 * Math.cos(Math.PI * i / rise);
+        }
+      }
+      return samples;
+    }
 
-    const lead = Math.round(rate * LEAD_SILENCE_S);
-    const withLead = new Float32Array(lead + voice.length);
-    withLead.set(voice, lead);
-    return withStopPause(withLead, sentence, rate);
+    const frame = Math.max(1, Math.round(2 * ms));
+    let stop = lead + back;
+    const limit = Math.min(samples.length - 2, stop + Math.round(20 * ms));
+    while (stop + frame <= limit) {
+      let energy = 0;
+      for (let i = stop; i < stop + frame; i++) energy += samples[i] * samples[i];
+      if (Math.sqrt(energy / frame) >= 0.018) break;
+      stop += frame;
+    }
+    const raw = samples.slice(0, stop + 2);
+    for (let i = lead; i < stop; i++) {
+      const low = (raw[i - 2] + 4 * raw[i - 1] + 6 * raw[i] + 4 * raw[i + 1] + (raw[i + 2] ?? 0)) / 16;
+      const rise = 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, (i - lead) / (12 * ms)));
+      const mix = Math.min(1, (stop - i) / (4 * ms));
+      samples[i] = rise * (mix * low + (1 - mix) * raw[i]);
+    }
+    return samples;
   }
 }
 

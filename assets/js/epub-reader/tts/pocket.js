@@ -363,15 +363,14 @@ export class PocketVoice {
       offset += part.length;
     }
 
-    for (let index = 0; index < joined.length; index += 1) {
-      if (joined[index] > 1) joined[index] = 1;
-      else if (joined[index] < -1) joined[index] = -1;
-    }
-
     const trimmed = trimQuiet(joined, this.sampleRate);
     const gain = this.gainFor(voiceId);
-    const levelled = gain === 1 ? trimmed : Float32Array.from(trimmed, (value) => Math.max(-1, Math.min(1, value * gain)));
-    return withStopPause(Float32Array.from(levelled), sentence, this.sampleRate);
+    const levelled = Float32Array.from(trimmed, (sample) => {
+      const value = sample * gain;
+      const over = Math.abs(value) - 0.9;
+      return over <= 0 ? value : Math.sign(value) * (0.9 + 0.09 * Math.tanh(over / 0.09));
+    });
+    return withStopPause(levelled, sentence, this.sampleRate);
   }
 }
 

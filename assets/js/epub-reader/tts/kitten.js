@@ -45,11 +45,11 @@ export function trimQuiet(samples, sampleRate = 24000) {
   return from < to ? samples.subarray(from, to) : samples.subarray(0, 0);
 }
 
-export function withStopPause(samples, text, sampleRate) {
+export function withStopPause(samples, text, sampleRate, pauseMs = pauseFor(text)) {
   const rate = Number(sampleRate) || 24000;
   let tail = 0;
   for (let i = samples.length - 1; i >= 0 && Math.abs(samples[i]) < QUIET; i -= 1) tail += 1;
-  const wanted = Math.round((pauseFor(text) / 1000) * rate);
+  const wanted = Math.round((pauseMs / 1000) * rate);
   if (tail >= wanted) return samples;
   const padded = new Float32Array(samples.length + (wanted - tail));
   padded.set(samples, 0);

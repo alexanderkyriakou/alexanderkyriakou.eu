@@ -7,6 +7,7 @@ import { loadPiper } from "./piper.js";
 import { loadChotu } from "./chotu.js";
 import { loadPocket } from "./pocket.js";
 import { loadMesm } from "./mesm.js";
+import { loadNeuTTS } from "./neutts.js";
 
 let model = null;
 
@@ -52,7 +53,7 @@ async function loadTinyVoca({ id, buffer }) {
   }
 }
 
-async function loadOnnxVoice({ id, files, pack, engine }) {
+async function loadPackVoice({ id, files, pack, engine }) {
   const started = performance.now();
   const byPath = {};
   for (const file of files ?? []) byPath[String(file.path ?? "")] = file.buffer;
@@ -61,21 +62,10 @@ async function loadOnnxVoice({ id, files, pack, engine }) {
     return;
   }
   try {
-    const voice =
-      engine === "kokoro"
-        ? await loadKokoro({ files: byPath, pack })
-        : engine === "piper"
-          ? await loadPiper({ files: byPath, pack })
-          : engine === "chotu"
-            ? await loadChotu({ files: byPath, pack })
-            : engine === "pocket"
-              ? await loadPocket({ files: byPath, pack })
-              : engine === "mesm"
-                ? await loadMesm({ files: byPath, pack })
-                : await loadKitten({ files: byPath, pack });
+    const voice = await loaders[engine]({ files: byPath, pack });
     model = {
       engine,
-      onnx: voice,
+      speaker: voice,
       sampleRate: voice.sampleRate,
       maxTokens: ONNX_MAX_PHON,
       voices: voice.voices,
@@ -85,6 +75,7 @@ async function loadOnnxVoice({ id, files, pack, engine }) {
       id,
       sampleRate: model.sampleRate,
       voices: model.voices,
+      threads: voice.threads,
       loadMs: Math.round(performance.now() - started),
     });
   } catch (error) {
@@ -93,17 +84,14 @@ async function loadOnnxVoice({ id, files, pack, engine }) {
   }
 }
 
-function load(data) {
+const loaders = {
+  kitten: loadKitten, kokoro: loadKokoro, piper: loadPiper, chotu: loadChotu,
+  pocket: loadPocket, mesm: loadMesm, neutts: loadNeuTTS,
+};
 
-  if (
-    data.engine === "kitten" ||
-    data.engine === "kokoro" ||
-    data.engine === "piper" ||
-    data.engine === "chotu" ||
-    data.engine === "pocket" ||
-    data.engine === "mesm"
-  ) {
-    loadOnnxVoice(data);
+function load(data) {
+  if (Object.hasOwn(loaders, data.engine)) {
+    loadPackVoice(data);
     return;
   }
   const buffer = data.buffer ?? (Array.isArray(data.files) ? data.files[0]?.buffer : null);
@@ -116,7 +104,7 @@ async function audioFor(text, voice, speed) {
 
   if (model.engine !== "tiny-voca") {
 
-    return clamp(await model.onnx.say(trimmed, voice, speed));
+    return clamp(await model.speaker.say(trimmed, voice, speed));
   }
 
   let phonemes;
@@ -167,8 +155,8 @@ async function say({ id, text, sentences, voice, speed, noise, noiseW }) {
   const started = performance.now();
   try {
 
-    if (model.engine === "piper" && model.onnx?.setCharacter) {
-      model.onnx.setCharacter({ noise, noiseW });
+    if (model.engine === "piper" && model.speaker?.setCharacter) {
+      model.speaker.setCharacter({ noise, noiseW });
     }
 
     if (Array.isArray(sentences) && sentences.length) {

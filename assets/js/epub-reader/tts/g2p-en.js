@@ -20,7 +20,7 @@ const ABBREVIATIONS = {
   "gen.": "general", "lt.": "lieutenant", "sgt.": "sergeant", "mt.": "mount",
   "ft.": "fort", "jr.": "junior", "sr.": "senior", "vs.": "versus", "etc.": "etcetera",
   "no.": "number", "vol.": "volume", "ch.": "chapter", "pp.": "pages", "p.": "page",
-  "ed.": "edition", "e.g.": "for example", "i.e.": "that is", "a.m.": "a m", "p.m.": "p m",
+  "ed.": "edition", "e.g.": "for example", "i.e.": "that is", "a.m.": "ay em", "p.m.": "pee em",
 };
 const PUNCTUATION = new Set([";", ":", ",", ".", "!", "?", "—", "…", "\"", "(", ")", "“", "”"]);
 
@@ -50,9 +50,27 @@ function ordinalWords(value) {
   if (!Number.isFinite(n) || n <= 0) return numberWords(value);
   if (n < 20) return ORDINAL_ONES[n] || numberWords(n);
   if (n < 100 && n % 10 === 0) return ORDINAL_TENS[n / 10] || numberWords(n);
-  const last = n % 10;
-  const head = numberWords(n - last);
-  return last ? `${head} ${ORDINAL_ONES[last]}` : `${head}th`;
+
+  const tail = n % (n < 100 ? 10 : 100);
+  if (!tail) return numberWords(n) + "th";
+  return numberWords(n - tail) + " " + ordinalWords(tail);
+}
+
+const MONEY = {
+  "$": ["dollar", "dollars", "cent", "cents"],
+  "£": ["pound", "pounds", "penny", "pence"],
+  "€": ["euro", "euros", "cent", "cents"],
+};
+
+function priceWords(match, symbol, whole, fraction = "") {
+  const amount = Number(whole.replaceAll(",", ""));
+  if (!Number.isSafeInteger(amount)) return match;
+  const change = Number(fraction.padEnd(2, "0"));
+  const units = MONEY[symbol];
+  const parts = [];
+  if (amount || !change) parts.push(numberWords(amount) + " " + units[amount === 1 ? 0 : 1]);
+  if (change) parts.push(numberWords(change) + " " + units[change === 1 ? 2 : 3]);
+  return " " + parts.join(" and ") + " ";
 }
 
 function yearWords(text) {
@@ -75,6 +93,9 @@ function decimalWords(text) {
 
 export function normalise(text) {
   let out = String(text ?? "");
+  out = out.replace(/([$£€])[ \t]*(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{1,2}))?(?![\w]|[.,]\d)/g, priceWords);
+
+  out = out.replace(/\b(?:[ap]\.m|e\.g|i\.e)\./gi, word => ABBREVIATIONS[word.toLowerCase()] + " ");
   for (const [symbol, words] of Object.entries(SYMBOL_WORDS)) out = out.split(symbol).join(words);
   out = out.replace(/\b([A-Za-z]{1,6})\./g, (match, word) => {
     const spoken = ABBREVIATIONS[`${word.toLowerCase()}.`];
@@ -322,7 +343,8 @@ export function createPhonemizer({ vocab, dictionary, lexicon }) {
       else if (/^to$/i.test(text)) parts[index] = vowel === null ? table.to ?? "tˈu" : vowel ? "tʊ" : "tə";
       else if (text === "I") parts[index] = "ˌI";
       else {
-        const weak = WEAK_READINGS[text.toLowerCase()];
+        const key = text.toLowerCase();
+        const weak = Object.hasOwn(WEAK_READINGS, key) && WEAK_READINGS[key];
         if (weak) parts[index] = weak;
       }
     }
@@ -345,8 +367,13 @@ export function createPhonemizer({ vocab, dictionary, lexicon }) {
       return "";
     };
     for (let index = 0; index < parts.length; index += 1) {
-      const entry = texts[index] ? NOUN_READINGS[texts[index].toLowerCase()] : null;
-      if (!entry) continue;
+      const key = texts[index]?.toLowerCase();
+      if (key === "read" && /^(to|will|can|could|must|should|would|may|might|shall|please|did|does|do)$/i.test(texts[index - 1] ?? "")) {
+        parts[index] = "ɹˈid";
+        continue;
+      }
+      if (!Object.hasOwn(NOUN_READINGS, key)) continue;
+      const entry = NOUN_READINGS[key];
       if (entry.after.includes(beside(index, 1)) || entry.before.includes(beside(index, -1))) continue;
       parts[index] = entry.noun;
     }

@@ -50,7 +50,7 @@
       "description": "How a zip becomes a page: the container, package and spine, the chapter sanitiser, the search index, three caches, and how to check nothing is uploaded.",
       "inLanguage": "en",
       "datePublished": "2026-12-16",
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-29",
       "isPartOf": {
         "@type": "WebPage",
         "@id": "https://alexanderkyriakou.eu/ak/epub-reader#webpage",
@@ -79,7 +79,7 @@
       "description": "How a zip becomes a page, covering the container, the package, the spine, the chapter sanitiser, highlight anchors, the search index, three caches, Android and iOS differences, and how to check that nothing is uploaded.",
       "inLanguage": "en",
       "datePublished": "2026-12-16",
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-29",
       "isAccessibleForFree": true,
       "author": {
         "@id": "https://alexanderkyriakou.eu/#person"
@@ -495,6 +495,7 @@
         box-shadow: 0 8px 22px rgba(31, 28, 24, 0.09);
       }
 
+      
       .crumbs-panel {
         right: auto;
         min-width: max-content;
@@ -841,7 +842,7 @@
       </thead>
       <tbody>
         <tr><th scope="row">shell</th><td>Thirty-three static assets including the HTML document, three stylesheets, seven font files, five JS modules, the speech worker, the versioned WebAssembly binary, the web app manifest, five icons and six footer illustrations, of which 1.37 MB is the footer art.</td><td>Precached on service worker install, four files concurrently, and never evicted by the app. Losing the shell breaks offline boot worse than dropping a book that can be fetched again.</td></tr>
-        <tr><th scope="row">books</th><td>Up to 13.5 MB of bundled EPUBs, 1.9 MB of covers, the 6.5 MB WordNet dictionary, and any downloaded voice packs along with the shared 11.2 MB speech runtime.</td><td>Cache-first once fetched and quota bounded. Eviction starts at 85 % storage quota usage and trims least-recently-used entries, covers first and then books, until usage drops below 70 %.</td></tr>
+        <tr><th scope="row">books</th><td>Up to 13.5 MB of bundled EPUBs, 1.9 MB of covers, the 6.5 MB WordNet dictionary, and any downloaded voice packs, including their runtimes.</td><td>Cache-first once fetched and quota bounded. Eviction starts at 85 % storage quota usage and trims least-recently-used entries, covers first and then books, until usage drops below 70 %.</td></tr>
         <tr><th scope="row">share</th><td>A single staging entry holding an EPUB received from a mobile OS share sheet under a key nothing else uses.</td><td>Unbounded and short lived. The reader consumes the entry, runs the local import path and deletes it immediately.</td></tr>
       </tbody>
     </table>
@@ -931,7 +932,7 @@
 
   <h3>How the voices differ between the two</h3>
 
-  <p>Local neural speech is where mobile hardware limits surface sharpest. Thread count derives from <code>crossOriginIsolated</code>, scaling up to four WebAssembly pthreads over <code>SharedArrayBuffer</code> when isolated and falling back to a single thread when not, which cuts synthesis speed to between one third and two thirds of the figures on <a href="/ak/epub-reader/voices">the voices page</a>.</p>
+  <p>Local neural speech is where mobile hardware limits surface sharpest. When <code>crossOriginIsolated</code> is true, the eight ONNX packs and <a href="/ak/epub-reader/voices#neutts-mini-1">NeuTTS Mini 1</a> can use up to four CPU threads through <code>SharedArrayBuffer</code>. Otherwise they use one. Tiny-voca runs on one thread either way.</p>
 
   <p>Memory pressure is tighter still on iOS. Kitten pico holds a 24 MB graph in WebAssembly linear memory while Piper Cori holds 123 MB, and every worker thread allocates its own stack and scratch buffers on top. With iOS WebKit terminating tabs once memory climbs past a few hundred megabytes on phones with four to six cores, threaded models with large graphs hit the ceiling fastest, making smaller packs or built-in device voices the safer mobile choice.</p>
 
@@ -947,7 +948,7 @@
 <section>
   <h2 id="cost">What the reader requires to download and run</h2>
 
-  <p>The engine ships 340 KB of WebAssembly, or 121 KB compressed, and roughly 490 KB of raw JavaScript across five modules, compressing from 241 KB minified to 64 KB gzipped alongside 31 KB of compiler glue, totalling 191 KB gzipped for scripts and WebAssembly combined. Including the HTML document, stylesheets and site furniture, a first load totals 287 KB gzipped. The bundled library holds 24 books spanning 926 chapters and ~9.2 million characters across 13.5 MB of EPUBs and 1.9 MB of covers, the WordNet dictionary adds 6.5 MB on first lookup, and local voice packs run from 7.6 MB to 122.9 MB alongside an 11.2 MB shared runtime, taking roughly 134 MB of Cache Storage for the largest pack once installed.</p>
+  <p>The engine ships 340 KB of WebAssembly, or 121 KB compressed, and roughly 490 KB of raw JavaScript across five modules, compressing from 241 KB minified to 64 KB gzipped alongside 31 KB of compiler glue, totalling 191 KB gzipped for scripts and WebAssembly combined. Including the HTML document, stylesheets and site furniture, a first load totals 287 KB gzipped. The bundled library holds 24 books spanning 926 chapters and ~9.2 million characters across 13.5 MB of EPUBs and 1.9 MB of covers, the WordNet dictionary adds 6.5 MB on first lookup, and the ten local voice packs range from 7.6 MB to 180.4 MB including their runtimes. NeuTTS Mini 1 takes 88.7 MB for both English voices and both versions of its WebAssembly runtime.</p>
 
   <p>Three architectural decisions I would revisit with more time stand out. First is voice threading, because falling back to a single thread drops speeds to a third to two thirds of the figures on <a href="/ak/epub-reader/voices">the voices page</a>, and on phones the better fix is defaulting to a smaller pack automatically rather than tuning thread caps. Second is precaching 1.37 MB of site footer illustrations in the <code>shell</code> cache, because keeping the footer intact below the fold when offline is expensive relative to the 287 KB application itself. Third is WebGPU inference, which I benchmarked on these speech graphs and found slower on this hardware at 13 seconds versus 9 seconds on CPU for the same sentence, so WebGPU was dropped rather than shipped as a slower toggle.</p>
 </section>
@@ -955,6 +956,10 @@
 <section class="changelog" id="updates">
   <h2 id="updates-title">Updates</h2>
   <ul style="padding-left:0;">
+    <li>
+      <time datetime="2026-12-29">December 29, 2026</time>
+      <span><a href="/ak/epub-reader/voices#neutts-mini-1">NeuTTS Mini 1</a> reads on up to four CPU threads. The pack includes a single-thread version for browsers that need it.</span>
+    </li>
     <li>
       <time datetime="2026-12-21">December 21, 2026</time>
       <span>Prose alignment, left or justified when the reader asks, the book’s own until then.</span>
@@ -993,7 +998,7 @@
             </span>
             <span>
               <span>Updated</span>
-              <time datetime="2026-12-21">Dec 21, 2026</time>
+              <time datetime="2026-12-29">Dec 29, 2026</time>
             </span>
           </p>
         </div>
@@ -1049,7 +1054,8 @@
 <script defer src="/assets/js/main.js"></script>
 <script defer src="https://alexanderkyriakou.eu/assets/js/balloon-pop.js"></script>
 <script>
-/* The phone breadcrumb menu closes when a tap lands outside it. The details element toggles on its own summary; this only handles the dismissal. */
+
+
 (() => {
   const menu = document.querySelector(".crumbs-menu");
   if (!menu) return;

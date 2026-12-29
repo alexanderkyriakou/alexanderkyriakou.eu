@@ -1,9 +1,27 @@
+import { runtimeFiles } from "./neutts-runtime.js";
+
 export const LOCAL_BASE = "/assets/data/epub-reader/";
 
 export const SPEECH_CONTROLS = ["speed", "volume"];
 
 const REMOTE_BASE = "https://models.alexanderkyriakou.eu/tts/packs/";
 export const HOST = "https://models.alexanderkyriakou.eu/";
+
+const miniFiles = [
+  {
+    path: "neutts-backbone-q8_0.gguf",
+    bytes: 54083840,
+    sha256: "03385d49ed39ff33cb560cb996b4d687c2bd504d9f9cc4bc1e829ee6deb7c119",
+  },
+  {
+    path: "neutts-decoder-q8_0.gguf",
+    bytes: 24452704,
+    sha256: "3d08dd4dc9ba827b15aa14dc6e3f84bf5fee78d72f4e70ceb204090025bdc72d",
+  },
+  ...runtimeFiles,
+];
+
+const miniVersion = miniFiles[0].sha256.slice(0, 8);
 
 export const PACKS = [
   {
@@ -506,6 +524,25 @@ export const PACKS = [
       { id: "trevor", label: "Trevor", gain: 1.148 },
       { id: "edwin", label: "Edwin", gain: 0.813 },
       { id: "hugh", label: "Hugh", gain: 0.813 },
+    ],
+  },
+  {
+    id: "neutts-mini-1",
+    engine: "neutts",
+    label: "NeuTTS Mini 1",
+    sentenceAtATime: true,
+    controls: [],
+    version: miniVersion,
+    base: `${REMOTE_BASE}neutts-mini-1/${miniVersion}/`,
+    files: miniFiles,
+    bytes: miniFiles.reduce((sum, file) => sum + file.bytes, 0),
+    sampleRate: 24000,
+    runtime: "WebAssembly SIMD, up to four CPU threads",
+    licence: { name: "NeuTTS Open License 1.1", url: "https://github.com/neuphonic/neutts/blob/main/LICENSE" },
+    upstream: "https://huggingface.co/neuphonic/neutts-mini-1",
+    voices: [
+      { id: "amelia", label: "Amelia", seed: 83 },
+      { id: "oscar", label: "Oscar", seed: 17 },
     ],
   },
 ];
